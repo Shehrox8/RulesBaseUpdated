@@ -19,6 +19,9 @@ namespace Rule.Dal
         //public string? Target_user_type { get; set; }
         //public string? Field_name { get; set; }
         public string? Where_Clause { get; set; }
+        public string? Select_Clause { get; set; }
+        public string? From_Clause { get; set; }
+        public string? Join_Clause { get; set; }
         public string? Severity { get; set; }
         public int Sms { get; set; }
         public int Email { get; set; }
@@ -28,6 +31,6 @@ namespace Rule.Dal
         public string? Updated_by { get; set; }
         public DateTime? Updated_dt { get; set; }
 
-     
+
     }
 }

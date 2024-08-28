@@ -18,7 +18,7 @@ namespace Rule.DalEfCore
           */
 
         private readonly SecurityDBContext db;
-       
+
 
         public RulesDal(SecurityDBContext context)
         {
@@ -27,7 +27,7 @@ namespace Rule.DalEfCore
         public List<RulesDto> Fetch()
         {
             var result = from r in db.Rules
-                        
+
                          select new RulesDto
                          {
                              Id = r.Id,
@@ -48,9 +48,12 @@ namespace Rule.DalEfCore
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
                              Severity = r.Severity,
+                             Select_Clause = r.Select_Clause,
+                             From_Clause = r.From_Clause,
+                             Join_Clause = r.Join_Clause,
 
                          };
-            
+
             return result.ToList();
         }
 
@@ -79,7 +82,9 @@ namespace Rule.DalEfCore
                               Updated_by = r.Updated_by,
                               Updated_dt = r.Updated_dt,
                               Severity = r.Severity,
-
+                              Select_Clause = r.Select_Clause,
+                              From_Clause = r.From_Clause,
+                              Join_Clause = r.Join_Clause,
 
 
                           }).FirstOrDefault();
@@ -148,6 +153,9 @@ namespace Rule.DalEfCore
                 Updated_by = item.Updated_by,
                 Updated_dt = item.Updated_dt,
                 Severity = item.Severity,
+                Select_Clause = item.Select_Clause,
+                From_Clause = item.From_Clause,
+                Join_Clause = item.Join_Clause,
             };
 
             db.Rules.Add(newItem);
@@ -183,6 +191,9 @@ namespace Rule.DalEfCore
             data.Updated_by = item.Updated_by;
             data.Updated_dt = item.Updated_dt;
             data.Severity = item.Severity;
+            data.Select_Clause = item.Select_Clause;
+            data.Join_Clause = item.Join_Clause;
+            data.From_Clause = item.From_Clause;
             var count = db.SaveChanges();
         }
 
@@ -199,48 +210,4 @@ namespace Rule.DalEfCore
         }
     }
 
-    public class RulesData
-    {
-        public int Id { get; set; }
-        public string Rulesname { get; set; }
-        public string Email { get; set; }
-        public string Password { get; set; }
-        public string? FullName { get; set; }
-        public string? PublicEmail { get; set; }
-        public string? Bio { get; set; }
-        public string? LinkdInProfileURL { get; set; }
-        public string? TwitterRulesName { get; set; }
-        public string? Company { get; set; }
-        public string? Location { get; set; }
-
-        public string? Entered_By { get; set; }
-        public string? Modified_By { get; set; }
-        public int? Default_Role_Id { get; set; }
-        public string Invitation_Code { get; set; }
-        //public int? org_id { get; set; }
-        //public int? masjid_id { get; set; }
-        public string? First_Name { get; set; }
-        public string? Middle_Name { get; set; }
-        public string? Last_Name { get; set; }
-        public string? Phone { get; set; }
-        public string? Street_No { get; set; }
-        public string? StreetName { get; set; }
-        public string? City { get; set; }
-        public string? State { get; set; }
-        public string? Country { get; set; }
-        public string? ZipCode { get; set; }
-        public string? DOB { get; set; }
-        public string? HomePhone { get; set; }
-        public string? WorkPhone { get; set; }
-        public string? StreetAddress { get; set; }
-        public string? AptNo { get; set; }
-        public string? FacebookProfile { get; set; }
-        public string? About { get; set; }
-        public int IsForwardAllowed { get; set; }
-        public int GroupRequest { get; set; }
-        public int AllowGroupJoin { get; set; }
-        public string? RulesToken { get; set; }
-        public string? ImageLink { get; set; }
-        public string[]? Roles { get; set; }
-    }
 }

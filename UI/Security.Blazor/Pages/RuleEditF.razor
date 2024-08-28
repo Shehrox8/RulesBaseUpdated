@@ -75,146 +75,173 @@ else
                             }
                             else
                             {
-                            <div class="d-flex justify-content-center align-items-center mb-3">
-                                <a @onclick="(() => detectTabClick(SubViewRuleForm.Information))">
-                                    @if (viewMode == SubViewRuleForm.Information)
-                                    {
-                                        <i class="fa-regular fa-circle-dot me-md-2 text-color-primary"></i>
-                                    }
-                                    else
-                                    {
-                                        <i class="fa-regular fa-circle me-md-2 text-color-primary"></i>
-                                    }
-                                    <span class="login-lead text-color-primary">Information</span>
-                                </a>
-                                </div>
-                            }
-                            @if(viewMode == SubViewRuleForm.Information)
-                            {
-                                
-                            <div class="row">
-                                <TextInputWithLabel Col_Nos="mb-2" ShowCount=true Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Title)" />
-                                <TextAreaRowWithLabelA Col_Nos="mb-2" ShowCount=true Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Description)" />
-                                    <div class="d-flex justify-content-between">
-                                    @if (vm.Model.Sms == 1)
-                                    {
-                                        <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Sms)" Checked="checked" />
-                                    }
-                                    else
-                                    {
-                                            <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Sms)" />
-                                    }
-                                    @if (vm.Model.Email == 1)
-                                    {
-                                            <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Email)" Checked="checked" />
-                                    }
-                                    else
-                                    {
-                                            <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Email)" />
-                                    }
-                                    @if (vm.Model.Active == 1)
-                                    {
-                                            <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Active)" Checked="checked" />
-                                    }
-                                    else
-                                    {
-                                            <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Active)" />
-                                    }
-                                    </div >
-                                <SelectWithLabel Alert=true Col_Nos="mb-2" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Severity)">
-                                    <option value="Emergency">Emergency</option>
-                                    <option value="Medium Emergency">Medium Emergency</option>
-                                    <option value="Nomal Emergency">Nomal Emergency</option>
-                                </SelectWithLabel>
-                            </div>
-
-                            <div class="form-group row">
-                                <div class="col-md-6">
-                                    <div class="mb-3">
-                                        <label class="form-label profile-img-title mb-2">Module</label>
-                                        <select class="form-control" id="module" @onchange="ModuleSelection">
-                                            <option value="" disabled selected>~ Select ~</option>
-                                            @foreach(var module in vmModule.Model)
-                                            {
-                                                <option value="@module.Table_Name">@module.Table_User_Friendly_Name</option>
-                                            }
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <div class="mb-3">
-                                        <label class="form-label profile-img-title mb-2">Field</label>
-                                        <select class="form-control" id="field" @onchange="FieldSelection">
-                                            <option value="" disabled selected>~ Select ~</option>
-                                            @foreach (var field in vmField.Model)
-                                            {
-                                                <option value="@field.Field_Name">@field.Field_User_Friendly_Name</option>
-                                            }
-                                        </select>
-                                    </div>
-                                </div>
-
-                            </div>
-
-                            <div class="form-group row">
-                                <div class="col-md-6">
-                                    <div class="mb-3">
-                                        <label class="form-label profile-img-title mb-2">Operator</label>
-                                        <select class="form-control" id="operator" @onchange="OperatorSelection">
-                                            <option value="" disabled selected>~ Select ~</option>
-                                            @foreach (var operators in vmOperator.Model)
-                                            {
-                                                <option value="@operators.Operator">@operators.Operator_User_Friendly_Name</option>
-                                            }
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <div class="mb-3">
-                                        <label class="form-label profile-img-title mb-2">Value</label>
-                                        <input type="text" @onchange="ValueSelection" class="form-control form-control-user" Placeholder="Type Here..." />
-
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="form-group row">
-                                <div class="col-md-12">
-                                    <div class="mb-3">
-                                        <label class="form-label profile-img-title mb-2 mt-2">Where Clause</label>
-                                        @if (Id == 0)
+                                <div class="d-flex justify-content-center align-items-center mb-3">
+                                    <a @onclick="(() => detectTabClick(SubViewRuleForm.Information))">
+                                        @if (viewMode == SubViewRuleForm.Information)
                                         {
-                                            <textarea @bind-value="whereClause" @bind-value:event="oninput"
-                                                      class="form-control form-control-user" Placeholder="Type Here..."
-                                                      readonly />
+                                            <i class="fa-regular fa-circle-dot me-md-2 text-color-primary"></i>
                                         }
                                         else
                                         {
-                                            <textarea @bind-value="whereClause" @bind-value:event="oninput"
-                                                      class="form-control form-control-user" Placeholder="Type Here..."
-                                                      />
+                                            <i class="fa-regular fa-circle me-md-2 text-color-primary"></i>
                                         }
-                                      
+                                        <span class="login-lead text-color-primary">Information</span>
+                                    </a>
+                                </div>
+                            }
+                            @if (viewMode == SubViewRuleForm.Information)
+                            {
+
+                                <div class="row">
+                                    <TextInputWithLabel Col_Nos="mb-2" ShowCount=true Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Title)" />
+                                    <TextAreaRowWithLabelA Col_Nos="mb-2" ShowCount=true Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Description)" />
+                                    <div class="d-flex justify-content-between">
+                                        @if (vm.Model.Sms == 1)
+                                        {
+                                            <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Sms)" Checked="checked" />
+                                        }
+                                        else
+                                        {
+                                            <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Sms)" />
+                                        }
+                                        @if (vm.Model.Email == 1)
+                                        {
+                                            <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Email)" Checked="checked" />
+                                        }
+                                        else
+                                        {
+                                            <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Email)" />
+                                        }
+                                        @if (vm.Model.Active == 1)
+                                        {
+                                            <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Active)" Checked="checked" />
+                                        }
+                                        else
+                                        {
+                                            <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Active)" />
+                                        }
+                                    </div>
+                                    <SelectWithLabel Alert=true Col_Nos="mb-2" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Severity)">
+                                        <option value="Emergency">Emergency</option>
+                                        <option value="Medium Emergency">Medium Emergency</option>
+                                        <option value="Nomal Emergency">Nomal Emergency</option>
+                                    </SelectWithLabel>
+                                </div>
+
+                                <div class="form-group row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label profile-img-title mb-2">Module</label>
+                                            <select class="form-control" id="module" @onchange="ModuleSelection">
+                                                <option value="" disabled selected>~ Select ~</option>
+                                                @foreach (var module in vmModule.Model)
+                                                {
+                                                    string fullyQualifiedName = $"{module.Database_Name}.{module.Schema_Name}.{module.Table_Name}";
+                                                    <option value="@fullyQualifiedName">@module.Table_User_Friendly_Name</option>
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label profile-img-title mb-2">Field</label>
+                                            <select class="form-control" id="field" @onchange="FieldSelection">
+                                                <option value="" disabled selected>~ Select ~</option>
+                                                @foreach (var field in vmField.Model)
+                                                {
+                                                    <option value="@field.Field_Name">@field.Field_User_Friendly_Name</option>
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="form-group row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label profile-img-title mb-2">Operator</label>
+                                            <select class="form-control" id="operator" @onchange="OperatorSelection">
+                                                <option value="" disabled selected>~ Select ~</option>
+                                                @foreach (var operators in vmOperator.Model)
+                                                {
+                                                    string OperatorValue = $"{operators.Operator} {operators.Format}";
+                                                    <option value="@OperatorValue">@operators.Operator_User_Friendly_Name</option>
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label profile-img-title mb-2">Value</label>
+                                            <input type="text" @onchange="ValueSelection" class="form-control form-control-user" Placeholder="Type Here..." />
+
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
 
-                            <br>
+                                @*   <div class="form-group row">
+                        <div class="col-md-12">
+                        <div class="mb-3">
+                        <label class="form-label profile-img-title mb-2 mt-2">Where Clause</label>
+                        @if (Id == 0)
+                        {
+                        <textarea @bind-value="whereClause" @bind-value:event="oninput"
+                        class="form-control form-control-user" Placeholder="Type Here..."
+                        readonly />
+                        }
+                        else
+                        {
+                        <textarea @bind-value="whereClause" @bind-value:event="oninput"
+                        class="form-control form-control-user" Placeholder="Type Here..."
+                        />
+                        }
 
-                            @if (Id == 0)
-                            {
-                                <button type="submit" class="btn btn-radius-2 btn-primary float-right" @onclick="SubmitForm" disabled="@(!vm.Model.IsSavable)">@saveButtonTitle</button>
-                            }
-                            else
-                            {
-                                    <button type="submit" class="btn btn-radius-2 btn-primary float-right" @onclick="SubmitForm">@saveButtonTitle</button>
+                        </div>
+                        </div>
+                        </div> *@
+
+                                <div class="form-group row">
+                                    <div class="col-md-12">
+                                        <button class="btn btn-radius-2 btn-primary float-end" @onclick="AddClause">Add Clause</button>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-12">
+                                        <div class="mb-3">
+                                            <label class="form-label profile-img-title mb-2">Where Clause</label>
+                                            @if (Id == 0)
+                                            {
+                                                <textarea @bind-value="whereClause" @bind-value:event="oninput"
+                                                          class="form-control form-control-user" Placeholder="Generated Where Clauses..." readonly />
+                                            }
+                                            else
+                                            {
+                                                <textarea @bind-value="whereClause" @bind-value:event="oninput"
+                                                          class="form-control form-control-user" Placeholder="Generated Where Clauses..." />
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                                <br>
+
+                                @if (Id == 0)
+                                {
+                                    <button type="submit" class="btn btn-radius-2 btn-primary float-end" @onclick="SubmitForm" disabled="@(!vm.Model.IsSavable)">@saveButtonTitle</button>
+                                }
+                                else
+                                {
+                                    <button type="submit" class="btn btn-radius-2 btn-primary float-end" @onclick="SubmitForm">@saveButtonTitle</button>
                                 }
                             }
                             else
                             {
-                                <RuleActions Id="@Id" Rule_Name="@vm.Model.Title"/>
+                                <RuleActions Id="@Id" Rule_Name="@vm.Model.Title" />
                             }
                         </div>
                     </div>
@@ -223,9 +250,7 @@ else
         </div>
     </div>
 }
-
 @code {
-
     [Parameter]
     public int Id { get; set; }
 
@@ -242,8 +267,7 @@ else
     private string OperatorSelected = "";
     private string DataTypeSelected = "";
     private string ValueSelected = "";
-
-    private string FormatSelected = "";
+    private string DbType = "SQL";
 
     public async Task FetchFields(string table_name)
     {
@@ -253,86 +277,89 @@ else
             DataTypeSelected = vmField.Model.First().Field_Data_Type;
         }
         await vmOperator.RefreshAsync(() => OperatorListPortal.FetchAsync(DataTypeSelected));
-
         StateHasChanged();
     }
+
     private void detectTabClick(SubViewRuleForm tabs)
     {
         viewMode = tabs;
         StateHasChanged();
     }
+
     public async Task FetchOperator(string data_type)
     {
         await vmOperator.RefreshAsync(() => OperatorListPortal.FetchAsync(data_type));
-
         StateHasChanged();
     }
 
-    private async Task UpdateWhereClause()
+    private async Task AddClause()
     {
-        var existingClauses = new List<string>();
-
-        if (Id != 0)
-        {
-            existingClauses = whereClause
-                .Split(new[] { " AND " }, StringSplitOptions.None)
-                .Select(clause => clause.Trim())
-                .Where(clause => !string.IsNullOrWhiteSpace(clause))
-                .ToList();
-        }
-
         if (!string.IsNullOrWhiteSpace(ModuleSelected) &&
             !string.IsNullOrWhiteSpace(FieldSelected) &&
-             !string.IsNullOrWhiteSpace(OperatorSelected) &&
-             !string.IsNullOrWhiteSpace(ValueSelected))
+            !string.IsNullOrWhiteSpace(OperatorSelected) &&
+            !string.IsNullOrWhiteSpace(ValueSelected))
         {
-            var formattedValue = FormatValue(ValueSelected, DataTypeSelected);
-            var newClause = $"{ModuleSelected}.{FieldSelected} {OperatorSelected} {formattedValue}".Trim();
+            // if (DbType == "SQL")
+            // {
+            //     // Modify ValueSelected based on the operator
+            //     if (OperatorSelected == "CONTAINS")
+            //     {
+            //         ValueSelected = $"%{ValueSelected}%"; // Add '%' around the value
+            //         OperatorSelected = "LIKE"; // Change the operator to SQL LIKE
+            //     }
+            //     else if (OperatorSelected == "STARTS WITH")
+            //     {
+            //         ValueSelected = $"{ValueSelected}%"; // Add '%' at the end
+            //         OperatorSelected = "LIKE"; // Change the operator to SQL LIKE
+            //     }
+            //     else if (OperatorSelected == "ENDS WITH")
+            //     {
+            //         ValueSelected = $"%{ValueSelected}"; // Add '%' at the beginning
+            //         OperatorSelected = "LIKE"; // Change the operator to SQL LIKE
+            //     }
+            // }
 
-            if (!existingClauses.Contains(newClause))
-            {
-                existingClauses.Add(newClause);
-            }
+            // var formattedValue = FormatValue(ValueSelected, DataTypeSelected);
+            // var newClause = $"{ModuleSelected}.{FieldSelected} {OperatorSelected} {ValueSelected}".Trim();
+            OperatorSelected = OperatorSelected.Replace("string", ValueSelected);
+            var newClause = $"{ModuleSelected}.{FieldSelected} {OperatorSelected}".Trim();
+
+            whereClause = string.IsNullOrEmpty(whereClause)
+                ? newClause
+                : $"{whereClause} && {newClause}";
+
+            // Reset fields
+            FieldSelected = "";
+            OperatorSelected = "";
+            ValueSelected = "";
+
+            StateHasChanged();
         }
-        whereClause = string.Join(" AND ", existingClauses).Trim();
     }
-
-
-
 
     private async Task FieldSelection(ChangeEventArgs e)
     {
         FieldSelected = e.Value.ToString();
-        DataTypeSelected = vmField.Model?.FirstOrDefault(
-                           s => s.Field_Name == FieldSelected)?.Field_Data_Type;
+        DataTypeSelected = vmField.Model?.FirstOrDefault(s => s.Field_Name == FieldSelected)?.Field_Data_Type;
         await FetchOperator(DataTypeSelected);
-        await UpdateWhereClause();
     }
 
     private async Task ModuleSelection(ChangeEventArgs e)
     {
         ModuleSelected = e.Value.ToString();
-        await FetchFields(ModuleSelected);
-
-        // No need to reset whereClause here
-        await UpdateWhereClause();
+        string tableName = ModuleSelected.Split('.').Last();
+        await FetchFields(tableName);
     }
 
     private async Task OperatorSelection(ChangeEventArgs e)
     {
         OperatorSelected = e.Value.ToString();
-
-        // FormatSelected = vmOperator.Model?.Where(
-        //                   s => s.Operator == OperatorSelected)?.FirstOrDefault;
-        await UpdateWhereClause();
     }
 
     private async Task ValueSelection(ChangeEventArgs e)
     {
         ValueSelected = e.Value.ToString();
-        await UpdateWhereClause();
     }
-
 
     private string FormatValue(string value, string dataType)
     {
@@ -342,8 +369,9 @@ else
         switch (dataType.ToLower())
         {
             case "string":
-                return $"'{value}'";
             case "varchar":
+                return $"'{value}'";
+            case "nvarchar":
                 return $"'{value}'";
             case "integer":
             case "number":
@@ -405,11 +433,13 @@ else
         }
     }
 
-
     private async Task SubmitForm()
     {
         try
         {
+            if (!string.IsNullOrEmpty(ModuleSelected))
+                vm.Model.From_Clause = ModuleSelected;
+
             vm.Model.Where_Clause = whereClause;
             await vm.SaveAsync();
             NavigationManager.NavigateTo("/");

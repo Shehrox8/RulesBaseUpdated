@@ -50,7 +50,7 @@ namespace Rule.Library
         public static readonly PropertyInfo<string?> DescriptionProperty =
           RegisterProperty<string?>(nameof(Description));
         [Display(Name = "Description")]
-       
+
         [StringLength(500)]
 
         public string? Description
@@ -131,6 +131,30 @@ RegisterProperty<string?>(nameof(Where_Clause));
             set { SetProperty(Where_ClauseProperty, value); }
         }
 
+        public static readonly PropertyInfo<string?> Join_ClauseProperty =
+RegisterProperty<string?>(nameof(Join_Clause));
+        [Display(Name = "Join Clause")]
+        public string? Join_Clause
+        {
+            get { return GetProperty(Join_ClauseProperty); }
+            set { SetProperty(Join_ClauseProperty, value); }
+        }
+        public static readonly PropertyInfo<string?> From_ClauseProperty =
+RegisterProperty<string?>(nameof(From_Clause));
+        [Display(Name = "From Clause")]
+        public string? From_Clause
+        {
+            get { return GetProperty(From_ClauseProperty); }
+            set { SetProperty(From_ClauseProperty, value); }
+        }
+        public static readonly PropertyInfo<string?> Select_ClauseProperty =
+RegisterProperty<string?>(nameof(Select_Clause));
+        [Display(Name = "Select Clause")]
+        public string? Select_Clause
+        {
+            get { return GetProperty(Select_ClauseProperty); }
+            set { SetProperty(Select_ClauseProperty, value); }
+        }
         public static readonly PropertyInfo<int> SmsProperty =
 RegisterProperty<int>(nameof(Sms));
         [Display(Name = "Sms")]
@@ -193,14 +217,14 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             set { SetProperty(Updated_dtProperty, value); }
         }
 
-//        public static readonly PropertyInfo<Rule_Actions> NotesProperty =
-//RegisterProperty<Rule_Actions>(nameof(Notes));
-//        [Display(Name = "Notes")]
-//        public Rule_Actions Notes
-//        {
-//            get { return GetProperty(NotesProperty); }
-//            set { SetProperty(Updated_dtProperty, value); }
-//        }
+        //        public static readonly PropertyInfo<Rule_Actions> NotesProperty =
+        //RegisterProperty<Rule_Actions>(nameof(Notes));
+        //        [Display(Name = "Notes")]
+        //        public Rule_Actions Notes
+        //        {
+        //            get { return GetProperty(NotesProperty); }
+        //            set { SetProperty(Updated_dtProperty, value); }
+        //        }
 
         //public override string ToString()
         //{
@@ -435,7 +459,11 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     Created_dt = data.Created_dt;
                     Updated_by = data.Updated_by;
                     Updated_dt = data.Updated_dt;
-                  //  Notes = childData.FetchChild(Id);
+                    Select_Clause = data.Select_Clause;
+                    Join_Clause = data.Join_Clause;
+                    From_Clause = data.From_Clause;
+                    Severity = data.Severity;
+                    //  Notes = childData.FetchChild(Id);
                 }
             }
             catch (Exception ex)
@@ -471,6 +499,10 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,
                         Updated_dt = Updated_dt,
+                        Select_Clause = Select_Clause,
+                        Join_Clause = Join_Clause,
+                        From_Clause = From_Clause,
+                        Severity = Severity,
                     };
                     dal.Insert(item);
                     Id = item.Id;
@@ -506,12 +538,15 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Where_Clause = Where_Clause,
                         Sms = Sms,
                         Email = Email,
-                        Active=Active,
+                        Active = Active,
                         Created_by = Created_by,
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,
                         Updated_dt = Updated_dt,
-
+                        Select_Clause = Select_Clause,
+                        Join_Clause = Join_Clause,
+                        From_Clause = From_Clause,
+                        Severity = Severity,
                         // LastChanged = this.TimeStamp
                     };
                     dal.Update(item);

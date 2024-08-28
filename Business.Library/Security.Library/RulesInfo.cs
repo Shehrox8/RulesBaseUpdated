@@ -81,7 +81,7 @@ namespace Rule.Library
 
         public static readonly PropertyInfo<string?> Field_nameProperty =
   RegisterProperty<string?>(c => c.Field_name);
-        [Display(Name = "Field_name")]
+        [Display(Name = "Field Name")]
         public string? Field_name
         {
             get { return GetProperty(Field_nameProperty); }
@@ -90,13 +90,36 @@ namespace Rule.Library
 
         public static readonly PropertyInfo<string?> Where_ClauseProperty =
 RegisterProperty<string?>(c => c.Where_Clause);
-        [Display(Name = "Where_Clause")]
+        [Display(Name = "Where Clause")]
         public string? Where_Clause
         {
             get { return GetProperty(Where_ClauseProperty); }
             private set { LoadProperty(Where_ClauseProperty, value); }
         }
-
+        public static readonly PropertyInfo<string?> Join_ClauseProperty =
+RegisterProperty<string?>(nameof(Join_Clause));
+        [Display(Name = "Join Clause")]
+        public string? Join_Clause
+        {
+            get { return GetProperty(Join_ClauseProperty); }
+            private set { LoadProperty(Join_ClauseProperty, value); }
+        }
+        public static readonly PropertyInfo<string?> From_ClauseProperty =
+RegisterProperty<string?>(nameof(From_Clause));
+        [Display(Name = "From Clause")]
+        public string? From_Clause
+        {
+            get { return GetProperty(From_ClauseProperty); }
+            private set { LoadProperty(From_ClauseProperty, value); }
+        }
+        public static readonly PropertyInfo<string?> Select_ClauseProperty =
+RegisterProperty<string?>(nameof(Select_Clause));
+        [Display(Name = "Select Clause")]
+        public string? Select_Clause
+        {
+            get { return GetProperty(Select_ClauseProperty); }
+            private set { LoadProperty(Select_ClauseProperty, value); }
+        }
         public static readonly PropertyInfo<int> SmsProperty =
 RegisterProperty<int>(c => c.Sms);
         [Display(Name = "Sms")]
@@ -159,13 +182,13 @@ RegisterProperty<int>(c => c.Email);
             private set { LoadProperty(Updated_dtProperty, value); }
         }
 
-//        public static readonly PropertyInfo<List<Rule_ActionsDto>> NotesProperty =
-//RegisterProperty<List<Rule_ActionsDto>>(nameof(Notes));
-//        public List<Rule_ActionsDto> Notes
-//        {
-//            get { return GetProperty(NotesProperty); }
-//            set { LoadProperty(NotesProperty, value); }
-//        }
+        //        public static readonly PropertyInfo<List<Rule_ActionsDto>> NotesProperty =
+        //RegisterProperty<List<Rule_ActionsDto>>(nameof(Notes));
+        //        public List<Rule_ActionsDto> Notes
+        //        {
+        //            get { return GetProperty(NotesProperty); }
+        //            set { LoadProperty(NotesProperty, value); }
+        //        }
 
         public static readonly PropertyInfo<string?> SeverityProperty =
 RegisterProperty<string?>(nameof(Severity));
@@ -203,6 +226,9 @@ RegisterProperty<string?>(nameof(Severity));
             Updated_by = item.Updated_by;
             Updated_dt = item.Updated_dt;
             Severity = item.Severity;
+            Join_Clause = item.Join_Clause;
+            Select_Clause = item.Select_Clause;
+            From_Clause = item.From_Clause;
         }
     }
 }

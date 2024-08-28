@@ -602,6 +602,7 @@ namespace Rule.DalEfCore.Configuration
     {
         [Key]
         public int Id { get; set; }
+        //public List<Rule_ActionsDto>? Notes { get; set; }
         public string? Title { get; set; }
         public string? Description { get; set; }
         //public string? Module_name { get; set; }
@@ -610,9 +611,11 @@ namespace Rule.DalEfCore.Configuration
         //public string? Compare_value { get; set; }
         //public string? Target_user_type { get; set; }
         //public string? Field_name { get; set; }
-
-        public string? Severity { get; set; }
         public string? Where_Clause { get; set; }
+        public string? Select_Clause { get; set; }
+        public string? From_Clause { get; set; }
+        public string? Join_Clause { get; set; }
+        public string? Severity { get; set; }
         public int Sms { get; set; }
         public int Email { get; set; }
         public int Active { get; set; }
