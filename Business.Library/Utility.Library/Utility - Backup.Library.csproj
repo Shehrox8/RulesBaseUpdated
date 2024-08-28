@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="CryptographyCorecs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="CryptographyCorecs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.VisualBasic" Version="10.3.0" />
+    <PackageReference Include="NLog.Targets.AppCenter" Version="2.3.0" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="6.0.0" />
+    <PackageReference Include="System.Security.Cryptography.Cng" Version="5.0.0" />
+    <PackageReference Include="VBMath.Unchecked" Version="1.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="COM\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\DataAccess\MuslimCommunity.DalEfCore\Rule.DalEfCore.csproj" />
+    <ProjectReference Include="..\..\DataAccess\MuslimCommunity.Dal\Rule.Dal.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="ComCryptographer">
+      <HintPath>COM\ComCryptographer.dll</HintPath>
+    </Reference>
+    <Reference Include="VspSupport">
+      <HintPath>COM\VspSupport.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,31 @@
+﻿@using Syncfusion.Blazor.Notifications
+
+<SfToast @ref="ToastObj" Title="@ToastTitle" Content="@ToastContent" CssClass="@ToastCssClass" ShowCloseButton="true" Timeout="15000">
+    <ToastPosition X="Right" Y="Top"></ToastPosition>
+</SfToast>
+
+
+@code {
+    private SfToast ToastObj;
+    private string ToastTitle = "";
+    private string ToastContent = "";
+    private string ToastCssClass = "";
+
+    [Parameter] public string Title { get; set; }
+    [Parameter] public string Content { get; set; }
+    [Parameter] public string CssClass { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        ToastTitle = Title;
+        ToastContent = Content;
+        ToastCssClass = CssClass;
+    }
+
+    public async Task ShowToastAsync()
+    {
+        StateHasChanged(); // Ensure parameters are updated before showing toast
+        await Task.Delay(50); // Small delay to allow UI to update
+        await ToastObj.ShowAsync();
+    }
+}

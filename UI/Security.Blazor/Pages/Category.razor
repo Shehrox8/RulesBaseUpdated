@@ -1,0 +1,22 @@
+﻿@page "/category"
+
+@using Csla
+@using Csla.Blazor
+@using Rule.Library
+
+@inject IDataPortal<RuleActions_CategoryList> categoryPortal
+@inject Csla.Blazor.ViewModel<RuleActions_CategoryList> vm
+
+@* <h1>Category Tree</h1> *@
+@if (vm.Model != null)
+{
+    <Categories Nodes="vm.Model.ToList()" />
+}
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        // Fetch the data using DataPortal
+        await vm.RefreshAsync(() => categoryPortal.FetchAsync("Rule",true));
+    }
+}

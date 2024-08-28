@@ -1,0 +1,319 @@
+﻿@page "/createaccount"
+@page "/createaccount/{id:int}"
+
+@inject Csla.IDataPortal<UserEdit> userEditPortal
+@inject Csla.Blazor.ViewModel<UserEdit> vm
+@inject NavigationManager NavigationManager
+@*@using DiabetesManagementSystem.Library.Admin.Security*@
+@*@inject Blazor.EmailServices.IUserEmailService EmailService*@
+
+<p class="text-danger">@vm.ViewModelErrorText</p>
+
+@if (vm.Model == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+
+    <div class="card o-hidden " style="margin-top: 50px; background-color:#EDF4FE">
+        <div class="card-body p-0">
+
+            <div class="row">
+                <div class="col-lg-2"></div>
+
+                <div class="col-lg-8">
+                    <div class="p-5">
+                        <div class="text-center">
+                            <h1 class="h4 text-gray-900 mb-4">Create an Account!</h1>
+                        </div>
+                        <p class="text-danger">@vm.ViewModelErrorText</p>
+                    </div>
+
+                    <form method="POST">
+                        @if (!string.IsNullOrEmpty(MessageLabel))
+                        {
+                            <div class="alert alert-danger @MessageLabelCSS" role="alert">
+                                @MessageLabel
+                            </div>
+                          @*  <div class="form-row">
+                                <label id="infoLabel" class="@MessageLabelCSS">@MessageLabel</label>
+                            </div>*@
+                        }
+
+                        @if (viewMode == SubViewModesCreateAccount.EmailValidation)
+                        {
+
+                            <div class="form-group row">
+                                <div class="col-sm-6">
+                                    <TextInputRow Property="vm.GetPropertyInfo(() => vm.Model.Email)" />
+                                </div>
+                            </div>
+
+                        }
+                        else if (viewMode == SubViewModesCreateAccount.UserNameValidation)
+                        {
+
+                            <div class="form-group row">
+                                <div class="col-sm-6">
+                                    <TextInputRow Property="vm.GetPropertyInfo(() => vm.Model.UserName)" />
+                                </div>
+                            </div>
+
+                        }
+
+
+                        else if (viewMode == SubViewModesCreateAccount.Details)
+                        {
+
+                            <div class="form-group row">
+
+
+                                <div class="col-sm-6 ">
+                                    <TextInputRow Property="vm.GetPropertyInfo(() => vm.Model.Password)" />
+                                </div>
+
+                                <div class="col-sm-6 ">
+                                    <TextInputRow Property="vm.GetPropertyInfo(() => vm.Model.ConfirmPassword)" />
+                                </div>
+
+
+                            </div>
+
+
+                        }
+                        else
+                        {
+                            <a href="/">Click here to login</a>
+                        }
+
+                    </form>
+                    @if (viewMode == SubViewModesCreateAccount.EmailValidation)
+                    {
+                        <SfButton CssClass="e-outline e-primary e-btn float-left mr-1 mt-1" IconCss="e-icons e-edit" disabled="@(String.IsNullOrEmpty(vm.Model.Email))" OnClick="@ValidateEmail">Next</SfButton>
+                    }
+
+                    else if (viewMode == SubViewModesCreateAccount.UserNameValidation)
+                    {
+                        <SfButton CssClass="e-outline e-primary e-btn float-left mr-1 mt-1" IconCss="e-icons e-edit" disabled="@(String.IsNullOrEmpty(vm.Model.Email))" OnClick="@ValidateUserName">Next</SfButton>
+                    }
+                    else if (viewMode == SubViewModesCreateAccount.Details)
+                    {
+
+                        <SfButton CssClass="e-outline e-primary e-btn float-left mr-1 mt-1" IconCss="e-icons e-edit" disabled="@(!vm.Model.IsSavable)" OnClick="@SaveAsync">@saveButtonTitle</SfButton>
+
+                    }
+                    <SfButton CssClass="e-outline e-danger e-btn float-left   mt-1" IconCss="e-icons e-close " OnClick="@backtoList">Cancel</SfButton>
+                    @*<button class="btn btn--radius-2 btn--blue" @onclick="vm.SaveAsync" disabled="@(!vm.Model.IsSavable)">@saveButtonTitle</button>*@
+
+                    <hr>
+                    <div class="text-center">
+                        <p class="centerText">
+                            <span style="color:#1C0064">Already have an account? </span> <a href="/"> Login!</a>.
+                        </p>
+                    </div>
+
+
+                </div>
+
+                <div class="col-lg-2"></div>
+
+            </div>
+        </div>
+    </div>
+
+}
+@code {
+    [Parameter]
+    public int id { get; set; }
+    private string saveButtonTitle = "Rgister";
+    private SubViewModesCreateAccount viewMode = SubViewModesCreateAccount.EmailValidation;
+
+    private string MessageLabel = "";
+    private string MessageLabelCSS = "";
+
+    protected override void OnInitialized()
+    {
+        //vm.Saved += () => NavigationManager.NavigateTo("/");
+        vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (id == 0)
+        {
+
+            await vm.RefreshAsync(() => userEditPortal.CreateAsync());
+            saveButtonTitle = "Register";
+            //vm.Model.UserType = selectedUserType;
+        }
+        else
+        {
+            await vm.RefreshAsync(() => userEditPortal.FetchAsync(id));
+            //await vm.RefreshAsync(() => Csla.DataPortal.FetchAsync<DiabetesManagementSystem.Library.Admin.Security.UserEdit>(id));
+            saveButtonTitle = "Update";
+            //selectedUserType = vm.Model.UserType;
+        }
+    }
+
+
+
+    //string selectedUserType = "Patient";
+    //void SelectionChanged(Microsoft.AspNetCore.Components.ChangeEventArgs args)
+    //{
+    //    selectedUserType = args.Value.ToString();
+    //    vm.Model.UserType = selectedUserType;
+    //    StateHasChanged();
+    //}
+
+
+    //UserType objUserType = new UserType { UserTypeText = "User Type" };
+
+    //public class UserType
+    //{
+
+    //    public string UserTypeText { get; set; }
+    //    public enum UserTypes { Patient, Provider, Staff };
+
+    //}
+
+    public void backtoList()
+    {
+        string url = "/";
+        NavigationManager.NavigateTo(url);
+    }
+
+    //  private async void ValidatePatientNo()
+    //{
+    //    var err = vm.GetPropertyInfo(() => vm.Model.PatientNo).ErrorText;
+    //    if( !string.IsNullOrEmpty(err))
+    //    {
+    //        MessageLabel = err;
+    //        MessageLabelCSS = "error";
+    //        return;
+    //    }
+    //    if(string.IsNullOrEmpty(vm.Model.PatientNo))
+    //    {
+    //        MessageLabel = "Plese Enter Patient No.";
+    //        MessageLabelCSS = "error";
+    //        return;
+    //    }
+
+    //    var blnExist =await O_DemographicEdit.ExistsPatientNoAsync(vm.Model.PatientNo);
+    //    if (blnExist==false)
+    //    {
+    //        MessageLabel = "Patient Identifier Not Found in the System";
+    //        MessageLabelCSS = "error";
+    //    }
+    //    else
+    //    {
+    //        viewMode =  SubViewModesCreateAccount.EmailValidation;
+    //        MessageLabel = "";
+
+    //    }
+
+    //    StateHasChanged();
+    //}
+
+    private async void ValidateEmail()
+    {
+        var err = vm.GetPropertyInfo(() => vm.Model.Email).ErrorText;
+        if (!string.IsNullOrEmpty(err))
+        {
+            MessageLabel = err;
+            MessageLabelCSS = "error";
+            return;
+        }
+        if (string.IsNullOrEmpty(vm.Model.Email))
+        {
+            MessageLabel = "Plese Enter Email";
+            MessageLabelCSS = "error";
+            return;
+        }
+
+        //var blnExist =await UserEdit.ExistsEmailAsync(vm.Model.Email);
+        var blnExist = false;
+        if (blnExist == true)
+        {
+            MessageLabel = "Email Already Exist in the System";
+            MessageLabelCSS = "error";
+        }
+        else
+        {
+            viewMode = SubViewModesCreateAccount.UserNameValidation;
+            MessageLabel = "";
+        }
+
+        StateHasChanged();
+    }
+
+    private async void ValidateUserName()
+    {
+        var err = vm.GetPropertyInfo(() => vm.Model.UserName).ErrorText;
+        if (!string.IsNullOrEmpty(err))
+        {
+            MessageLabel = err;
+            MessageLabelCSS = "error";
+            return;
+        }
+        if (string.IsNullOrEmpty(vm.Model.UserName))
+        {
+            MessageLabel = "Plese Enter UserName";
+            MessageLabelCSS = "error";
+            return;
+        }
+
+        //var blnExist =await UserEdit.ExistsUserNameAsync(vm.Model.UserName);
+        var blnExist = false;
+        if (blnExist == true)
+        {
+            MessageLabel = "UserName Already Exist in the System";
+            MessageLabelCSS = "error";
+        }
+        else
+        {
+            viewMode = SubViewModesCreateAccount.Details;
+            MessageLabel = "";
+        }
+
+        StateHasChanged();
+    }
+
+    private async void SaveAsync()
+    {
+        //vm.Model.Active = 0;
+        var objNew = await vm.Model.SaveAsync();
+        sendEmail(objNew);
+        viewMode = SubViewModesCreateAccount.SendEmail;
+    }
+    public string EmailResponse { get; set; } = string.Empty;
+    //   public async void OnActionCompleted(Syncfusion.Blazor.Schedule.ActionEventArgs<EventModel> args)
+    public async void sendEmail(UserEdit objNew)
+    {
+        try
+        {
+            List<string> toEmail = new List<string>();
+
+            toEmail.Add(objNew.Email);
+
+
+            toEmail = toEmail.Distinct().ToList();
+            string Title = "Very Email Address";
+
+            //EmailResponse = await EmailService.SendEmailAsync(toEmail, Title, objNew);
+            MessageLabel = "Please open your email and click Confirm Email";
+            MessageLabelCSS = "info";
+            StateHasChanged();
+        }
+        catch (Exception ex)
+        {
+            MessageLabel = "Error in Email Sent: " + ex.Message;
+        }
+    }
+}
+
+
+
+
+
+

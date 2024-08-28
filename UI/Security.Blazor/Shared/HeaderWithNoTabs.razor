@@ -1,0 +1,35 @@
+﻿@using Csla.Blazor
+@using Csla.Rules
+@inject IJSRuntime JSRuntime
+@inject NavigationManager NavigationManager
+
+
+<!-- Topbar -->
+@*<nav class="navbar navbar-expand topbar static-top shadow" style="background-color: #fff;">*@
+<nav class="navbar navbar-expand topbar static-top shadow">
+    <!-- Brand -->
+    <div class="d-flex align-items-center">
+        <a class="navbar-brand" style="color: #1C0064">
+            <i class="fa fa-book"></i>
+            Alkhwadim
+        </a>
+    </div>
+
+    <div class="topbar-divider d-none d-sm-block"></div>
+
+
+    <!-- Topbar Navbar -->
+    <ul class="navbar-nav ml-auto">
+
+
+        <div class="topbar-divider d-none d-sm-block"></div>
+
+        <li class="nav-item">
+            <a class="nav-link" href="/Account/Login">
+                <button class="btn btn-sm btn-outline-primary" style="padding: 5px 10px; border-radius: 5px; cursor: pointer;"><i class="fas fa-sign-in-alt"></i> Login</button>
+            </a>
+        </li>
+
+    </ul>
+
+</nav>

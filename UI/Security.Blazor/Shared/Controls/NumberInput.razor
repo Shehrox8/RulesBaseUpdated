@@ -1,0 +1,98 @@
+﻿@using System.Reflection;
+@using System.ComponentModel.DataAnnotations;
+
+@if (Append)
+{
+    <div class="input-group">
+        <div class="input-group-prepend">
+            <span class="form-control form-control-user bg-light">@AppendItem</span>
+        </div>
+        <input @bind-value="TextValue" @bind-value:event="oninput" type="@InputType"
+           class="form-control form-control-user" disabled="@Disable" placeholder="@Placeholder" min="@Min" step="any" />
+    </div>
+}
+else
+{
+    <input @bind-value="TextValue" @bind-value:event="oninput" type="@InputType"
+       class="form-control form-control-user" disabled="@Disable" placeholder="@Placeholder" min="@Min" step="any" />
+}
+
+
+
+@*@if (ShowCount)
+{
+    <small style="float:right; color: #005856">@TextValue.ToString().Length/@MaxLength()</small>
+}*@
+
+@if (Alert)
+{
+    <p class="text-danger">@Property.ErrorText</p>
+    <p class="text-warning">@Property.WarningText</p>
+    <p class="text-info">@Property.InformationText</p>
+}
+
+@code {
+  [Parameter]
+  public Csla.Blazor.IPropertyInfo Property { get; set; }
+
+  [Parameter]
+  public string InputType { get; set; } = "number";
+
+    [Parameter]
+    public string Placeholder { get; set; }
+    [Parameter]
+    public bool Disable { get; set; } = false;
+
+    [Parameter]
+    public bool Append { get; set; }
+
+    [Parameter]
+    public string AppendItem { get; set; } 
+
+    [Parameter]
+    public int Min { get; set; }
+
+    [Parameter]
+    public int Max { get; set; }
+
+    [Parameter]
+    public bool Alert { get; set; } = true;
+
+    [Parameter]
+    public bool ShowCount { get; set; } = false;
+
+    private int? TextValue
+    {
+        get => (int?)Property.Value;
+        set
+        {
+            if (value == null || string.IsNullOrEmpty(value.ToString()))
+            {
+                Property.Value = 0;
+            }
+            else
+            {
+                Property.Value = value;
+            }
+        }
+    }
+
+
+  // private int? TextValue
+  // {
+  //   get => (int?)Property.Value;
+  //   set => Property.Value = value;
+  // }
+
+    //private int? MaxLength()
+    //{
+    //    var attribute = Property.GetPropertyInfo().GetCustomAttribute<MaxLengthAttribute>();
+    //    if (attribute != null)
+    //        return attribute.Length;
+    //    else
+    //    {
+    //        ShowCount = false;
+    //        return null;
+    //    }
+    //}
+}

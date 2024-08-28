@@ -1,0 +1,33 @@
+﻿<div>
+    @if (Checked == "checked")
+    {
+        <input @bind-value="IntValue" @bind-value:event="oninput" class="form-check-input" type="checkbox"
+           disabled="@(!Property.CanWrite)" checked />
+    }
+    else
+    {
+        <input @bind-value="IntValue" @bind-value:event="oninput" class="form-check-input" type="checkbox"
+           disabled="@(!Property.CanWrite)" />
+    }
+
+    <br />
+    <span class="text-danger">@Property.ErrorText</span>
+    <span class="text-warning">@Property.WarningText</span>
+    <span class="text-info">@Property.InformationText</span>
+</div>
+
+@code {
+    [Parameter]
+    public Csla.Blazor.IPropertyInfo Property { get; set; }
+    //[Parameter]
+    //public string InputType { get; set; } = "checkbox";
+    [Parameter]
+    public string Checked { get; set; }
+
+
+    private bool IntValue
+    {
+        get => Convert.ToBoolean(Property.Value);
+        set => Property.Value = Convert.ToInt32(value);
+    }
+}

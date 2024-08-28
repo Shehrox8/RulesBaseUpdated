@@ -1,0 +1,41 @@
+﻿<select @bind-value="SelectedValue" @bind-value:event="oninput" @onchange="OnDropdownChange"
+        class="form-select" disabled="@(!Property.CanWrite)">
+    <option value="0" disabled selected>@Placeholder</option>
+    @ChildContent
+</select>
+
+@if (Alert)
+{
+    <p class="text-danger">@Property.ErrorText</p>
+    <p class="text-warning">@Property.WarningText</p>
+    <p class="text-info">@Property.InformationText</p>
+}
+
+
+@code {
+    [Parameter]
+    public Csla.Blazor.IPropertyInfo Property { get; set; }
+
+    [Parameter]
+    public RenderFragment ChildContent { get; set; }
+
+    [Parameter]
+    public string Placeholder { get; set; }
+
+    [Parameter]
+    public bool Alert { get; set; } = true;
+
+    private int? SelectedValue
+    {
+        get => (int?)Property.Value;
+        set => Property.Value = value;
+    }
+
+    [Parameter]
+    public EventCallback<ChangeEventArgs> OnChange { get; set; }
+
+    private async Task OnDropdownChange(ChangeEventArgs e)
+    {
+        await OnChange.InvokeAsync(e);
+    }
+}

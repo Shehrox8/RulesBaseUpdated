@@ -1,0 +1,21 @@
+﻿<div class="alert alert-@AlertType alert-dismissible fade show @CLASS" role="alert" style="@CSS">
+    <strong>@AlertTitle  </strong> @AlertText
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+
+@code{
+
+        [Parameter]
+    public string CSS { get; set; } = "";
+
+    [Parameter]
+    public string CLASS { get; set; } = "";
+
+    [Parameter]
+    public string AlertType { get; set; } = "warning";
+
+    [Parameter]
+    public string AlertTitle { get; set; } = "";
+    [Parameter]
+    public string AlertText { get; set; } = "";
+}

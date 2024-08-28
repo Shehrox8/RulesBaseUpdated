@@ -1,0 +1,43 @@
+﻿@if (type == "success")
+{
+<div class="alert alert-success alert-dismissible fade show d-flex align-items-baseline" role="alert">
+    <i class="fa fa-check-circle text-success me-2"></i>
+        <p class="mb-0">
+            @message
+        </p>
+</div>
+}
+else if (type == "warning")
+{
+    <div class="alert alert-warning alert-dismissible fade show d-flex align-items-baseline" role="alert">
+        <i class="fa-solid fa-triangle-exclamation text-warning me-2"></i>
+        <p class="mb-0">
+            @message
+        </p>
+    </div>
+}
+else if (type == "danger")
+{
+    <div class="alert alert-danger alert-dismissible fade show d-flex align-items-baseline" role="alert">
+        <i class="fa-solid fa-cicle-xmark text-danger me-2"></i>
+        <p class="mb-0">
+            @message
+        </p>
+    </div>
+}
+else if (type == "info")
+{
+    <div class="alert alert-parimary alert-dismissible fade show d-flex align-items-baseline" role="alert">
+        <i class="fa-solid fa-cicle-info text-parimary me-2"></i>
+        <p class="mb-0">
+            @message
+        </p>
+    </div>
+}
+
+@code{
+    [Parameter]
+    public string type { get; set; } = "success";
+    [Parameter]
+    public string message { get; set; } = "Error";
+}

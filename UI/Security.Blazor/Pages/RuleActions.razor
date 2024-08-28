@@ -1,0 +1,90 @@
+﻿@using Csla.Blazor
+@using Csla.Rules
+
+@inject Csla.Blazor.ViewModel<Action_TakerList> vm
+@inject Csla.IDataPortal<Action_TakerList> ActionTakersPortal
+
+@inject Csla.Blazor.ViewModel<Rule_ActionsNewEdit> vmRuleActionsEdit
+@inject Csla.IDataPortal<Rule_ActionsNewEdit> ruleActionsEditPortal
+
+@inject Csla.Blazor.ViewModel<ActionsList> vmActionsList
+@inject Csla.IDataPortal<ActionsList> actionsListPortal
+
+@if(vm.Model != null)
+{
+    
+
+@* List of Items *@
+<ul class="list-group">
+    @foreach (var item in vm.Model)
+    {
+        <li class="list-group-item">
+            <div @onclick="() => ToggleExpand(item.Id,item.Name)">
+                @item.Name
+                <span class="float-right">@((expandedItemId == item.Id) ? "-" : "+")</span>
+            </div>
+            @if (expandedItemId == item.Id)
+            {
+                 <div class="expanded-content mt-2">
+                       <div class="d-flex align-items-end">
+                            <SelectIntWithLabel Alert="false" Col_Nos="col-4 mb-3 me-2" Placeholder="~ Select ~" Property="vmRuleActionsEdit.GetPropertyInfo(() => vmRuleActionsEdit.Model.Actions_id)">
+                                @if(vmActionsList.Model != null)
+                                {
+                                    @foreach(var cat in vmActionsList.Model){
+
+                                        <option value="@cat.Id">@cat.Note</option>
+                                    }
+                                }
+                            </SelectIntWithLabel>
+                            <NumberInputWithLabel Col_Nos="col-2 mb-3 me-2" ShowCount="true" Alert="false" Property="vmRuleActionsEdit.GetPropertyInfo(()=> vmRuleActionsEdit.Model.Sequence_no)" />
+                            <SelectWithLabel Alert="false" Col_Nos="col-4 mb-3 me-2" Placeholder="~ Select ~" Property="vmRuleActionsEdit.GetPropertyInfo(() => vmRuleActionsEdit.Model.Severity)">
+                                <option value="Emergency">Emergency</option>
+                                <option value="Medium Emergency">Medium Emergency</option>
+                                <option value="Normal">Normal</option>
+                            </SelectWithLabel>
+                            <button type="submit" class="btn btn-radius-2 btn-sm btn-primary float-right mb-3" style="height:2.35rem;" @onclick="SubmitForm" disabled="@(!vmRuleActionsEdit.Model.IsSavable)">Insert</button>
+                        </div>
+                </div>
+                    <RuleActionsList Rule_Name="@Rule_Name" Action_Taker_Name="@expandedItemname" Rule_Id="@Id" Action_Taker_Id="@expandedItemId" />
+            }
+        </li>
+    }
+</ul>
+}
+@code {
+    [Parameter]
+    public int Id { get; set; }
+    [Parameter]
+    public string Rule_Name { get; set; } = "";
+    private int expandedItemId = 0; // Store the ID of the expanded item
+    private string expandedItemname = ""; 
+    protected override async Task OnParametersSetAsync()
+    {
+        await vm.RefreshAsync(() => ActionTakersPortal.FetchAsync());
+        await vmRuleActionsEdit.RefreshAsync(() => ruleActionsEditPortal.CreateAsync());
+    }
+    private async void ToggleExpand(int itemId,string name)
+    {
+        if (expandedItemId == itemId)
+        {
+            expandedItemId = 0; // Collapse if already expanded
+        }
+        else
+        {
+            expandedItemId = itemId; // Expand the clicked item
+        }
+        expandedItemname = name;
+        await vmActionsList.RefreshAsync(() => actionsListPortal.FetchAsync(0, name));
+        StateHasChanged();
+    }
+
+    private async Task SubmitForm()
+    {
+
+        vmRuleActionsEdit.Model.Rule_id = Id;
+        vmRuleActionsEdit.Model.ActionTaker_id = expandedItemId;
+        await vmRuleActionsEdit.SaveAsync();
+        StateHasChanged();
+        
+    }
+}

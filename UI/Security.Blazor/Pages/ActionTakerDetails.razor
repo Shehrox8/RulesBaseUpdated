@@ -1,0 +1,177 @@
+﻿@page "/Details"
+@using Csla.Blazor
+@using Csla.Rules
+
+@inject Csla.Blazor.ViewModel<Action_TakerList> vm
+@inject Csla.IDataPortal<Action_TakerList> ActionTakerListPortal
+@inject Csla.IDataPortal<Action_TakerEdit> ActionTakerEditPortal
+
+@inject NavigationManager NavManager
+
+
+<link rel="icon" type="image/png" href="images/icons/favicon.ico" />
+
+<p class="text-danger">@vm.ViewModelErrorText</p>
+
+@if (vm.Model == null)
+{
+    <Loading />
+}
+else
+{
+    <div class="container-fluid status-bar">
+        <div class="top-bar d-flex justify-content-between align-items-center">
+            <h4 class="topbar-title">
+                Action Taker Details
+            </h4>
+
+          @*   <a href="/ActionTakerEdit" style="text-decoration: none; margin-left: 10px;">
+                <button class="btn filterbtn btn-sm" style="border-radius:8px" data-toggle="tooltip" data-placement="top"
+                        title="Add New Action Taker">
+                    <i class="fa fa-plus"> </i>  Add
+                </button>
+            </a> *@
+
+
+        </div>
+
+        @if (hasError)
+        {
+            <Alerts message=@errorMessage type=@errorType />
+        }
+
+    </div>
+    <!-- navbar end -->
+    <!-- main content Start -->
+    <div class="container-fluid main-content bg-gray">
+
+
+        <div class="row">
+
+            <div class="col-lg-12">
+
+
+                <div class="card mb-3">
+                    <div class="card-body">
+
+                        <div class="form-group row">
+                            <div class="col-md-12">
+                                <ul class="nav nav-tabs nav-tabsTab" id="blockTabs" role="tablist">
+                                    @if (vm.Model.Any())
+                                    {
+                                        @foreach (var item in vm.Model)
+                                        {
+                                            <li class="nav-item">
+                                                <a class="nav-link nav-linkTab @(activeTabId == item.Id ? "active-tabTab" : "")"
+                                                   @onclick="() => LoadRules(item.Id, item.Name)"
+                                                   id="blocktab-@item.Id"
+                                                   data-toggle="tab"
+                                                   role="tab"
+                                                   aria-controls="blockcontent-@item.Id">
+                                                    @item.Name
+                                                </a>
+                                            </li>
+                                        }
+                                    }
+                                </ul>
+                            </div>
+                        </div>
+
+
+                        <Rule_Actions_Backup Action_Taker_id=@Action_Taker_id Action_Taker_Name=@Action_Taker_Name />
+
+
+                    </div>
+
+                </div>
+
+
+            </div>
+            <!----Tab content ends---->
+        </div>
+    </div>
+
+    <!-- Main content End -->
+}
+
+
+@code {
+
+
+    private int itemSelectedForDeletion = 0;
+    private bool hasError = false;
+    private string errorType = "warning";
+    private string errorMessage = "";
+    private int Action_Taker_id = 0;
+    private string Action_Taker_Name = "";
+
+
+    private int activeTabId;
+
+
+    protected override async Task OnParametersSetAsync()
+    {
+
+        try
+        {
+            await vm.RefreshAsync(() => ActionTakerListPortal.FetchAsync());
+            if (vm.Model != null && vm.Model.Count > 0)
+            {
+                Action_Taker_id = vm.Model.First().Id;
+                Action_Taker_Name = vm.Model.First().Name;
+                activeTabId = Action_Taker_id;
+            }
+            StateHasChanged();
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+    }
+
+
+    private async Task LoadRules(int id, string name)
+    {
+        activeTabId = id;
+        Action_Taker_id = id;
+        Action_Taker_Name = name;
+    }
+
+    private void SelectForDelete(int p_Id)
+    {
+        itemSelectedForDeletion = p_Id;
+    }
+
+    private async void Delete(int p_Id)
+    {
+
+        try
+        {
+            await ActionTakerEditPortal.DeleteAsync(p_Id);
+            await vm.RefreshAsync(() => ActionTakerListPortal.FetchAsync());
+            StateHasChanged();
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+    }
+}

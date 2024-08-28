@@ -1,0 +1,31 @@
+﻿
+    
+    <SfNumericTextBox TValue="int?" @bind-value="TextValue" Type="@myInputType"
+               class="form-control form-control-user"
+               disabled="@(!Property.CanWrite)"
+               Placeholder="@Placeholder">
+    </SfNumericTextBox>
+
+    <span class="text-danger">@Property.ErrorText</span>
+    <span class="text-warning">@Property.WarningText</span>
+    <span class="text-info">@Property.InformationText</span>
+
+@code {
+
+    [Parameter]
+    public Csla.Blazor.IPropertyInfo Property { get; set; }
+    [Parameter]
+    public Syncfusion.Blazor.Inputs.InputType myInputType { get; set; } = InputType.Number;
+
+    [Parameter]
+    public string Placeholder { get; set; } = "Type Here..";
+
+
+
+    private int? TextValue
+    {
+        get => (int?)Property.Value;
+        set =>Property.Value = value;
+    }
+}
+

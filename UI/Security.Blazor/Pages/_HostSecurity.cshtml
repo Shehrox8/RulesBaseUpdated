@@ -1,0 +1,88 @@
+﻿@page "/"
+@using Rule.Blazor;
+@using Microsoft.AspNetCore.Components.Web
+@namespace Rule.Blazor.Pages
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@attribute [Microsoft.AspNetCore.Authorization.AllowAnonymous]
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <base href="~/" />
+    <link href="Rule.Blazor.styles.css" rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <component type="typeof(HeadOutlet)" render-mode="ServerPrerendered" />
+
+    <link href="https://cdn.syncfusion.com/blazor/23.2.4/styles/bootstrap5.css" rel="stylesheet" />
+    <script src="https://cdn.syncfusion.com/blazor/23.2.4/syncfusion-blazor.min.js" type="text/javascript"></script>
+
+
+    <title>Work Flow Management</title>
+    <link href="https://cdn.syncfusion.com/blazor/23.2.4/styles/bootstrap5.css" rel="stylesheet" />
+    <!-- bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
+    <!-- font  -->
+    <link href="http://fonts.googleapis.com/css?family=Roboto" rel="stylesheet" type="text/css" />
+    <!-- font-awesome -->
+    @*<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css" rel="stylesheet" />*@
+    <!-- font-awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+          integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link href="/css/loader.css" rel="stylesheet">
+   
+     <script>
+        function setDefaultDatePickerValue(datePickerId, dateValue) {
+            var datePicker = document.getElementById(datePickerId);
+            datePicker.value = dateValue;
+        }
+    </script>
+</head>
+
+<body data-bs-theme="light">
+
+
+    <component type="typeof(App)" render-mode="ServerPrerendered" />
+
+
+
+
+
+    <script>
+        function detectTabClick(tabId) {
+            var tabs = document.querySelectorAll('.nav-item');
+
+            // Remove the active-tab class from all tabs
+            tabs.forEach(function (tab) {
+                tab.classList.remove('active-tab');
+            });
+
+            // Add the active-tab class to the clicked tab
+            var clickedTab = document.getElementById(tabId + '-tab');
+            clickedTab.parentNode.classList.add('active-tab');
+        }
+    </script>
+
+
+
+
+<script src="_framework/blazor.server.js"></script>
+
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+
+    <!-- main content End -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+            crossorigin="anonymous"></script>
+    <script src="js/myscript.js"></script>
+</body>
+
+</html>

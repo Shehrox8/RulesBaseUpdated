@@ -1,0 +1,58 @@
+﻿@page "/treeview"
+
+@using Rule.Library
+
+@if (Nodes != null && Nodes.Any())
+{
+        @foreach (var node in Nodes)
+        {
+            <li class="@(node.Id == SelectedCategory ? "selected-category" : "")">
+                <span @onclick="() => SelectNode(node)">
+                    @if (node.Children.Any())
+                    {
+                        <span>
+                            @if (node.IsExpanded)
+                            {
+                                <i class="fa fa-minus-square"></i> <!-- Expanded icon -->
+                            }
+                            else
+                            {
+                                <i class="fa fa-plus-square"></i> <!-- Collapsed icon -->
+                            }
+                        </span>
+                    }
+                    else
+                    {
+                        <i class="fa fa-file"></i> <!-- Leaf node icon -->
+                    }
+                    @node.Description
+                </span>
+                @if (node.IsExpanded && node.Children.Any())
+                {
+                    <TreeView Nodes="node.Children" OnCategorySelected="OnCategorySelected" SelectedCategory="@SelectedCategory" />
+                }
+            </li>
+        }
+}
+
+@code {
+    [Parameter]
+    public List<RuleActions_CategoryInfo> Nodes { get; set; } = new();
+
+    [Parameter]
+    public EventCallback<int> OnCategorySelected { get; set; }
+
+    [Parameter]
+    public int SelectedCategory { get; set; } = 0;
+
+    private void SelectNode(RuleActions_CategoryInfo node)
+    {
+        node.IsExpanded = !node.IsExpanded;
+        SelectedCategory = node.Id;
+
+        if (OnCategorySelected.HasDelegate)
+        {
+            OnCategorySelected.InvokeAsync(node.Id);
+        }
+    }
+}

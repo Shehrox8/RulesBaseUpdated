@@ -1,0 +1,75 @@
+﻿@using Csla.Blazor
+@using Csla.Rules
+@inject IJSRuntime JSRuntime
+
+<!-- Sidebar Toggler (Sidebar) -->
+<button class="navbar-toggler btn-sm" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation" style="background-color: #1C0064; color:white; font-size: 0.7rem;">
+    <span class="navbar-toggler-icon"></span>
+</button>
+
+
+<!-- Navbar Items -->
+<div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav ml-auto mx-auto">
+
+
+  @*       <AuthorizeView Policy="@(CslaPolicy.GetPolicy(AuthorizationActions.GetObject, typeof(Rule.Library.RoleEdit)))">
+
+            <li class="nav-item">
+                <a class="nav-link" onclick="setActive(this)" href="roles">
+                    <i class="fas fa-user-lock "></i>
+                    <span>Roles</span>
+                </a>
+            </li>
+        </AuthorizeView>
+
+        <AuthorizeView Policy="@(CslaPolicy.GetPolicy(AuthorizationActions.GetObject, typeof(Rule.Library.UserEdit)))">
+
+            <li class="nav-item">
+                <a class="nav-link" onclick="setActive(this)" href="users">
+                    <i class="fas fa-user-lock"></i>
+                    <span>Users</span>
+                </a>
+            </li>
+        </AuthorizeView>
+
+
+       
+        <AuthorizeView Policy="@(CslaPolicy.GetPolicy(AuthorizationActions.GetObject, typeof(Rule.Library.TableRightsEdit)))">
+        <li class="nav-item">
+            <a class="nav-link" onclick="setActive(this)" href="useraccess">
+                <i class="fas fa-user-shield"></i>
+                <span>User Access/Privileges</span>
+            </a>
+        </li>
+        </AuthorizeView>
+
+       <AuthorizeView Policy="@(CslaPolicy.GetPolicy(AuthorizationActions.GetObject, typeof(CodeBookEdit)))">
+            <a class="dropdown-item" href="codebook">
+                <i class="fas fa-solid fa-book fa-sm fa-fw mr-1 text-gray-600"></i>
+                <span>Code Book</span>
+            </a>
+        </AuthorizeView>
+
+        <AuthorizeView Policy="@(CslaPolicy.GetPolicy(AuthorizationActions.GetObject, typeof(Rule.Library.Admin.CodeBookEdit)))">
+
+            <li class="nav-item">
+                <a class="nav-link" href="codebook" onclick="setActive(this)">
+                    <i class="fa fa-solid fa-book fa-bounce"></i>
+                    <span>Code Book</span>
+                </a>
+            </li>
+        </AuthorizeView> *@
+
+        <li class="nav-item">
+            <a class="nav-link" href="rules" onclick="setActive(this)">
+                <i class="fas fa-user-clock"></i>
+                <span>User Requests</span>
+            </a>
+        </li>
+
+
+    </ul>
+</div>
+
+<!-- End of Top Navbar -->

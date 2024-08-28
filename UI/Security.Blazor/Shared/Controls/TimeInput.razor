@@ -1,0 +1,30 @@
+﻿
+  <input @bind-value="TextValue" type="@InputType"
+       class="form-control form-control-user" disabled="@Disable" />
+
+@if (Alert)
+{
+    <p class="text-danger">@Property.ErrorText</p>
+    <p class="text-warning">@Property.WarningText</p>
+    <p class="text-info">@Property.InformationText</p>
+}
+
+
+@code {
+    [Parameter]
+    public Csla.Blazor.IPropertyInfo Property { get; set; }
+    [Parameter]
+    public string InputType { get; set; } = "time";
+    [Parameter]
+    public bool Disable { get; set; } = false;
+
+    [Parameter]
+    public bool Alert { get; set; } = true;
+
+    private string TextValue
+    {
+        get => (string)Property.Value;
+        set => Property.Value = value;
+    }
+
+}

@@ -1,0 +1,58 @@
+﻿@using System.Reflection;
+@using System.ComponentModel.DataAnnotations;
+    
+    <SfNumericTextBox TValue="int?" @bind-value="TextValue" Type="@myInputType"
+                  class="form-control form-control-user"
+               disabled="@(!Property.CanWrite)"
+               Placeholder="@Placeholder"
+                  >
+</SfNumericTextBox>
+
+@*@if (ShowCount)
+{
+    <small style="float:right; color: #005856">@TextValue.ToString().Length/@MaxLength()</small>
+}*@
+
+
+@if (Alert)
+{
+    <span class="text-danger">@Property.ErrorText</span>
+    <span class="text-warning">@Property.WarningText</span>
+    <span class="text-info">@Property.InformationText</span>
+}
+
+
+@code {
+
+    [Parameter]
+    public Csla.Blazor.IPropertyInfo Property { get; set; }
+    [Parameter]
+    public Syncfusion.Blazor.Inputs.InputType myInputType { get; set; } = InputType.Number;
+
+    [Parameter]
+    public string Placeholder { get; set; } = "Type Here..";
+    [Parameter]
+    public bool Alert { get; set; } = true;
+
+    [Parameter]
+    public bool ShowCount { get; set; } = false;
+
+    private int? TextValue
+    {
+        get => (int?)Property.Value;
+        set =>Property.Value = value;
+    }
+
+    //private int? MaxLength()
+    //{
+    //    var attribute = Property.GetPropertyInfo().GetCustomAttribute<MaxLengthAttribute>();
+    //    if (attribute != null)
+    //        return attribute.Length;
+    //    else
+    //    {
+    //        ShowCount = false;
+    //        return null;
+    //    }
+    //}
+}
+

@@ -1,0 +1,26 @@
+﻿<select @bind-value="SelectedValue" @bind-value:event="oninput"
+        class="form-select" disabled="@(!Property.CanWrite)">
+    <option value="0" disabled selected>@Placeholder</option>
+    @ChildContent
+</select>
+
+<p class="text-danger">@Property.ErrorText</p>
+<p class="text-warning">@Property.WarningText</p>
+<p class="text-info">@Property.InformationText</p>
+
+@code {
+    [Parameter]
+    public Csla.Blazor.IPropertyInfo Property { get; set; }
+
+    [Parameter]
+    public RenderFragment ChildContent { get; set; }
+
+    [Parameter]
+    public string Placeholder { get; set; }
+
+    private int? SelectedValue
+    {
+        get => (int?)Property.Value;
+        set => Property.Value = value;
+    }
+}

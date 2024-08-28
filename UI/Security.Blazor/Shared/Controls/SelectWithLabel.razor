@@ -1,0 +1,67 @@
+﻿@using System.Reflection;
+@using System.ComponentModel.DataAnnotations;
+
+@if (Property.CanRead)
+{
+    <div class="@Col_Nos" style="@Style">
+        @if (Label)
+        {
+                 <label class="form-label profile-img-title mb-2">
+                @(Property.FriendlyName)
+                @if (RequiredCheck())
+                {
+                    <span style="color:red; margin-left:8px">*</span>
+                }
+                    </label>
+        }
+        <Select Property="@Property" Alert="@Alert" Placeholder="@Placeholder" disable="@Disable">
+            @ChildContent
+        </Select>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public Csla.Blazor.IPropertyInfo Property { get; set; }
+
+    [Parameter]
+    public RenderFragment ChildContent { get; set; }
+
+    [Parameter]
+    public string Placeholder { get; set; }
+
+    [Parameter]
+    public string Width { get; set; } = "w-75";
+
+    [Parameter]
+    public string Col_Nos { get; set; } = "col-2";
+
+    [Parameter]
+    public string Style { get; set; } = "";
+
+    [Parameter]
+    public bool Alert { get; set; } = true;
+
+    [Parameter]
+    public bool Label { get; set; } = true;
+    [Parameter]
+    public bool Disable { get; set; } = false;
+
+    [Parameter]
+    public bool Required { get; set; } = false;
+
+    private bool RequiredCheck()
+    {
+
+        var required = Property.GetPropertyInfo().GetCustomAttribute<RequiredAttribute>();
+        if (required != null)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+}

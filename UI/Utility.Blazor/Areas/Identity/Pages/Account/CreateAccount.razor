@@ -1,0 +1,107 @@
+﻿@page "/createaccount2"
+
+
+@using Csla.Blazor
+@using Csla.Rules
+@inject Csla.IDataPortal<UserEdit> userEditPortal
+@inject Csla.Blazor.ViewModel<UserEdit> vm
+@inject NavigationManager NavigationManager
+
+@if (vm.Model == null)
+{
+    <Loading />
+}
+else
+{
+    <div class="card o-hidden " style="margin-top: 50px; background-color:#EDF4FE">
+        <div class="card-body p-0">
+            <!-- Nested Row within Card Body -->
+            <div class="row">
+                <div class="col-lg-2"></div>
+
+                <div class="col-lg-8">
+                    <div class="p-5">
+                        <div class="text-center">
+                            <h1 class="h4 text-gray-900 mb-4">Create an Account!</h1>
+                        </div>
+                        <p class="text-danger">@vm.ViewModelErrorText</p>
+                    </div>
+
+                     <form method="post">
+                    <div class="form-group row">
+
+
+                        <div class="col-sm-6">
+                            <TextInputRow Property="vm.GetPropertyInfo(() => vm.Model.UserName)" />
+                        </div>
+                        <div class="col-sm-6">
+                            <TextInputRow Property="vm.GetPropertyInfo(() => vm.Model.Email)" />
+                        </div>
+
+                    </div>
+
+                    <div class="form-group row">
+
+
+                        <div class="col-sm-6 ">
+                            <TextInputRow Property="vm.GetPropertyInfo(() => vm.Model.Password)" />
+                        </div>
+
+                        <div class="col-sm-6 ">
+                            <TextInputRow Property="vm.GetPropertyInfo(() => vm.Model.ConfirmPassword)" />
+                        </div>
+
+                          @*  <NumberInputWithLabel Property="vm.GetPropertyInfo(() => vm.Model.Default_Role_Id)" Value="7" hidden/>*@
+                           @* <input type="hidden" @bind="StaticValue" />*@
+                           @* <DefaultRoleId Property="vm.GetPropertyInfo(() => vm.Model.Default_Role_Id)" />*@
+                    </div>
+                    </form>
+                    <div class="text-center">
+
+                        <button class="btn btn-primary" @onclick="vm.SaveAsync">Sign up</button>
+
+                    </div>
+                    <hr>
+                    <div class="text-center">
+                        <p class="centerText">
+                            <span style="color:#1C0064">Already have an account? </span> <a href="/Account/Login"> Login!</a>.
+                        </p>
+                    </div>
+
+
+                </div>
+
+
+                <div class="col-lg-2"></div>
+
+            </div>
+        </div>
+    </div>
+
+}
+
+@code {
+    [Parameter]
+    public int id { get; set; }
+    
+
+    private List<Security.Library.RoleEdit> _roleList;
+
+    protected override void OnInitialized()
+    {
+        vm.Saved += () => NavigationManager.NavigateTo("/", true);
+        vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+    }
+
+    //private void save(){
+    //    vm.SaveAsync();
+    //    NavigationManager.NavigateTo("/Account/Login");
+    //}
+
+    protected override async Task OnParametersSetAsync()
+    {
+        
+        await vm.RefreshAsync(() => userEditPortal.CreateAsync());
+        vm.Model.Default_Role_Id = 7;
+    }
+}

@@ -1,0 +1,196 @@
+﻿@page "/RuleActionsList"
+
+@using Csla.Blazor
+@using Csla.Rules
+
+@inject Csla.Blazor.ViewModel<Rule_ActionsNewList> vm
+@inject Csla.IDataPortal<Rule_ActionsNewList> ruleActionsListPortal
+@inject Csla.IDataPortal<Rule_ActionsNewEdit> ruleActionsEditPortal
+
+@inject NavigationManager NavManager
+
+
+<link rel="icon" type="image/png" href="images/icons/favicon.ico" />
+
+<p class="text-danger">@vm.ViewModelErrorText</p>
+
+@if (vm.Model == null)
+{
+    <Loading />
+}
+else
+{
+
+        @if (hasError)
+        {
+            <Alerts message=@errorMessage type=@errorType />
+        }
+
+    <!-- navbar end -->
+    <!-- main content Start -->
+    <div class="container-fluid  bg-gray">
+
+
+        <div class="row">
+
+            <div class="col-lg-12">
+
+                <div id="my-tab-content" class="tab-content">
+
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+
+                            <div class="table-responsive">
+
+                                <SfGrid DataSource="@vm.Model" GridLines="GridLine.Default" AllowTextWrap="true" AllowPaging="true" RowHeight="50" AllowFiltering="true" AllowReordering="true" AllowSorting="true" AllowGrouping="false" AllowResizing="true">
+                                    <GridTextWrapSettings WrapMode="Syncfusion.Blazor.Grids.WrapMode.Both"></GridTextWrapSettings>
+                                    <GridPageSettings PageSize="30"></GridPageSettings>
+                                    <GridColumns>
+                                        <!-- Displaying the Action Taker Name from the parameter -->
+                                        <GridColumn HeaderText="Rule" TextAlign="TextAlign.Center" Width="auto">
+                                            <Template>
+                                                @Rule_Name
+                                            </Template>
+                                        </GridColumn>
+                                        <GridColumn Field=@nameof(Rule_ActionsNewInfo.Action_Name) HeaderText="Action" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                                        <!-- Displaying the Action Taker Name from the parameter -->
+                                        <GridColumn HeaderText="Action For" TextAlign="TextAlign.Center" Width="auto">
+                                            <Template>
+                                                @Action_Taker_Name
+                                            </Template>
+                                        </GridColumn>
+                                        <GridColumn Field=@nameof(Rule_ActionsNewInfo.Sequence_no) HeaderText="Sequence No" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                                        <GridColumn Field=@nameof(Rule_ActionsNewInfo.Severity) HeaderText="Severity" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                                    
+                                        <GridColumn HeaderText="Action" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
+                                            <Template Context="fee">
+                                                @{
+                                                    var data = fee as Rule_ActionsNewInfo;
+                                                    if (data != null)
+                                                    {
+                                                        <div>
+
+                                                            @if (data.Rule_id == itemRuleIdSelectedForDeletion)
+                                                            {
+                                                                <a href="javascript: void(0);" @onclick="() => Delete(data.Rule_id,data.Actions_id,data.ActionTaker_id)">
+                                                                    <button class="btn btn-outline-warning btn-sm mr-1 action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Confirm Delete">
+                                                                        <i class="fa fa-check"></i>
+                                                                    </button>
+                                                                </a>
+
+                                                                <a href="javascript: void(0);" @onclick="() => itemRuleIdSelectedForDeletion = 0">
+                                                                    <button class="btn btn-outline-success btn-sm action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Cancel">
+                                                                        <i class="fa fa-times"></i>
+                                                                    </button>
+                                                                </a>
+                                                            }
+                                                            else
+                                                            {
+                                                                <a href="javascript: void(0);" @onclick="() => SelectForDelete(data.Rule_id)">
+                                                                    <button class="btn btn-outline-danger btn-sm action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Delete">
+                                                                        <i class="fa fa-trash"></i>
+                                                                    </button>
+                                                                </a>
+
+                                                            }
+                                                        </div>
+                                                    }
+                                                }
+                                            </Template>
+                                        </GridColumn>
+
+                                    </GridColumns>
+                                </SfGrid>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+                <!----Tab content ends---->
+            </div>
+        </div>
+
+    </div>
+    <!-- Main content End -->
+}
+
+
+@code {
+    [Parameter]
+    public int Rule_Id { get; set; } = 0;
+    [Parameter]
+    public string Rule_Name { get; set; } = "";
+    [Parameter]
+    public int Action_Taker_Id { get; set; } = 0;
+    [Parameter]
+    public string Action_Taker_Name { get; set; } = "";
+    private int itemRuleIdSelectedForDeletion = 0;
+    private bool hasError = false;
+    private string errorType = "warning";
+    private string errorMessage = "";
+
+    protected override async Task OnParametersSetAsync()
+    {
+
+        try
+        {
+            if (Rule_Id == 0 && Action_Taker_Id == 0)
+            {
+            await vm.RefreshAsync(() => ruleActionsListPortal.FetchAsync());
+            }
+            else
+            {
+                await vm.RefreshAsync(() => ruleActionsListPortal.FetchAsync(Rule_Id, 0, Action_Taker_Id));
+            }
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+    }
+
+    private void SelectForDelete(int p_Id)
+    {
+        itemRuleIdSelectedForDeletion = p_Id;
+    }
+
+    private async void Delete(int Rule_Id,int action_Id,int Action_Taker_Id)
+    {
+
+        try
+        {
+            await ruleActionsEditPortal.DeleteAsync(Rule_Id, action_Id, Action_Taker_Id);
+
+            await vm.RefreshAsync(() => ruleActionsListPortal.FetchAsync());
+            StateHasChanged();
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+    }
+}

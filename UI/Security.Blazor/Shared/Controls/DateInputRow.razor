@@ -1,0 +1,38 @@
+﻿@if (Property.CanRead)
+{
+
+    <div class="@Col_Nos">
+        @if (label)
+        {
+            <label class="form-label profile-img-title mb-2 mt-2">
+                @(Property.FriendlyName)
+                @if (Required)
+                {
+                    <span style="color:red; margin-left:8px">*</span>
+                }
+            </label>
+        }
+        <DateInput Property="@Property" EmptyIsMin="@EmptyIsMin" />
+       
+    </div>
+     }
+
+@code { [Parameter]
+    public Csla.Blazor.IPropertyInfo Property { get; set; }
+    [Parameter]
+    public bool EmptyIsMin { get; set; } = true;
+    [Parameter]
+    public string Col_Nos { get; set; } = "Col-2";
+
+    [Parameter]
+    public bool Disable { get; set; } = false;
+
+    [Parameter]
+    public bool Required { get; set; } = false;
+
+    [Parameter]
+    public bool label { get; set; } = true;
+
+    [Parameter]
+    public bool Alert { get; set; } = true;
+}

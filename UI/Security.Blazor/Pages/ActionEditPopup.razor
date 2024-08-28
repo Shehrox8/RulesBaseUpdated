@@ -1,0 +1,153 @@
+﻿@using Csla.Blazor;
+@using Csla.Rules;
+
+@inject Csla.IDataPortal<Rule_ActionsEdit> RulesEditPortal
+@inject Csla.Blazor.ViewModel<Rule_ActionsEdit> vm
+@inject Csla.IDataPortal<Action_TakerList> CareListPortal
+@inject Csla.Blazor.ViewModel<Action_TakerList> vmCare
+@inject Csla.IDataPortal<RulesList> RulesListPortal
+@inject Csla.Blazor.ViewModel<RulesList> vmRules
+
+
+@inject NavigationManager NavigationManager
+@inject IJSRuntime JSRuntime
+
+<p class="text-danger">@vm.ViewModelErrorText</p>
+
+@if (vm.Model != null )
+{
+
+    <div class=" container-fluid">
+        <TextAreaRowWithLabelA Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Note)" />
+
+        <NumberInputWithLabel Col_Nos="mb-3" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Sequence_no)" />
+
+        @if (ActionTakerId != 0)
+        {
+            <SelectIntWithLabel Col_Nos="mb-3" Property="vm.GetPropertyInfo(() => vm.Model.Action_Taker_id)" Placeholder="Select Care Team">
+
+                <option value="@ActionTakerId" selected disabled>@ActionTakerName</option>
+                
+            </SelectIntWithLabel>
+        }
+        else
+        {
+            <SelectIntWithLabel Col_Nos="mb-3" Property="vm.GetPropertyInfo(() => vm.Model.Action_Taker_id)" Placeholder="Select Care Team">
+                @foreach (var item in vmCare.Model)
+                {
+                    <option value="@item.Id">@item.Name</option>
+                }
+            </SelectIntWithLabel>
+        }
+
+        <SelectIntWithLabel Col_Nos="mb-3" Property="vm.GetPropertyInfo(() => vm.Model.Rule_id)" Placeholder="Select Rule">
+            @foreach (var item in vmRules.Model)
+            {
+                <option value="@item.Id">@item.Title</option>
+            }
+        </SelectIntWithLabel>
+
+        <button type="submit" class="btn btn-radius-2 btn-primary float-right" @onclick="SubmitForm" >@saveButtonTitle</button>
+
+    </div>
+
+   
+ 
+
+
+
+
+}else{
+    <Loading/>
+}
+
+@code {
+
+    [Parameter]
+    public int ActionTakerId { get; set; }
+
+    [Parameter]
+    public string ActionTakerName { get; set; }
+
+    [Parameter]
+    public int RuleId { get; set; }
+
+    [Parameter]
+    public string RuleName { get; set; }
+
+    [Parameter]
+    public int RuleActionsId { get; set; }
+    [Parameter]
+    public string display { get; set; }
+
+
+    private bool hasError = false;
+    private string errorType = "warning";
+    private string errorMessage = "";
+
+    private string userName = null;
+
+    [Parameter]
+    public Csla.Blazor.IPropertyInfo Property { get; set; }
+
+    private string saveButtonTitle;
+
+    private async Task getName(string name)
+    {
+        userName = name;
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+
+
+        await UpdateTable();
+
+
+    }
+
+
+    private async Task UpdateTable()
+    {
+        await vmCare.RefreshAsync(() => CareListPortal.FetchAsync());
+        await vmRules.RefreshAsync(() => RulesListPortal.FetchAsync());
+        if (RuleActionsId == 0)
+        {
+            await vm.RefreshAsync(() => RulesEditPortal.CreateAsync(0, ActionTakerId)); //add ruleId
+            saveButtonTitle = "Insert";
+        }
+        else
+        {
+            await vm.RefreshAsync(() => RulesEditPortal.FetchAsync(RuleActionsId));
+            saveButtonTitle = "Update";
+        }
+
+        StateHasChanged();
+    }
+
+
+
+    [Parameter]
+    public EventCallback OnApplyParent { get; set; }
+
+    private async Task SubmitForm()
+    {
+        if (ActionTakerId != 0)
+        {
+            vm.Model.Action_Taker_id = ActionTakerId;
+        }
+        await vm.SaveAsync();
+
+        await UpdateTable();
+        await SendDataToParent();
+
+    }
+
+    private async Task SendDataToParent()
+    {
+   
+        await OnApplyParent.InvokeAsync();
+    }
+
+
+}

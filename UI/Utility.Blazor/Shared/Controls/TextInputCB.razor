@@ -1,0 +1,52 @@
+﻿<input @bind="TextValue" type="@InputType"
+       class="form-control form-control-user" disabled="@(!Property.CanWrite)" placeholder="@Placeholder" />
+
+<p class="text-danger">@Property.ErrorText</p>
+<p class="text-warning">@Property.WarningText</p>
+<p class="text-info">@Property.InformationText</p>
+
+@code {
+
+    [Parameter]
+    public Csla.Blazor.IPropertyInfo Property { get; set; }
+
+    [Parameter]
+    public string InputType { get; set; } = "text";
+
+    [Parameter]
+    public string cbValue { get; set; }
+
+    [Parameter]
+    public string Placeholder { get; set; }
+
+    private string TextValue
+    {
+        get => !string.IsNullOrWhiteSpace(cbValue) ? cbValue : (string)Property.Value;
+        set
+        {
+            if (!string.IsNullOrWhiteSpace(cbValue))
+            {
+                if (value != cbValue)
+                {
+                    Property.Value = value; 
+                }
+                else
+                {
+                    Property.Value = cbValue;
+                }
+            }
+            else
+            {
+                Property.Value = value;
+            }
+        }
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (!string.IsNullOrWhiteSpace(cbValue))
+        {
+            TextValue = cbValue;
+        }
+    }
+}

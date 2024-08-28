@@ -1,0 +1,22 @@
+﻿@page
+@using Microsoft.AspNetCore.Authentication
+@using Microsoft.AspNetCore.Authentication.Cookies
+@*@using Blazored.SessionStorage;
+@inject ISessionStorageService sessionstorage*@
+@attribute [IgnoreAntiforgeryToken]
+@functions {
+  public async Task<IActionResult> OnPost()
+  {
+
+    if (User != null && User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        
+      await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+      //SessionStorage
+      //await sessionstorage.SetItemAsync<string>("SessionUserId", null);
+
+    }
+
+    return Redirect("~/");
+  }
+}

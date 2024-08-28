@@ -1,0 +1,173 @@
+﻿@inherits LayoutComponentBase
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor httpContextAccessor
+@inject IJSRuntime JSRuntime
+@inject NavigationManager NavigationManager
+
+@* @inject Csla.IDataPortal<RSSFeedEdit> rssFeedDataPortal *@
+@using Csla.Blazor
+@using Csla.Rules
+@using System.Security.Claims;
+
+        @* <a href="Identity/Account/Login">Log in</a> *@ 
+
+        @* <a href="Identity/Account/Login">Log in</a>*@
+ 
+@*if((Csla.ApplicationContext.User.Identity==null ||
+!Csla.ApplicationContext.User.Identity.IsAuthenticated)
+&& !NavigationManager.Uri.Contains("ValidateEmail"))
+    {
+        <Community.Ui.Blazor.Pages.Account.RedirectLogin >
+        </Community.Ui.Blazor.Pages.Account.RedirectLogin>
+    }*@
+  
+     
+<!-- navbar start -->
+<div class="container-fluid p-0 nav-container">
+    <nav class="navbar navbar-expand-lg bg-white">
+        <div class="container-fluid">
+            <a class="navbar-brand"  @onclick='() => ActiveTab(SubViewNavTabsRules.Home)'><img src="/images/nav-logo.png" alt="navbar logo" class="nav-logo" /></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+                <ul class="navbar-nav m-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link d-lg-flex flex-lg-column align-items-lg-center justify-content-lg-center @(viewTab == SubViewNavTabsRules.Rules ? "active" : "" )" @onclick='() => ActiveTab(SubViewNavTabsRules.Rules)'
+                           aria-current="page" href="/">
+                            <i class="fa fa-user-lock mb-lg-2"></i>
+                            <span class="navelink-text">Rules</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link d-lg-flex flex-lg-column align-items-lg-center justify-content-lg-center @(viewTab == SubViewNavTabsRules.CareTeams ? "active" : "" )" @onclick='() => ActiveTab(SubViewNavTabsRules.CareTeams)'
+                           aria-current="page" href="/ActionTaker">
+                            <i class="fas fa-users mb-lg-2"></i>
+                            <span class="navelink-text">Action Takers</span>
+                        </a>
+                    </li>
+
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link d-lg-flex flex-lg-column align-items-lg-center justify-content-lg-center @(viewTab == SubViewNavTabsRules.RuleActions ? "active" : "") @(isDropdownOpen ? "show" : "")"
+                           aria-current="page" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-tools mb-lg-2"></i>
+                            <span class="navelink-text">Rule Actions</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-lg-center p-2">
+                            <li>
+                                <a class="dropdown-item" href="/Actions" @onclick='() => ActiveTab(SubViewNavTabsRules.RuleActions)'>
+                                    <i class="fas fa-play text-color-light me-2"></i>
+                                    <span class="profile-img-title">Actions</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="/category" @onclick='() => ActiveTab(SubViewNavTabsRules.RuleActions)'>
+                                    <i class="fas fa-tags text-color-light me-2"></i>
+                                    <span class="profile-img-title"> Categories </span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link d-lg-flex flex-lg-column align-items-lg-center justify-content-lg-center @(viewTab == SubViewNavTabsRules.Setup ? "active" : "") @(isDropdownOpenSetup ? "show" : "")"
+                           aria-current="page" href="#" role="button" data-bs-toggle="dropdown" >
+                            <i class="fas fa-cog fa-spin mb-lg-2"></i>
+                            <span class="navelink-text">Setup</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-lg-center p-2">
+                            <li>
+                                <a class="dropdown-item" href="/Module" @onclick='() => ActiveTab(SubViewNavTabsRules.Setup)'>
+                                    <i class="fas fa-cube text-color-light me-2"></i>
+                                    <span class="profile-img-title">Module</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="/Field" @onclick='() => ActiveTab(SubViewNavTabsRules.Setup)'>
+                                    <i class="fas fa-th-list text-color-light me-2"></i>
+                                    <span class="profile-img-title">Field</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="/Operator" @onclick='() => ActiveTab(SubViewNavTabsRules.Setup)'>
+                                    <i class="fas fa-exchange-alt text-color-light me-2"></i>
+                                    <span class="profile-img-title">Operator</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link d-lg-flex flex-lg-column align-items-lg-center justify-content-lg-center @(viewTab == SubViewNavTabsRules.CareTeamsDetail ? "active" : "" )" @onclick='() => ActiveTab(SubViewNavTabsRules.CareTeamsDetail)'
+                           aria-current="page" href="/Details">
+                            <i class="fas fa-info-circle mb-lg-2"></i>
+                            <span class="navelink-text">Details</span>
+                        </a>
+                    </li>
+                </ul>
+
+
+                <div class="align-items-center">
+        
+                    <div class="btn-group">
+                        <a class=""  role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="/images/profile-image.png" alt="profile-image" class="profile-image" />
+                           @*  <i class="fa fa-angle-down text-color-light"></i> *@
+                        </a>
+
+            </div>
+        </div>
+</div>
+        </div>
+    </nav>
+</div>
+
+<!-- End of Top Navbar -->
+@Body
+
+@code {
+
+    private string TabSession { get; set; }
+    private bool isDropdownOpen = false;
+    private bool isDropdownOpenSetup = false;
+
+    private SubViewNavTabsRules viewTab = SubViewNavTabsRules.Rules;
+
+    protected override async Task OnParametersSetAsync()
+    {
+
+        TabSession = httpContextAccessor.HttpContext.Session.GetString("MenuTabs") ?? "";
+        if (!string.IsNullOrEmpty(TabSession))
+        {
+            SubViewNavTabsRules viewModes = (SubViewNavTabsRules)Enum.Parse(typeof(SubViewNavTabsRules), TabSession);
+            await ActiveTab(viewModes);
+        }
+    }
+
+    private async Task ToggleDropdown()
+    {
+        isDropdownOpen = !isDropdownOpen;
+    }
+
+    private async Task ToggleDropdownSetup()
+    {
+        isDropdownOpenSetup = !isDropdownOpenSetup;
+    }
+
+    private async Task ActiveTab(SubViewNavTabsRules tabs)
+    {
+        await ToggleDropdown();
+        await ToggleDropdownSetup();
+
+        viewTab = tabs;
+       
+        // httpContextAccessor.HttpContext.Session.SetString("MenuTabs", tabs.ToString());
+        StateHasChanged(); 
+    }
+}

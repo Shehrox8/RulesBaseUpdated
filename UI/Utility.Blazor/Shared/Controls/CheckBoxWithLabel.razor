@@ -1,0 +1,36 @@
+﻿@if (Property.CanRead)
+{
+
+    <div class="@Col_Nos">
+        <div class="input-group-desc">
+            <label class="label">@Property.FriendlyName</label>
+            <div class="checkbox-container">
+                <BoolInputCheckBox Property="@Property" InputType="@InputType" Checked="@Checked" />
+                <span class="custom-checkbox"></span>
+            </div>
+        </div>
+    </div>
+@*<div class="@Col_Nos">
+    <div class="input-group-desc">
+        <label class="label">@(Property.FriendlyName)</label>
+
+            <BoolInputCheckBox Property="@Property" InputType="@InputType" Checked="@Checked" />
+       
+    </div>
+</div>*@
+}
+
+@code { [Parameter]
+    public Csla.Blazor.IPropertyInfo Property { get; set; }
+    [Parameter]
+    public string InputType { get; set; } = "checkbox";
+
+    [Parameter]
+    public string Width { get; set; } = "w-20";
+
+    [Parameter]
+    public string Checked { get; set; } = null;
+
+    [Parameter]
+    public string Col_Nos { get; set; } = "Col-2"; }
+

@@ -1,0 +1,37 @@
+﻿@inherits LayoutComponentBase
+<AuthorizeView>
+    <NotAuthorized>
+
+        @if (!context.User.Identity.IsAuthenticated)
+        {
+
+            <RedirectLogin />
+        }
+        else
+        {
+            <li class="nav-item">
+                <a class="nav-link" href="/Account/Login">
+                    <button class="btn btn-sm btn-outline-primary" style="padding: 5px 10px; border-radius: 5px; cursor: pointer;"><i class="fas fa-sign-in-alt"></i> Login</button>
+                </a>
+            </li>
+        }
+        @* <a href="Identity/Account/Login">Log in</a>  *@
+
+        @* <a href="Identity/Account/Login">Log in</a>*@
+    </NotAuthorized>
+</AuthorizeView>
+<header>
+    <NavBootstrapMenu />
+</header>
+
+<div class="container">
+    <main role="main" class="pb-3">
+        @Body
+    </main>
+</div>
+
+<footer class="border-top footer text-muted">
+    <div class="container">
+        &copy; 2020 - Diagram Designer
+    </div>
+</footer>

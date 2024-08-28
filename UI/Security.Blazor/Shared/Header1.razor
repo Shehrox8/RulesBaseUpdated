@@ -1,0 +1,276 @@
+﻿@using Csla.Blazor
+@using Csla.Rules
+@inject IJSRuntime JSRuntime
+@inject NavigationManager NavigationManager
+
+
+<!-- Topbar -->
+@*<nav class="navbar navbar-expand topbar static-top shadow" style="background-color: #fff;">*@
+<nav class="navbar navbar-expand topbar static-top shadow">
+    <!-- Brand -->
+    <div class="d-flex align-items-center">
+        <a class="navbar-brand" style="color: #1C0064">
+            <i class="fa fa-book"></i>
+            Alkhwadim
+        </a>
+    </div>
+
+    <div class="topbar-divider d-none d-sm-block"></div>
+
+    <!-- Centered Tabs -->
+    @*   <div class="d-flex align-items-center justify-content-center flex-grow-1">
+    <ul class="nav" id="myTab" role="tablist">
+    <li class="nav-item">
+    <a class="nav-link @(activeTab == "personal" ? "active" : "")" id="personal-tab" data-toggle="pill" href="#personal" role="tab"
+    aria-controls="personal" aria-selected="true" @onclick='() => ChangeTab("personal")'>
+    <button class="btn @(activeTab == "personal" ? "btn-primary" : "btn-outline-primary")">Personal</button>
+    </a>
+    </li>
+    <li class="nav-item">
+    <a class="nav-link @(activeTab == "school" ? "active" : "")" id="school-tab" data-toggle="pill" href="#school" role="tab"
+    aria-controls="school" aria-selected="false" @onclick='() => ChangeTab("school")'>
+    <button class="btn @(activeTab == "school" ? "btn-primary" : "btn-outline-primary")">School</button>
+    </a>
+    </li>
+    </ul>
+    </div>*@
+
+ @*   <div class="d-flex align-items-center justify-content-center flex-grow-1" id="centeredmainTabs">
+        <ul class="nav" id="myTab" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link @(activeTab == "personal" ? "active" : "")" id="personal-tab" data-toggle="pill" href="#personal" role="tab" aria-controls="personal" aria-selected="true" @onclick='() => ChangeTab("personal")'>
+                    <button class="btn @(activeTab == "personal" ? "btn-custom-active" : "btn-custom-outline")">Personal</button>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link @(activeTab == "school" ? "active" : "")" id="school-tab" data-toggle="pill" href="#school" role="tab" aria-controls="school" aria-selected="false" @onclick='() => ChangeTab("school")'>
+                    <button class="btn @(activeTab == "school" ? "btn-custom-active" : "btn-custom-outline")">School</button>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link @(activeTab == "admin" ? "active" : "")" id="admin-tab" data-toggle="pill" href="#admin" role="tab" aria-controls="admin" aria-selected="false" @onclick='() => ChangeTab("admin")'>
+                    <button class="btn @(activeTab == "admin" ? "btn-custom-active" : "btn-custom-outline")">Admin</button>
+                </a>
+            </li>
+        </ul>
+    </div>*@
+
+    @*    <div class="form-check form-switch mx-4">
+    <input class="form-check-input p-2"
+    type="checkbox"
+    role="switch"
+    id="flexSwitchCheckChecked"
+
+    @onclick='() => ThemeFunction()' />
+    </div>*@
+
+    <!-- Topbar Navbar -->
+    <ul class="navbar-nav ml-auto">
+
+        <!-- Nav Item - Alerts -->
+        <!-- <li class="nav-item dropdown no-arrow mx-1">
+            <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button"
+                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="fas fa-bell fa-fw"></i>
+
+                <span class="badge badge-danger badge-counter">3+</span>
+            </a>
+
+            <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                aria-labelledby="alertsDropdown">
+                <h6 class="dropdown-header">
+                    Alerts Center
+                </h6>
+                <a class="dropdown-item d-flex align-items-center" href="#">
+                    <div class="mr-3">
+                        <div class="icon-circle bg-primary">
+                            <i class="fas fa-file-alt text-white"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="small text-gray-500">December 12, 2019</div>
+                        <span class="font-weight-bold">A new monthly report is ready to download!</span>
+                    </div>
+                </a>
+                <a class="dropdown-item d-flex align-items-center" href="#">
+                    <div class="mr-3">
+                        <div class="icon-circle bg-success">
+                            <i class="fas fa-donate text-white"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="small text-gray-500">December 7, 2019</div>
+                        $290.29 has been deposited into your account!
+                    </div>
+                </a>
+                <a class="dropdown-item d-flex align-items-center" href="#">
+                    <div class="mr-3">
+                        <div class="icon-circle bg-warning">
+                            <i class="fas fa-exclamation-triangle text-white"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="small text-gray-500">December 2, 2019</div>
+                        Spending Alert: We've noticed unusually high spending for your account.
+                    </div>
+                </a>
+                <a class="dropdown-item text-center small text-gray-500" href="#">Show All Alerts</a>
+            </div>
+        </li> -->
+
+
+        <div class="topbar-divider d-none d-sm-block"></div>
+
+
+        @*    <AuthorizeView>
+        <Authorized>
+        Hello, @context.User.Identity?.Name!
+        <form method="post" action="Identity/Account/LogOut">
+        <button type="submit" class="nav-link btn btn-link">Log out</button>
+        </form>
+        </Authorized>
+        <NotAuthorized>
+        <a href="Identity/Account/Login">Log in</a>
+        </NotAuthorized>
+        </AuthorizeView>*@
+        @*  <AuthorizeView>
+        <Authorized>*@
+        <AuthorizeView>
+            <Authorized>
+
+
+                <!-- Nav Item - User Information -->
+                <li class="nav-item dropdown no-arrow">
+                    <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <span class="mr-2 d-none d-lg-inline text-gray-600 small">
+                            @*Hello, @context.User.Identity.Name*@
+                            @*    @("Hello, " + Csla.ApplicationContext.User.Identity.Name)*@
+                            Hello, @context.User.Identity?.Name!
+                        </span>
+                        <i class="fas fa-user-circle fa-sm fa-fw mr-2 text-gray-600"></i>
+                    </a>
+                    <!-- Dropdown - User Information -->
+                    <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                         aria-labelledby="userDropdown">
+                        <a class="dropdown-item" href="userprofileedit">
+                            <i class="fas fa-user fa-fw mr-2 text-gray-600"></i>
+                            Profile
+                        </a>
+
+                        <a class="dropdown-item" href="useractions">
+                            <i id="headerdropdown" class="fa fa-mouse-pointer fa-sm fa-fw mr-2 text-gray-600"></i>
+                            User Actions
+                        </a>
+
+                        <a class="dropdown-item" href="prefrences">
+                            <i id="headerdropdown" class="fa fa-list fa-sm fa-fw mr-2 text-gray-600"></i>
+                            Prefrences
+                        </a>
+                        @*                        <button class="dropdown-item" data-toggle="modal" data-target="#prefrences" data-backdrop="static" data-keyboard="false">
+
+                        <i id="headerdropdown" class="fa fa-list fa-sm fa-fw mr-2 text-gray-600"></i>
+                        Prefrences
+                        </button>*@
+
+                        @*           <button type="button" class="dropdown-item" data-toggle="modal" data-target="#prefrences" data-backdrop="static" data-keyboard="false">
+                        <span style="display: inline-block; text-align: center;">
+                        <i id="headerdropdown" class="fa fa-list fa-sm fa-fw mr-2 text-gray-600"></i>
+                        </span> Prefrences
+                        </button>*@
+                        @*<UserPrefrencesModal />*@
+
+                        <div class="dropdown-divider"></div>
+
+                        @*       <form method="post" action="Identity/Account/LogOut">
+                        <button type="submit" class="nav-link btn btn-link">Log out</button>
+                        </form>*@
+                        @*<form method="post" action="Identity/Account/LogOut"
+                        <a class="dropdown-item"  >
+                        <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                        Logout
+                        </a>
+                        </form>*@
+                        <form method="post" action="Identity/Account/LogOut">
+                            <button id="logoutheader" type="submit" class="dropdown-item btn btn-link">
+                                <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i> Log out
+                            </button>
+                        </form>
+
+
+                    </div>
+                </li>
+            </Authorized>
+            <NotAuthorized>
+
+                @*   @if(!context.User.Identity.IsAuthenticated){
+
+                <RedirectLogin/>
+                }
+                else
+                {*@
+                <li class="nav-item">
+                    <a class="nav-link" href="/Account/Login">
+                        <button class="btn btn-sm btn-outline-primary" style="padding: 5px 10px; border-radius: 5px; cursor: pointer;"><i class="fas fa-sign-in-alt"></i> Login</button>
+                    </a>
+                </li>
+                @*}*@
+                @* <a href="Identity/Account/Login">Log in</a>*@  
+
+                @* <a href="Identity/Account/Login">Log in</a>*@
+            </NotAuthorized>
+        </AuthorizeView>
+        @* </NotAuthorized>
+        </AuthorizeView>*@
+
+    </ul>
+
+
+
+</nav>
+
+@code {
+
+    private async Task ToggleSidebar(string sidebarId, string navbarId)
+    {
+        await JSRuntime.InvokeVoidAsync("toggleSidebar", sidebarId, navbarId);
+    }
+
+    private string activeTab = "personal";
+
+    private void ChangeTab(string tab)
+    {
+        activeTab = tab;
+
+        StateHasChanged();
+
+        if (tab == "personal")
+        {
+            NavigationManager.NavigateTo("/");
+        }
+        else if (tab == "school")
+        {
+            NavigationManager.NavigateTo("/index");
+
+        }
+        else if (tab == "admin")
+        {
+            NavigationManager.NavigateTo("/index");
+
+        }
+        StateHasChanged();
+        setActive(activeTab);
+    }
+
+    private void setActive(string activeTab)
+    {
+        JSRuntime.InvokeVoidAsync("setActive", activeTab);
+    }
+
+    private async Task ThemeFunction()
+    {
+        await JSRuntime.InvokeVoidAsync("ThemeFunction");
+    }
+
+
+}

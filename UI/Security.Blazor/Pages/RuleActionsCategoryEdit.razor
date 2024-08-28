@@ -1,0 +1,165 @@
+﻿@page "/RuleActionsCategoryEdit"
+@page "/RuleActionsCategoryEdit/{Id:int}/{ParentId:int}"
+@using  Csla.Blazor
+@using  Csla.Rules
+@inject Csla.Blazor.ViewModel<RuleActions_CategoryEdit> vm
+@inject Csla.IDataPortal<RuleActions_CategoryEdit> RuleActionCategoryEditPortal
+
+@inject Csla.Blazor.ViewModel<RuleActions_CategoryList> vmCategory
+@inject Csla.IDataPortal<RuleActions_CategoryList> RuleActionCategoryListPortal
+
+@inject NavigationManager NavigationManager
+
+<p class="text-danger">@vm.ViewModelErrorText</p>
+
+
+<div class="container-fluid status-bar">
+    <div class="top-bar d-flex justify-content-between align-items-center">
+        <h4 class="topbar-title">
+            Category
+        </h4>
+
+        <a href="/category" style="text-decoration: none; margin-left: 10px;">
+                    <button class="btn filterbtn btn-sm" style="border-radius:8px" data-toggle="tooltip" data-placement="top"
+                    title="View Category List">
+                        <i class="fa fa-list"> </i> Back to List
+                    </button>
+                </a>
+    </div>
+
+    @if (hasError)
+    {
+        <Alerts message=@errorMessage type=@errorType />
+    }
+</div>
+<!-- navbar end -->
+
+       
+@if (vm.Model == null)
+{
+<Loading /> }
+else
+{
+
+        <div class="container-fluid main-content bg-gray">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 m-auto">
+                    <div class="card">
+                        <div class="card-body">
+
+                            <div class="row">
+
+                                <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Code)" />
+                                <TextAreaRowWithLabelA Col_Nos="mb-2" ShowCount=true Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Description)" />
+                                <SelectWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Type)">
+                                    <option value="Rule">Rule</option>
+                                    <option value="Food">Food</option>
+                                </SelectWithLabel>
+                                <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Parent_Cat)">
+                                    @foreach (var parent in vmCategory.Model)
+                                    {
+                                        <option value="@parent.Id" selected="@(parent.Id == ParentId)">@parent.Code</option>
+                                    }
+                                </SelectIntWithLabel>
+                                </div>
+                            <br>
+
+
+                            @if (Id == 0)
+                            {
+                                <button type="submit" class="btn btn-radius-2 btn-primary float-right" @onclick="SubmitForm" disabled="@(!vm.Model.IsSavable)">@saveButtonTitle</button>
+                            }
+                            else
+                            {
+                                <button type="submit" class="btn btn-radius-2 btn-primary float-right" @onclick="SubmitForm">@saveButtonTitle</button>
+                            }
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+}
+
+@code {
+    [Parameter]
+
+    public int Id { get; set; }
+    [Parameter]
+
+    public int ParentId { get; set; }
+
+    private string saveButtonTitle = "Insert";
+    private bool hasError = false;
+    private string errorType = "warning";
+    private string errorMessage = "";
+
+    protected override void OnInitialized()
+    {
+        vm.Saved += () => NavigationManager.NavigateTo("/RuleActionsCategory");
+        vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+
+        try
+        {
+
+            await vmCategory.RefreshAsync(() => RuleActionCategoryListPortal.FetchAsync("Rule",false));
+        if (Id == 0)
+        {
+                await vm.RefreshAsync(() => RuleActionCategoryEditPortal.CreateAsync());
+            saveButtonTitle = "Insert";
+        }
+        else
+        {
+                await vm.RefreshAsync(() => RuleActionCategoryEditPortal.FetchAsync(Id));
+            saveButtonTitle = "Update";
+        }
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+    }
+
+
+    private async Task SubmitForm()
+    {
+        try
+        {
+            await vm.SaveAsync();
+
+            NavigationManager.NavigateTo("/RuleActionsCategory");
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+    }
+
+
+}

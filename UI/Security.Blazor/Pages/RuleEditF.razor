@@ -1,0 +1,430 @@
+﻿@page "/rulesedit"
+@page "/rulesedit/{Id:int}"
+@using Csla.Blazor
+@using Csla.Rules
+@inject Csla.Blazor.ViewModel<RulesEdit> vm
+@inject Csla.IDataPortal<RulesEdit> RulesEditPortal
+
+@inject Csla.Blazor.ViewModel<ModulesList> vmModule
+@inject Csla.IDataPortal<ModulesList> ModuleListPortal
+
+@inject Csla.Blazor.ViewModel<FieldsList> vmField
+@inject Csla.IDataPortal<FieldsList> FieldListPortal
+
+@inject Csla.Blazor.ViewModel<OperatorsList> vmOperator
+@inject Csla.IDataPortal<OperatorsList> OperatorListPortal
+
+@inject NavigationManager NavigationManager
+
+<p class="text-danger">@vm.ViewModelErrorText</p>
+
+<div class="container-fluid status-bar">
+    <div class="top-bar d-flex justify-content-between align-items-center">
+        <h4 class="topbar-title">Rules @* @ModuleSelected - @FieldSelected - @DataTypeSelected - @OperatorSelected *@</h4>
+        <a href="/" style="text-decoration: none; margin-left: 10px;">
+            <button class="btn filterbtn btn-sm" style="border-radius:8px" data-toggle="tooltip" data-placement="top" title="View List">
+                <i class="fa fa-list"></i> Back to List
+            </button>
+        </a>
+    </div>
+    @if (hasError)
+    {
+        <Alerts message=@errorMessage type=@errorType />
+    }
+</div>
+
+@if (vm.Model == null)
+{
+    <Loading />
+}
+else
+{
+    <div class="container-fluid main-content bg-gray">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 m-auto">
+                    <div class="card">
+                        <div class="card-body">
+                            @if (Id >= 1)
+                            {
+                                <div class="d-flex justify-content-center align-items-center mb-3">
+                                    <a @onclick="(() => detectTabClick(SubViewRuleForm.Information))">
+                                        @if (viewMode == SubViewRuleForm.Information)
+                                        {
+                                            <i class="fa-regular fa-circle-dot me-md-2 text-color-primary"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-regular fa-circle me-md-2 text-color-primary"></i>
+                                        }
+                                        <span class="login-lead text-color-primary">Information</span>
+                                    </a>
+                                    <hr class="mx-sm-2" width="100px" />
+                                    <a @onclick="(() => detectTabClick(SubViewRuleForm.RuleActions))">
+                                        @if (viewMode == SubViewRuleForm.RuleActions)
+                                        {
+                                            <i class="fa-regular fa-circle-dot me-md-2 text-color-primary"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-regular fa-circle me-md-2 text-color-primary"></i>
+                                        }
+                                        <span class="login-lead text-color-primary">Rule Actions</span>
+                                    </a>
+                                </div>
+                            }
+                            else
+                            {
+                            <div class="d-flex justify-content-center align-items-center mb-3">
+                                <a @onclick="(() => detectTabClick(SubViewRuleForm.Information))">
+                                    @if (viewMode == SubViewRuleForm.Information)
+                                    {
+                                        <i class="fa-regular fa-circle-dot me-md-2 text-color-primary"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fa-regular fa-circle me-md-2 text-color-primary"></i>
+                                    }
+                                    <span class="login-lead text-color-primary">Information</span>
+                                </a>
+                                </div>
+                            }
+                            @if(viewMode == SubViewRuleForm.Information)
+                            {
+                                
+                            <div class="row">
+                                <TextInputWithLabel Col_Nos="mb-2" ShowCount=true Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Title)" />
+                                <TextAreaRowWithLabelA Col_Nos="mb-2" ShowCount=true Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Description)" />
+                                    <div class="d-flex justify-content-between">
+                                    @if (vm.Model.Sms == 1)
+                                    {
+                                        <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Sms)" Checked="checked" />
+                                    }
+                                    else
+                                    {
+                                            <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Sms)" />
+                                    }
+                                    @if (vm.Model.Email == 1)
+                                    {
+                                            <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Email)" Checked="checked" />
+                                    }
+                                    else
+                                    {
+                                            <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Email)" />
+                                    }
+                                    @if (vm.Model.Active == 1)
+                                    {
+                                            <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Active)" Checked="checked" />
+                                    }
+                                    else
+                                    {
+                                            <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Active)" />
+                                    }
+                                    </div >
+                                <SelectWithLabel Alert=true Col_Nos="mb-2" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Severity)">
+                                    <option value="Emergency">Emergency</option>
+                                    <option value="Medium Emergency">Medium Emergency</option>
+                                    <option value="Nomal Emergency">Nomal Emergency</option>
+                                </SelectWithLabel>
+                            </div>
+
+                            <div class="form-group row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label profile-img-title mb-2">Module</label>
+                                        <select class="form-control" id="module" @onchange="ModuleSelection">
+                                            <option value="" disabled selected>~ Select ~</option>
+                                            @foreach(var module in vmModule.Model)
+                                            {
+                                                <option value="@module.Table_Name">@module.Table_User_Friendly_Name</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label profile-img-title mb-2">Field</label>
+                                        <select class="form-control" id="field" @onchange="FieldSelection">
+                                            <option value="" disabled selected>~ Select ~</option>
+                                            @foreach (var field in vmField.Model)
+                                            {
+                                                <option value="@field.Field_Name">@field.Field_User_Friendly_Name</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="form-group row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label profile-img-title mb-2">Operator</label>
+                                        <select class="form-control" id="operator" @onchange="OperatorSelection">
+                                            <option value="" disabled selected>~ Select ~</option>
+                                            @foreach (var operators in vmOperator.Model)
+                                            {
+                                                <option value="@operators.Operator">@operators.Operator_User_Friendly_Name</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label profile-img-title mb-2">Value</label>
+                                        <input type="text" @onchange="ValueSelection" class="form-control form-control-user" Placeholder="Type Here..." />
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label class="form-label profile-img-title mb-2 mt-2">Where Clause</label>
+                                        @if (Id == 0)
+                                        {
+                                            <textarea @bind-value="whereClause" @bind-value:event="oninput"
+                                                      class="form-control form-control-user" Placeholder="Type Here..."
+                                                      readonly />
+                                        }
+                                        else
+                                        {
+                                            <textarea @bind-value="whereClause" @bind-value:event="oninput"
+                                                      class="form-control form-control-user" Placeholder="Type Here..."
+                                                      />
+                                        }
+                                      
+                                    </div>
+                                </div>
+                            </div>
+
+                            <br>
+
+                            @if (Id == 0)
+                            {
+                                <button type="submit" class="btn btn-radius-2 btn-primary float-right" @onclick="SubmitForm" disabled="@(!vm.Model.IsSavable)">@saveButtonTitle</button>
+                            }
+                            else
+                            {
+                                    <button type="submit" class="btn btn-radius-2 btn-primary float-right" @onclick="SubmitForm">@saveButtonTitle</button>
+                                }
+                            }
+                            else
+                            {
+                                <RuleActions Id="@Id" Rule_Name="@vm.Model.Title"/>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+
+    [Parameter]
+    public int Id { get; set; }
+
+    private SubViewRuleForm viewMode = SubViewRuleForm.Information;
+    private string saveButtonTitle = "Insert";
+    private bool hasError = false;
+    private string errorType = "warning";
+    private string errorMessage = "";
+
+    private string whereClause = "";
+
+    private string ModuleSelected = "";
+    private string FieldSelected = "";
+    private string OperatorSelected = "";
+    private string DataTypeSelected = "";
+    private string ValueSelected = "";
+
+    private string FormatSelected = "";
+
+    public async Task FetchFields(string table_name)
+    {
+        await vmField.RefreshAsync(() => FieldListPortal.FetchAsync(table_name));
+        if (vmField.Model.Any())
+        {
+            DataTypeSelected = vmField.Model.First().Field_Data_Type;
+        }
+        await vmOperator.RefreshAsync(() => OperatorListPortal.FetchAsync(DataTypeSelected));
+
+        StateHasChanged();
+    }
+    private void detectTabClick(SubViewRuleForm tabs)
+    {
+        viewMode = tabs;
+        StateHasChanged();
+    }
+    public async Task FetchOperator(string data_type)
+    {
+        await vmOperator.RefreshAsync(() => OperatorListPortal.FetchAsync(data_type));
+
+        StateHasChanged();
+    }
+
+    private async Task UpdateWhereClause()
+    {
+        var existingClauses = new List<string>();
+
+        if (Id != 0)
+        {
+            existingClauses = whereClause
+                .Split(new[] { " AND " }, StringSplitOptions.None)
+                .Select(clause => clause.Trim())
+                .Where(clause => !string.IsNullOrWhiteSpace(clause))
+                .ToList();
+        }
+
+        if (!string.IsNullOrWhiteSpace(ModuleSelected) &&
+            !string.IsNullOrWhiteSpace(FieldSelected) &&
+             !string.IsNullOrWhiteSpace(OperatorSelected) &&
+             !string.IsNullOrWhiteSpace(ValueSelected))
+        {
+            var formattedValue = FormatValue(ValueSelected, DataTypeSelected);
+            var newClause = $"{ModuleSelected}.{FieldSelected} {OperatorSelected} {formattedValue}".Trim();
+
+            if (!existingClauses.Contains(newClause))
+            {
+                existingClauses.Add(newClause);
+            }
+        }
+        whereClause = string.Join(" AND ", existingClauses).Trim();
+    }
+
+
+
+
+    private async Task FieldSelection(ChangeEventArgs e)
+    {
+        FieldSelected = e.Value.ToString();
+        DataTypeSelected = vmField.Model?.FirstOrDefault(
+                           s => s.Field_Name == FieldSelected)?.Field_Data_Type;
+        await FetchOperator(DataTypeSelected);
+        await UpdateWhereClause();
+    }
+
+    private async Task ModuleSelection(ChangeEventArgs e)
+    {
+        ModuleSelected = e.Value.ToString();
+        await FetchFields(ModuleSelected);
+
+        // No need to reset whereClause here
+        await UpdateWhereClause();
+    }
+
+    private async Task OperatorSelection(ChangeEventArgs e)
+    {
+        OperatorSelected = e.Value.ToString();
+
+        // FormatSelected = vmOperator.Model?.Where(
+        //                   s => s.Operator == OperatorSelected)?.FirstOrDefault;
+        await UpdateWhereClause();
+    }
+
+    private async Task ValueSelection(ChangeEventArgs e)
+    {
+        ValueSelected = e.Value.ToString();
+        await UpdateWhereClause();
+    }
+
+
+    private string FormatValue(string value, string dataType)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+            return "";
+
+        switch (dataType.ToLower())
+        {
+            case "string":
+                return $"'{value}'";
+            case "varchar":
+                return $"'{value}'";
+            case "integer":
+            case "number":
+            case "float":
+            case "double":
+                return value;
+            case "boolean":
+                return value.ToLower() == "true" ? "TRUE" : "FALSE";
+            default:
+                return value;
+        }
+    }
+
+    protected override void OnInitialized()
+    {
+        vm.Saved += () => NavigationManager.NavigateTo("/");
+        vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        try
+        {
+            await vmModule.RefreshAsync(() => ModuleListPortal.FetchAsync());
+            if (vmModule.Model.Any())
+            {
+                ModuleSelected = vmModule.Model.First().Table_Name;
+            }
+            await vmField.RefreshAsync(() => FieldListPortal.FetchAsync(ModuleSelected));
+            if (vmField.Model.Any())
+            {
+                DataTypeSelected = vmField.Model.First().Field_Data_Type;
+            }
+            await vmOperator.RefreshAsync(() => OperatorListPortal.FetchAsync(DataTypeSelected));
+
+            if (Id == 0)
+            {
+                await vm.RefreshAsync(() => RulesEditPortal.CreateAsync());
+                saveButtonTitle = "Insert";
+            }
+            else
+            {
+                await vm.RefreshAsync(() => RulesEditPortal.FetchAsync(Id));
+                whereClause = vm.Model.Where_Clause;
+                saveButtonTitle = "Update";
+            }
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+    }
+
+
+    private async Task SubmitForm()
+    {
+        try
+        {
+            vm.Model.Where_Clause = whereClause;
+            await vm.SaveAsync();
+            NavigationManager.NavigateTo("/");
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+    }
+}

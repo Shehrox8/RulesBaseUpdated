@@ -1,0 +1,19 @@
+﻿@if (Property.CanRead)
+{
+
+    <div class="name">@(Property.FriendlyName)</div>
+
+            <TextInput Property="@Property" InputType="@InputType" />
+
+}
+
+@code { [Parameter]
+    public Csla.Blazor.IPropertyInfo Property { get; set; }
+    [Parameter]
+    public string InputType { get; set; } = "text";
+
+    [Parameter]
+    public string Width { get; set; } = "w-75";
+    
+    
+    }

@@ -1,0 +1,150 @@
+﻿@page "/ActionTakerEdit"
+@page "/ActionTakerEdit/{Id:int}"
+@using  Csla.Blazor
+@using  Csla.Rules
+@inject Csla.IDataPortal<Action_TakerEdit> Action_TakerEditPortal
+@inject Csla.Blazor.ViewModel<Action_TakerEdit> vm
+@inject NavigationManager NavigationManager
+
+
+<p class="text-danger">@vm.ViewModelErrorText</p>
+
+
+<div class="container-fluid status-bar">
+    <div class="top-bar d-flex justify-content-between align-items-center">
+        <h4 class="topbar-title">
+          
+            Action Taker
+        </h4>
+
+        <a href="/ActionTaker" style="text-decoration: none; margin-left: 10px;">
+                    <button class="btn filterbtn btn-sm" style="border-radius:8px" data-toggle="tooltip" data-placement="top"
+                            title="View Action Takers List">
+                        <i class="fa fa-list"> </i> Back to List
+                    </button>
+                </a>
+   
+    </div>
+
+    @if (hasError)
+    {
+        <Alerts message=@errorMessage type=@errorType />
+    }
+</div>
+<!-- navbar end -->
+
+       
+@if (vm.Model == null)
+{
+<Loading /> }
+else
+{
+
+        <div class="container-fluid main-content bg-gray">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 m-auto">
+                    <div class="card">
+                        <div class="card-body">
+
+                            <div class="row">
+
+                            <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Name)" />
+                            <TextAreaRowWithLabelA Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Description)" />
+                            </div>
+                            <br>
+
+
+                            @if (Id == 0)
+                            {
+                                <button type="submit" class="btn btn-radius-2 btn-primary float-right" @onclick="SubmitForm" disabled="@(!vm.Model.IsSavable)">@saveButtonTitle</button>
+                            }
+                            else
+                            {
+                                <button type="submit" class="btn btn-radius-2 btn-primary float-right" @onclick="SubmitForm">@saveButtonTitle</button>
+                            }
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+}
+
+@code {
+    [Parameter]
+
+    public int Id { get; set; }
+
+    private string saveButtonTitle = "Insert";
+    private bool hasError = false;
+    private string errorType = "warning";
+    private string errorMessage = "";
+
+    protected override void OnInitialized()
+    {
+        vm.Saved += () => NavigationManager.NavigateTo("/ActionTaker");
+        vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+
+        try
+        {
+        if (Id == 0)
+        {
+                await vm.RefreshAsync(() => Action_TakerEditPortal.CreateAsync());
+            saveButtonTitle = "Insert";
+        }
+        else
+        {
+                await vm.RefreshAsync(() => Action_TakerEditPortal.FetchAsync(Id));
+            saveButtonTitle = "Update";
+        }
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+    }
+
+
+    private async Task SubmitForm()
+    {
+        try
+        {
+            // vm.Model.Active = 1;
+            await vm.SaveAsync();
+
+            NavigationManager.NavigateTo("/ActionTaker");
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+    }
+
+
+}

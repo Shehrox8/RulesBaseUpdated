@@ -1,0 +1,34 @@
+﻿@if (Property.CanRead)
+{
+    <div class="@Col_Nos">
+        <label class="label">@(Property.FriendlyName)</label>
+        <NumberInputA Property="@Property"
+                Placeholder="@Placeholder"
+                myInputType="@myInputType" />
+
+    </div>
+
+
+
+}
+
+@code {
+
+    [Parameter]
+    public Csla.Blazor.IPropertyInfo Property { get; set; }
+    [Parameter]
+    public Syncfusion.Blazor.Inputs.InputType myInputType { get; set; } = InputType.Number;
+
+
+    [Parameter]
+    public string Width { get; set; } = "w-75";
+
+    [Parameter]
+    public string Col_Nos { get; set; } = "Col-2";
+
+    [Parameter]
+    public string divSize { get; set; } = "mb-4";
+
+    [Parameter]
+    public string Placeholder { get; set; } = "Type Here..";
+}

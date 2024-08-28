@@ -1,0 +1,61 @@
+﻿@using System.Reflection;
+@using System.ComponentModel.DataAnnotations;
+
+@if (Property.CanRead)
+{
+
+    <div class="@Col_Nos">
+        <div class="row">
+                <div class="col-sm-3 pr-0">
+                    <label class="form-label profile-img-title mb-2 ">
+                @(Property.FriendlyName) :
+                @if (RequiredCheck())
+                {
+                    <span style="color:red; margin-left:8px">*</span>
+                }
+            </label>
+                </div>
+            <div class="col-sm-1 pl-0">
+                <BoolInputCheckBox Property="@Property" Checked="@Checked" />
+                </div>
+
+        </div>
+     
+        
+    </div>
+
+}
+
+@code { [Parameter]
+    public Csla.Blazor.IPropertyInfo Property { get; set; }
+    //[Parameter]
+    //public string InputType { get; set; } = "checkbox";
+
+    [Parameter]
+    public string Width { get; set; } = "w-20";
+
+    [Parameter]
+    public bool label { get; set; } = true;
+
+    [Parameter]
+    public string Checked { get; set; } = null;
+
+    [Parameter]
+    public string Col_Nos { get; set; } = "Col-2";
+
+    private bool RequiredCheck()
+    {
+
+        var required = Property.GetPropertyInfo().GetCustomAttribute<RequiredAttribute>();
+        if (required != null)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+}
+

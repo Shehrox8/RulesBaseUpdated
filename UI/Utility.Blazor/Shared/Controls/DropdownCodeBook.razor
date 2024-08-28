@@ -1,0 +1,149 @@
+﻿@inject Csla.IDataPortal<CodeBookList> codeBookListPortal
+
+
+<div class="@Col_Nos">
+ 
+    <label class="form-label profile-img-title mb-2">@labeltext()</label>
+        @if (myTValue == "string")
+        {
+            <SfDropDownList TValue="string" TItem="CodeBookInfo"
+                       @bind-Value="@TextValue"
+                       ShowClearButton
+                       Enabled="@enabled"
+                       Placeholder="@placeholdertext"
+                       DataSource="@_CodeBookList">
+
+                <DropDownListEvents TItem="CodeBookInfo"
+                                TValue="string"
+                                ValueChange="@OnStrValueChanged"
+                                Created="@OnCreated">
+                </DropDownListEvents>
+
+
+                <DropDownListFieldSettings Value="@Code_Value" 
+                                           Text="@Display_Value"></DropDownListFieldSettings>
+        </SfDropDownList>
+        }
+        else
+        {
+            <SfDropDownList TValue="int?" TItem="CodeBookInfo"
+                        @bind-Value="@IntValue"
+                        ShowClearButton
+                        Enabled="@enabled"
+                        Placeholder="@placeholdertext"
+                        DataSource="@_CodeBookList">
+
+                <DropDownListFieldSettings Value="@Code_Value"
+                                           Text="@Display_Value"></DropDownListFieldSettings>
+            </SfDropDownList>
+        }
+        
+     <span class="text-danger"> @Property.ErrorText</span>
+    <span class="text-warning">@Property.WarningText</span>
+    <span class="text-info">   @Property.InformationText</span>
+    </div>
+
+
+@code {
+
+    [Parameter]
+    public string customlabel { get; set; }
+
+    public object labeltext()
+    {
+        if (customlabel == null)
+        {
+            customlabel = Property.FriendlyName;
+        }
+        return customlabel;
+    }
+
+    [Parameter]
+    public bool enabled { get; set; } = true;
+
+    [Parameter]
+    public string Col_Nos { get; set; } = "mb-4";
+
+    [Parameter]
+    public Csla.Blazor.IPropertyInfo Property { get; set; }
+
+    [Parameter]
+    public string placeholdertext { get; set; } = "";
+
+    [Parameter]
+    public string Table_Name{ get;set; }
+
+    [Parameter]
+    public string Code_Name{ get;set; }
+
+    [Parameter]
+    public String Code_Value{ get;set; }
+
+    [Parameter]
+    public string Display_Value{ get;set; }
+
+    [Parameter]
+    public string myTValue { get; set; } = "string";
+
+    [Parameter]
+    public EventCallback<string> OnStrValueChangedParent { get; set; }
+
+    private async Task OnStrValueChanged(ChangeEventArgs<string, Security.Library.Admin.CodeBookInfo> args)
+    {
+        await OnStrValueChangedParent.InvokeAsync(TextValue);
+
+    }
+    private async Task OnCreated(object args)
+    {
+        await OnStrValueChangedParent.InvokeAsync(TextValue);
+
+    }
+    //[Parameter]
+    //public EventCallback<Int32> OnIntValueChangedParent { get; set; }
+
+    // private async Task  OnIntValueChanged(ChangeEventArgs<Int32, CodeBookInfo> args)
+    //        {
+    //        await OnIntValueChangedParent.InvokeAsync( args.Value);
+
+    //}
+
+
+
+    private Security.Library.Admin.CodeBookList _CodeBookList;
+
+    protected override  async Task OnParametersSetAsync()
+    {
+        _CodeBookList = await  codeBookListPortal.FetchAsync(Table_Name, Code_Name,null,null);
+        //_CodeBookList = Security.Library.Admin.CodeBookList.GetCodeBookList(Table_Name, Code_Name);
+    }
+
+    private string TextValue
+    {
+        get => (string)Property.Value;
+        set => Property.Value = value;
+    }
+
+    private int? IntValue
+    {
+        get => (int?)Property.Value;
+        set => Property.Value = value;
+    }
+
+
+    /* private  async Task<string> TextValue
+      {
+          get
+          {
+              return await Property.Value;
+          }
+          // =>  (string)Property.Value;
+          set
+          {
+              Property.Value=value;
+             await   OnStrValueChangedParent.InvokeAsync(value);
+          }
+          //=> Property.Value = value;
+      }*/
+
+   
+}

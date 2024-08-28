@@ -1,0 +1,291 @@
+/* .wrapper .tabs_wrap {
+    margin-right: 90px;
+} */
+
+.wrapper .tabs_wrap ul li {
+    width: 120px; /* Adjust the width as per your requirement */
+    height: 36px;
+    text-align: center;
+    background: transparent;
+    background: #fff;
+    border: 1px solid #1A006D;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: -5px
+}
+
+    .wrapper .tabs_wrap ul li:first-child {
+        border-top-left-radius: 25px;
+        border-bottom-left-radius: 25px;
+    }
+
+    .wrapper .tabs_wrap ul li:last-child {
+        border-top-right-radius: 25px;
+        border-bottom-right-radius: 25px;
+    }
+
+    .wrapper .tabs_wrap ul li:hover {
+        background: #1A006D;
+        color: #fff;
+    }
+
+        .wrapper .tabs_wrap ul li:hover a {
+            color: white;
+        }
+
+    .wrapper .tabs_wrap ul li.active-tab {
+        background: #1A006D;
+        color: #fff;
+    }
+
+        .wrapper .tabs_wrap ul li.active-tab a {
+            color: white;
+        }
+
+/* Media query for small screens */
+@media (max-width: 768px) {
+    .wrapper .tabs_wrap ul li {
+        width: auto;
+        height: auto;
+        font-size: 8px;
+        line-height: 1.2;
+    }
+
+        .wrapper .tabs_wrap ul li a {
+            padding: 5px 10px;
+        }
+
+    .wrapper .tabs_wrap {
+        display: flex;
+        justify-content: center;
+    }
+
+    .float-left,
+    .float-right {
+        float: none;
+        margin: 5px 0;
+        text-align: center;
+    }
+}
+
+
+
+.lightbox-container {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 9999;
+}
+
+    .lightbox-container img {
+        display: block;
+        margin: auto;
+        max-width: 90%;
+        max-height: 90%;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .lightbox-container .lightbox-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        color: #fff;
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    .lightbox-container .lightbox-next,
+    .lightbox-container .lightbox-previous {
+        position: absolute;
+        top: 50%;
+        color: #fff;
+        font-size: 36px;
+        cursor: pointer;
+        transform: translateY(-50%);
+    }
+
+    .lightbox-container .lightbox-next {
+        right: 20px;
+    }
+
+    .lightbox-container .lightbox-previous {
+        left: 20px;
+    }
+
+
+.card-icons {
+    width: 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.heart-icon,
+.edit-icon {
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+    text-decoration: none;
+}
+
+.edit-icon {
+    background-color: transparent;
+    color: #1A006D;
+}
+
+/* Media Queries for Custom Card List */
+@media (max-width: 992px) {
+    .custom-card .col-sm-3 {
+        display: none;
+    }
+}
+
+/* Other Media Queries */
+
+
+@media (max-width: 767px) {
+    .card-icons {
+        width: auto;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .heart-icon,
+    .edit-icon {
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    /* Adjust the grid layout for mobile screens */
+    div[style^="display: grid;"] {
+        grid-template-columns: 1fr;
+        grid-gap: 10px;
+    }
+}
+
+@media (max-width: 576px) {
+    div[style*="flex-basis"] {
+        flex-basis: calc(50% - 10px);
+    }
+}
+
+@media (max-width: 380px) {
+    div[style*="flex-basis"] {
+        flex-basis: 100%;
+    }
+}
+
+#viewTabs {
+    margin-top: -30px;
+}
+
+@media (max-width: 500px) {
+    #viewTabs {
+        margin-top: 5px; /* Adjust the margin value as needed */
+        margin-bottom: 20px;
+    }
+}
+
+#filterAddTabs {
+    margin-top: -50px;
+}
+
+@media (max-width: 500px) {
+    #filterAddTabs {
+        margin-top: -5px; /* Adjust the margin value as needed */
+        margin-bottom: 5px;
+    }
+}
+
+@media (max-width: 500px) {
+    #myTabContent {
+        margin-top: 40px; /* Adjust the margin value as needed */
+    }
+}
+
+@media (max-width: 767px) {
+    .card-title {
+        font-size: 16px; /* Adjust the font size as needed */
+        margin-bottom: 10px; /* Adjust the margin value as needed */
+    }
+
+    .btn {
+        font-size: 14px; /* Adjust the font size as needed */
+        margin-bottom: 10px; /* Adjust the margin value as needed */
+        width: 100%; /* Set the buttons to full width */
+    }
+}
+
+@media (max-width: 576px) {
+    #centeredmainTabs .btn {
+        font-size: 12px;
+        padding: 4px 9px;
+    }
+
+    .navbar-brand {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 450px) {
+    #centeredmainTabs .btn {
+        font-size: 9px;
+        padding: 5px 5px;
+        margin-top: 9px;
+    }
+}
+
+
+/*Pagination*/
+
+.pagination {
+    display: inline-block;
+    /*float: right;*/
+  /*  text-align: center;
+    justify-content: center;*/
+}
+
+    .pagination a {
+        color: black;
+        float: left;
+        padding: 8px 16px;
+        text-decoration: none;
+        border: 1px solid #ddd;
+    }
+
+        .pagination a.active {
+            background-color: #4CAF50;
+            color: white;
+            border: 1px solid #4CAF50;
+        }
+
+        .pagination a:hover:not(.active) {
+            background-color: #1A006D;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .pagination a:first-child {
+            border-top-left-radius: 5px;
+            border-bottom-left-radius: 5px;
+        }
+
+        .pagination a:last-child {
+            border-top-right-radius: 5px;
+            border-bottom-right-radius: 5px;
+        }

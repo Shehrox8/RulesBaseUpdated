@@ -1,0 +1,12 @@
+﻿@inject NavigationManager NavManager
+
+@code {
+
+    //[Parameter]
+    //public bool p_IsAdmin { get; set; } = false;
+
+    protected override void OnAfterRender(bool ren)
+    {
+        NavManager.NavigateTo("/", true);
+    }
+}

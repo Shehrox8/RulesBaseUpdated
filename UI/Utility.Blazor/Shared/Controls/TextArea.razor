@@ -1,0 +1,25 @@
+﻿
+  <textarea rows="@rows" @bind-value="TextValue" @bind-value:event="oninput"
+          disabled="@(!Property.CanWrite)" class="form-control form-control-user" placeholder="@Placeholder" />
+<br />
+  <span class="text-danger">@Property.ErrorText</span>
+  <span class="text-warning">@Property.WarningText</span>
+  <span class="text-info">@Property.InformationText</span>
+
+
+@code {
+  [Parameter]
+  public Csla.Blazor.IPropertyInfo Property { get; set; }
+  [Parameter]
+  public int rows { get; set; }
+
+    [Parameter]
+    public string Placeholder { get; set; }
+
+  private string TextValue
+  {
+    get => (string)Property.Value;
+    set => Property.Value = value;
+  }
+
+}
