@@ -51,11 +51,13 @@ namespace Rule.DalEfCore.Configuration
         public DbSet<Rule_Alert> Rule_Alert { get; set; }
         public DbSet<Rule_Alert_Actions> Rule_Alert_Actions { get; set; }
         public DbSet<Diet_Plan> Diet_Plan { get; set; }
-        public DbSet<Meal_Plan> Meal_Plan { get; set; }
+        public DbSet<Diet_Plan_Meals> Diet_Plan_Meals { get; set; }
         public DbSet<Food_Item> Food_Item { get; set; }
         public DbSet<Time> Time { get; set; }
         public DbSet<Day> Day { get; set; }
         public DbSet<Day_Time> Day_Time { get; set; }
+        public DbSet<Meals> Meals { get; set; }
+        public DbSet<Meal_FoodItems> Meal_FoodItems { get; set; }
 
         /* public DbSet<Organization> Organization { get; set; }
          public DbSet<OrgAdminToken> OrgAdminToken { get; set; }
@@ -736,6 +738,7 @@ namespace Rule.DalEfCore.Configuration
         public int Rule_id { get; set; }
         public int Actions_id { get; set; }
         public int ActionTaker_id { get; set; }
+        public string? Actions_Note { get; set; }
         public int Sequence_no { get; set; }
         public string? Created_by { get; set; }
         public DateTime? Created_dt { get; set; }
@@ -805,16 +808,14 @@ namespace Rule.DalEfCore.Configuration
         public DateTime? Updated_dt { get; set; }
     }
 
-    public class Meal_Plan
+    public class Diet_Plan_Meals
     {
-        [Key]
-        public int Id { get; set; }
-        public int Item_id { get; set; }
+        public int Diet_Plan_id { get; set; }
+        public int Meal_id { get; set; }
         public int Time_id { get; set; }
         public int Day_id { get; set; }
-        public int Diet_Plan_id { get; set; }
-        public int Quantity { get; set; }
-        public int Unit { get; set; }
+        public int Sequence_no { get; set; }
+        public float Calories { get; set; }
         public string? Created_by { get; set; }
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }
@@ -862,6 +863,42 @@ namespace Rule.DalEfCore.Configuration
         [Key]
         public int Time_id { get; set; }
         public int Day_id { get; set; }
+        public string? Created_by { get; set; }
+        public DateTime? Created_dt { get; set; }
+        public string? Updated_by { get; set; }
+        public DateTime? Updated_dt { get; set; }
+
+
+    }
+
+    public class Meals
+    {
+        [Key]
+        public int Id { get; set; }
+        public string? Name { get; set; }
+        public string? Description { get; set; }
+        public float Calories { get; set; }
+        public bool Active { get; set; }
+        public int Catagory_id { get; set; }
+        public bool Deleted { get; set; }
+        public string? Created_by { get; set; }
+        public DateTime? Created_dt { get; set; }
+        public string? Updated_by { get; set; }
+        public DateTime? Updated_dt { get; set; }
+
+
+    }
+
+    public class Meal_FoodItems
+    {
+        [Key]
+        public int Id { get; set; }
+        public int Meal_id { get; set; }
+        public int FoodItem_id { get; set; }
+        public float Serving_Size { get; set; }
+        public string? Serving_Unit { get; set; }
+        public int Sequence_no { get; set; }
+        public float Calories { get; set; }
         public string? Created_by { get; set; }
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }

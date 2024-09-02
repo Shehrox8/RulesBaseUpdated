@@ -39,11 +39,13 @@ namespace Rule.DalEfCore.Configuration
             services.AddTransient<IRule_AlertDal, Rule_AlertDal>();
             services.AddTransient<IRule_Alert_ActionsDal, Rule_Alert_ActionsDal>();
             services.AddTransient<IDiet_PlanDal, Diet_PlanDal>();
-            services.AddTransient<IMeal_PlanDal, Meal_PlanDal>();
+            services.AddTransient<IDiet_Plan_MealsDal, Diet_Plan_MealsDal>();
             services.AddTransient<IFood_ItemDal, Food_ItemDal>();
             services.AddTransient<ITimeDal, TimeDal>();
             services.AddTransient<IDayDal, DayDal>();
             services.AddTransient<IDay_TimeDal, Day_TimeDal>();
+            services.AddTransient<IMealsDal, MealsDal>();
+            services.AddTransient<IMeal_FoodItemsDal, Meal_FoodItemsDal>();
 
 
 
