@@ -46,6 +46,7 @@ namespace Rule.DalEfCore.Configuration
             services.AddTransient<IDay_TimeDal, Day_TimeDal>();
             services.AddTransient<IMealsDal, MealsDal>();
             services.AddTransient<IMeal_FoodItemsDal, Meal_FoodItemsDal>();
+            services.AddTransient<INutrition_FactsDal, Nutrition_FactsDal>();
 
 
 
