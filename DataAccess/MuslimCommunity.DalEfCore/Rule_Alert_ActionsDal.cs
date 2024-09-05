@@ -74,7 +74,7 @@ namespace Rule.DalEfCore
         {
             var result = from r in db.Rule_Alert_Actions
                          where r.RuleAlert_id == RuleAlert_id
-                         orderby r.Sequence_no
+                         orderby r.IsDone, r.Sequence_no
                          select new Rule_Alert_ActionsDto
                          {
                              Id = r.Id,
