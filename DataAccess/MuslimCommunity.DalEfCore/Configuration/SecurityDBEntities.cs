@@ -230,6 +230,10 @@ namespace Rule.DalEfCore.Configuration
             modelBuilder.Entity<Rule_ActionsNew>()
    .HasKey(o => new { o.Rule_id, o.Actions_id, o.ActionTaker_id })
    .HasName("PK_Rule_ActionsNew");
+
+            modelBuilder.Entity<Diet_Plan_Meals>()
+  .HasKey(o => new { o.Diet_Plan_id, o.Meal_id, o.Time_id,o.Day_id })
+  .HasName("PK_Rule_ActionsNew");
             /*  modelBuilder.Entity<OrgAdmins>()
                 .HasKey(o => new { o.Org_Id, o.User_Id })
                 .HasName("Pk_OrgAdmins");

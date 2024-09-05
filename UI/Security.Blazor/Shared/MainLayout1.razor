@@ -39,8 +39,15 @@
                         </a>
                     </li>
 
-
-                    <li class="nav-item dropdown">
+                    <li class="nav-item">
+                        <a class="nav-link d-lg-flex flex-lg-column align-items-lg-center justify-content-lg-center @(viewTab == SubViewNavTabsRules.RuleActions ? "active" : "" )" @onclick='() => ActiveTab(SubViewNavTabsRules.RuleActions)'
+                           aria-current="page" href="/category">
+                            <i class="fas fa-tags mb-lg-2"></i>
+                            <span class="navelink-text">Categories</span>
+                        </a>
+                    </li>
+                  
+@*                     <li class="nav-item dropdown">
                         <a class="nav-link d-lg-flex flex-lg-column align-items-lg-center justify-content-lg-center @(viewTab == SubViewNavTabsRules.RuleActions ? "active" : "") @(isDropdownOpen ? "show" : "")"
                            aria-current="page" href="#" role="button" data-bs-toggle="dropdown">
                             <i class="fas fa-tools mb-lg-2"></i>
@@ -60,7 +67,7 @@
                                 </a>
                             </li>
                         </ul>
-                    </li>
+                    </li> *@
 
 
                     <li class="nav-item dropdown">

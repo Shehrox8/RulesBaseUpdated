@@ -142,7 +142,7 @@ else
     {
         try
         {
-            if (vm.Model.Parent_Cat == 0)
+            if (vm.Model.Parent_Cat == null || vm.Model.Parent_Cat == 0)
             {
                 vm.Model.Parent_Cat = ParentId;
             }
