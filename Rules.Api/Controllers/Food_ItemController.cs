@@ -1,0 +1,116 @@
+﻿
+using Rule.Library;
+
+//using Rule.Services;
+using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Rule.Dal;
+using Csla;
+
+namespace RuleAPI.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class Food_ItemController : Controller//Csla.Server.Hosts.HttpPortalController
+    {
+        //  private Rule_AlertEdit Rule_AlertEdit;
+
+        /* public AccommodationAgreementController(Rule_AlertEdit _Rule_AlertEdit)
+         {
+             Rule_AlertEdit = _Rule_AlertEdit;
+         }
+         */
+        //Food_ItemList.Factory _Food_ItemList;
+
+        private IDataPortal<Food_ItemEdit> _dataPortaEdit;
+
+        Food_ItemList.Factory _Food_ItemList;
+
+        private IDataPortal<Food_ItemList> _dataPortalList;
+
+        public Food_ItemController( IDataPortal<Food_ItemEdit> dataPortalEdit, IDataPortal<Food_ItemList> dataPortalList, Food_ItemList.Factory Food_ItemList)
+        {
+            _dataPortaEdit = dataPortalEdit;
+            _dataPortalList = dataPortalList;
+            _Food_ItemList = Food_ItemList;
+        }
+
+        [HttpGet("{id}/")]
+        public async Task<IActionResult> GetAlertsForReceiver(int Id)
+        {
+            if (Id == 0)
+            {
+                return BadRequest();
+            }
+            var obj = await _dataPortalList.FetchAsync(0, Id);
+            if (obj == null)
+            {
+                return NotFound();
+            }
+            return Ok(obj);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> ModifyOrInsert(int id, [FromBody] Food_ItemDto item)
+        {
+            if (item == null || id <= 0)
+            {
+                return BadRequest();
+            }
+            else
+            {
+                Rule.Library.Food_ItemEdit data;
+                try
+                {
+                    data = await _dataPortaEdit.FetchAsync(id);
+                }
+                catch (Exception ex)
+                {
+                    // Console.WriteLine(ex.Message);
+                    data = null;
+                }
+                if (data != null)
+                {
+                    AssignValues(item, data);
+                    var obj = await data.SaveAsync();
+
+                    if (obj == null)
+                    {
+                        return NotFound();
+                    }
+                    else
+                        return Ok(obj);
+                }
+                else
+                {
+                    var dataNew = await _dataPortaEdit.CreateAsync();
+                    AssignValues(item, dataNew);
+                    var obj = await dataNew.SaveAsync();
+
+                    if (obj == null)
+                    {
+                        return NotFound();
+                    }
+                    else
+                        return Ok(obj);
+                }
+            }
+        }
+        private static void AssignValues(Food_ItemDto item, Food_ItemEdit data)
+        {
+            data.Name = item.Name;
+            data.Description = item.Description;
+            data.Standard_Weight = item.Standard_Weight;
+            data.Standard_Unit = item.Standard_Unit;
+            data.Created_by = item.Created_by;
+            data.Updated_by = item.Updated_by;
+            data.Updated_dt = item.Updated_dt;
+        }
+
+      
+
+    }
+}

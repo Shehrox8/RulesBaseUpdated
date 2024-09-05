@@ -74,6 +74,53 @@ namespace Rule.DalEfCore
             return result;
         }
 
+        public List<Meal_FoodItemsDto> FetchForMeal(int Meal_id)
+        {
+            var result = from r in db.Meal_FoodItems
+                         where r.Meal_id == Meal_id
+
+                         select new Meal_FoodItemsDto
+                         {
+                             Id = r.Id,
+                             Meal_id = r.Meal_id,
+                             FoodItem_id = r.FoodItem_id,
+                             Serving_Size = r.Serving_Size,
+                             Serving_Unit = r.Serving_Unit,
+                             Sequence_no = r.Sequence_no,
+                             Calories = r.Calories,
+                             Created_by = r.Created_by,
+                             Created_dt = r.Created_dt,
+                             Updated_by = r.Updated_by,
+                             Updated_dt = r.Updated_dt
+
+                         };
+
+            return result.ToList();
+        }
+
+        public List<Meal_FoodItemsDto> FetchForFood(int Food_id)
+        {
+            var result = from r in db.Meal_FoodItems
+                         where r.FoodItem_id == Food_id
+
+                         select new Meal_FoodItemsDto
+                         {
+                             Id = r.Id,
+                             Meal_id = r.Meal_id,
+                             FoodItem_id = r.FoodItem_id,
+                             Serving_Size = r.Serving_Size,
+                             Serving_Unit = r.Serving_Unit,
+                             Sequence_no = r.Sequence_no,
+                             Calories = r.Calories,
+                             Created_by = r.Created_by,
+                             Created_dt = r.Created_dt,
+                             Updated_by = r.Updated_by,
+                             Updated_dt = r.Updated_dt
+
+                         };
+
+            return result.ToList();
+        }
 
         public bool Exists(int Id)
         {

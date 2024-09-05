@@ -13,6 +13,7 @@ using Csla.DataPortalClient;
 using Csla.Rules;
 using Utility.Library;
 using Rule.DalEfCore;
+using Rule.DalEfCore.Configuration;
 
 namespace Rule.Library
 {
@@ -128,6 +129,14 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             set { SetProperty(Updated_dtProperty, value); }
         }
 
+        public static readonly PropertyInfo<Meal_FoodItem> Food_ItemProperty =
+RegisterProperty<Meal_FoodItem>(nameof(Food_Item));
+        [Display(Name = "Food_Item")]
+        public Meal_FoodItem Food_Item
+        {
+            get { return GetProperty(Food_ItemProperty); }
+            set { SetProperty(Food_ItemProperty, value); }
+        }
 
         //public override string ToString()
         //{
@@ -338,7 +347,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
         }
 
         [Fetch]
-        private void Fetch(int p_Id, [Inject] IMealsDal dal/*,[Inject] IChildDataPortal<Rule_Actions> childData*/)
+        private void Fetch(int p_Id, [Inject] IMealsDal dal,[Inject] IChildDataPortal<Meal_FoodItem> childData)
         {
             try
             {
@@ -356,6 +365,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     Created_dt = data.Created_dt;
                     Updated_by = data.Updated_by;
                     Updated_dt = data.Updated_dt;
+                    Food_Item = childData.FetchChild(p_Id);
                 }
             }
             catch (Exception ex)
