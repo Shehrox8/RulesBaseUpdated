@@ -313,6 +313,30 @@ RegisterProperty<bool?>(nameof(IsDone));
            return cmd.Rule_Alert_ActionNewExists;
          }*/
 
+        private void UpdateRuleAlertStatus(int ruleAlertId, IRule_Alert_ActionsDal dalActions, IRule_AlertDal dalRuleAlert)
+        {
+            // Fetch all actions linked to this RuleAlert_Id
+            var actions = dalActions.FetchForRuleAlert(ruleAlertId);
+
+            // Check if all actions are marked as done
+            bool allActionsDone = actions.All(a => a.IsDone == true);
+
+            // Fetch the corresponding Rule_Alert
+            var ruleAlert = dalRuleAlert.Fetch(ruleAlertId);
+
+            if (ruleAlert != null)
+            {
+                using (BypassPropertyChecks)
+                {
+                    ruleAlert.Done = allActionsDone;
+                }
+
+                // Update the Rule_Alert in the database
+                dalRuleAlert.Update(ruleAlert);
+            }
+        }
+
+
         [Create]
         [RunLocal]
         private void Create()
@@ -395,10 +419,16 @@ RegisterProperty<bool?>(nameof(IsDone));
         }
 
         [Update]
-        private void Update([Inject] IRule_Alert_ActionsDal dal)
+        private void Update([Inject] IRule_Alert_ActionsDal dal, [Inject] IRule_AlertDal dalRuleAlert)
         {
             try
             {
+                var existingAction = dal.Fetch(Id);
+
+                if (existingAction == null)
+                {
+                    throw new Exception("Action not found");
+                }
                 using (BypassPropertyChecks)
                 {
                     var item = new Rule_Alert_ActionsDto
@@ -419,6 +449,11 @@ RegisterProperty<bool?>(nameof(IsDone));
                     };
                     dal.Update(item);
                     //  TimeStamp = item.LastChanged;
+                }
+                if ((existingAction.IsDone ?? false) && !(IsDone ?? false))
+                {
+                    // An action has changed from done to undone, recheck Rule_Alert status
+                    UpdateRuleAlertStatus(RuleAlert_id, dal, dalRuleAlert);
                 }
             }
             catch (Exception ex)

@@ -22,6 +22,7 @@ namespace Rule.Dal
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }
         public DateTime? Updated_dt { get; set; }
+        public bool? Done { get; set; }
         public List<Rule_Alert_ActionsDto> Rule_Alert_Actions { get; set; }
         public string Rule_Title { get; set; }
     }

@@ -97,7 +97,7 @@ namespace Rule.DalEfCore
         public List<Rule_Alert_ActionsDto> FetchForAction(int Action_id)
         {
             var result = from r in db.Rule_Alert_Actions
-
+                         where r.Action_id == Action_id
                          select new Rule_Alert_ActionsDto
                          {
                              Id = r.Id,

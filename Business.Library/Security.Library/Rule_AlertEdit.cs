@@ -145,6 +145,16 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             set { SetProperty(Updated_dtProperty, value); }
         }
 
+        public static readonly PropertyInfo<bool?> DoneProperty =
+RegisterProperty<bool?>(nameof(Done));
+        [Display(Name = "Done")]
+        public bool? Done
+        {
+            get { return GetProperty(DoneProperty); }
+            set { SetProperty(DoneProperty, value); }
+        }
+
+
 
         //public override string ToString()
         //{
@@ -376,6 +386,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     Deleted = data.Deleted;
                     Severity = data.Severity;
                     UserName = data.UserName;
+                    Done = data.Done;
                     
                 }
             }
@@ -409,6 +420,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Deleted = Deleted,
                         Severity = Severity,
                         UserName = UserName,
+                        Done = Done
                     };
                     dal.Insert(item);
                     Rule_id = item.Rule_id;
@@ -425,10 +437,11 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
         }
 
         [Update]
-        private void Update([Inject] IRule_AlertDal dal)
+        private void Update([Inject] IRule_AlertDal dal, [Inject] IRule_Alert_ActionsDal dalActions)
         {
             try
             {
+               
                 using (BypassPropertyChecks)
                 {
                     var item = new Rule_AlertDto
@@ -447,7 +460,8 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Deleted = Deleted,
                         Severity = Severity,
                         UserName = UserName,
-
+                        Done = Done,
+                        
                         // LastChanged = this.TimeStamp
                     };
                     dal.Update(item);

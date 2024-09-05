@@ -6,6 +6,7 @@ using Rule.DalEfCore;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Numerics;
 using System.Reflection.Metadata;
 using System.Threading;
 using System.Threading.Tasks;
@@ -779,6 +780,7 @@ namespace Rule.DalEfCore.Configuration
         public string? Updated_by { get; set; }
         public DateTime? Updated_dt { get; set; }
         public int Action_About { get; set; }
+        public bool? Done { get; set; }
         public string? UserName { get; set; }
     }
 

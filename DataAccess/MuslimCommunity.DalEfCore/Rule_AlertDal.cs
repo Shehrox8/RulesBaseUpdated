@@ -45,6 +45,7 @@ namespace Rule.DalEfCore
                              Updated_dt = r.Updated_dt,
                              Action_About = r.Action_About,
                              UserName = r.UserName,
+                             Done = r.Done
 
                          };
             return result.ToList();
@@ -71,6 +72,7 @@ namespace Rule.DalEfCore
                               Updated_dt = r.Updated_dt,
                               Action_About = r.Action_About,
                               UserName = r.UserName,
+                              Done = r.Done
 
 
                           }).FirstOrDefault();
@@ -99,6 +101,7 @@ namespace Rule.DalEfCore
                              Updated_dt = r.Updated_dt,
                              Action_About = r.Action_About,
                              UserName = r.UserName,
+                             Done = r.Done
 
 
                          };
@@ -125,6 +128,8 @@ namespace Rule.DalEfCore
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
                              Action_About = r.Action_About,
+                             Done = r.Done,
+
                              UserName = r.UserName,
                              Rule_Title = rule.Title,
                          };
@@ -150,6 +155,8 @@ namespace Rule.DalEfCore
                              Updated_dt = r.Updated_dt,
                              Action_About = r.Action_About,
                              UserName = r.UserName,
+                             Done = r.Done
+
                          };
             return result.ToList();
         }
@@ -178,6 +185,7 @@ namespace Rule.DalEfCore
                 Updated_dt = item.Updated_dt,
                 Action_About = item.Action_About,
                 UserName = item.UserName,
+                Done= item.Done
             };
 
             db.Rule_Alert.Add(newItem);
@@ -209,6 +217,7 @@ namespace Rule.DalEfCore
             data.Updated_dt = item.Updated_dt;
             data.Action_About = item.Action_About;
             data.UserName = item.UserName;
+            data.Done = item.Done;
             var count = db.SaveChanges();
         }
 
