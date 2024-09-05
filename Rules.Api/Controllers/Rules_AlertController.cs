@@ -35,7 +35,7 @@ namespace RuleAPI.Controllers
         
 
 
-        [HttpGet("{id}/")]
+        [HttpGet("{id}")]
         public async Task<IActionResult> GetAlertsForReceiver(int Id)
         {
             if (Id == 0)
