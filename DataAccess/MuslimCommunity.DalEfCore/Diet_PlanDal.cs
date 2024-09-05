@@ -27,7 +27,7 @@ namespace Rule.DalEfCore
         public List<Diet_PlanDto> Fetch()
         {
             var result = from r in db.Diet_Plan
-                        
+                        where r.Active == true
                          select new Diet_PlanDto
                          {
                              Id = r.Id,
@@ -48,7 +48,7 @@ namespace Rule.DalEfCore
         public Diet_PlanDto Fetch(int id)
         {
             var result = (from r in db.Diet_Plan
-                          where r.Id == id
+                          where r.Id == id && r.Active == true
                           select new Diet_PlanDto
                           {
                               Id = r.Id,
@@ -71,7 +71,7 @@ namespace Rule.DalEfCore
         public List<Diet_PlanDto> FetchForName(string Name)
         {
             var result = from r in db.Diet_Plan
-                         where r.Name.Contains(Name)
+                         where r.Name.Contains(Name) && r.Active == true
                          select new Diet_PlanDto
                          {
                              Id = r.Id,

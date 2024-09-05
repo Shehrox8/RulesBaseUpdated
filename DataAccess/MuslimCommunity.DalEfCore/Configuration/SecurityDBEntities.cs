@@ -6,6 +6,7 @@ using Rule.DalEfCore;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Numerics;
 using System.Reflection.Metadata;
 using System.Threading;
 using System.Threading.Tasks;
@@ -231,6 +232,10 @@ namespace Rule.DalEfCore.Configuration
             modelBuilder.Entity<Rule_ActionsNew>()
    .HasKey(o => new { o.Rule_id, o.Actions_id, o.ActionTaker_id })
    .HasName("PK_Rule_ActionsNew");
+
+            modelBuilder.Entity<Diet_Plan_Meals>()
+  .HasKey(o => new { o.Diet_Plan_id, o.Meal_id, o.Time_id,o.Day_id })
+  .HasName("PK_Rule_ActionsNew");
             /*  modelBuilder.Entity<OrgAdmins>()
                 .HasKey(o => new { o.Org_Id, o.User_Id })
                 .HasName("Pk_OrgAdmins");
@@ -713,12 +718,10 @@ namespace Rule.DalEfCore.Configuration
         public string? Action_For { get; set; }
         public int? Active { get; set; }
         public int Category_id { get; set; }
-        public int Sequence_no { get; set; }
         public string? Created_by { get; set; }
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }
         public DateTime? Updated_dt { get; set; }
-        public string? Severity { get; set; }
     }
 
     public class RuleActions_Repo
@@ -778,6 +781,7 @@ namespace Rule.DalEfCore.Configuration
         public string? Updated_by { get; set; }
         public DateTime? Updated_dt { get; set; }
         public int Action_About { get; set; }
+        public bool? Done { get; set; }
         public string? UserName { get; set; }
     }
 

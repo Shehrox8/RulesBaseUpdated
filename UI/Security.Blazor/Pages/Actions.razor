@@ -44,19 +44,28 @@ else
 </select>
 
 
+            @if(Id != 0){
                 <a href="/ActionsEdit/0/@Id/@actionTakerName" style="text-decoration: none; margin-left: 10px;">
                 <button class="btn filterbtn btn-sm" style="border-radius:8px" data-toggle="tooltip" data-placement="top"
                         title="Add New Action">
                     <i class="fa fa-plus"> </i>  Action
                 </button>
             </a>
-            @if(Id != 0){
                     <a href="/RuleActionsCategoryEdit/0/@Id" style="text-decoration: none; margin-left: 10px;">
                 <button class="btn filterbtn btn-sm" style="border-radius:8px" data-toggle="tooltip" data-placement="top"
                         title="Add New SubCategory">
                     <i class="fa fa-plus"> </i>  SubCategory
                 </button>
-            </a>
+                    </a>
+                }
+                else
+                {
+                    <a href="/ActionsEdit" style="text-decoration: none; margin-left: 10px;">
+                        <button class="btn filterbtn btn-sm" style="border-radius:8px" data-toggle="tooltip" data-placement="top"
+                                title="Add New Action">
+                            <i class="fa fa-plus"> </i>  Action
+                        </button>
+                    </a>
                 }
             </div>
         </div>
@@ -123,7 +132,7 @@ else
                                                             else
                                                             {
 
-                                                                <a href="ActionsEdit/@data.Id">
+                                                                <a href="ActionsEdit/@data.Id/@data.Category_id/@data.Action_For">
                                                                     <button class="btn btn-outline-primary btn-sm action-btns me-2" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Edit">
                                                                         <i class="fa fa-edit"></i>
                                                                     </button>
@@ -208,7 +217,7 @@ else
         actionTakerName = args.Value.ToString();
         if (Id == 0)
         {
-            await vm.RefreshAsync(() => ActionsListPortal.FetchAsync());
+            await vm.RefreshAsync(() => ActionsListPortal.FetchAsync(0, actionTakerName));
         }
         else
         {
@@ -228,8 +237,14 @@ else
         try
         {
             await ActionsEditPortal.DeleteAsync(p_Id);
-
-            await vm.RefreshAsync(() => ActionsListPortal.FetchAsync());
+            if (Id == 0)
+            {
+                await vm.RefreshAsync(() => ActionsListPortal.FetchAsync());
+            }
+            else
+            {
+                await vm.RefreshAsync(() => ActionsListPortal.FetchAsync(Id, actionTakerName));
+            }
             StateHasChanged();
         }
         catch (Dal.DataNotFoundException ex)

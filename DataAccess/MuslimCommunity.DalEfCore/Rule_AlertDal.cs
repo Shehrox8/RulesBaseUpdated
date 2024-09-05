@@ -28,6 +28,7 @@ namespace Rule.DalEfCore
         public List<Rule_AlertDto> Fetch()
         {
             var result = from r in db.Rule_Alert
+                         where r.Active == 1
                          select new Rule_AlertDto
                          {
                              Id = r.Id,
@@ -44,6 +45,7 @@ namespace Rule.DalEfCore
                              Updated_dt = r.Updated_dt,
                              Action_About = r.Action_About,
                              UserName = r.UserName,
+                             Done = r.Done
 
                          };
             return result.ToList();
@@ -53,7 +55,7 @@ namespace Rule.DalEfCore
         public Rule_AlertDto Fetch(int id)
         {
             var result = (from r in db.Rule_Alert
-                          where r.Id == id
+                          where r.Id == id && r.Active == 1
                           select new Rule_AlertDto
                           {
                               Id = r.Id,
@@ -70,6 +72,7 @@ namespace Rule.DalEfCore
                               Updated_dt = r.Updated_dt,
                               Action_About = r.Action_About,
                               UserName = r.UserName,
+                              Done = r.Done
 
 
                           }).FirstOrDefault();
@@ -81,7 +84,7 @@ namespace Rule.DalEfCore
         public List<Rule_AlertDto> FetchForRule(int Rule_id)
         {
             var result = from r in db.Rule_Alert
-                         where r.Rule_id == Rule_id
+                         where r.Rule_id == Rule_id && r.Active == 1
                          select new Rule_AlertDto
                          {
                              Id = r.Id,
@@ -98,6 +101,7 @@ namespace Rule.DalEfCore
                              Updated_dt = r.Updated_dt,
                              Action_About = r.Action_About,
                              UserName = r.UserName,
+                             Done = r.Done
 
 
                          };
@@ -108,7 +112,7 @@ namespace Rule.DalEfCore
         {
             var result = from r in db.Rule_Alert
                          join rule in db.Rules on r.Rule_id equals rule.Id
-                         where r.Receiver_id == Receiver_id
+                         where r.Receiver_id == Receiver_id && r.Active == 1
                          select new Rule_AlertDto
                          {
                              Id = r.Id,
@@ -124,6 +128,8 @@ namespace Rule.DalEfCore
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
                              Action_About = r.Action_About,
+                             Done = r.Done,
+
                              UserName = r.UserName,
                              Rule_Title = rule.Title,
                          };
@@ -132,7 +138,7 @@ namespace Rule.DalEfCore
         public List<Rule_AlertDto> FetchForCareTeamRuleId(int Rule_id, int Receiver_id)
         {
             var result = from r in db.Rule_Alert
-                         where r.Receiver_id == Receiver_id && r.Rule_id == Rule_id
+                         where r.Receiver_id == Receiver_id && r.Rule_id == Rule_id && r.Active == 1
                          select new Rule_AlertDto
                          {
                              Id = r.Id,
@@ -149,6 +155,8 @@ namespace Rule.DalEfCore
                              Updated_dt = r.Updated_dt,
                              Action_About = r.Action_About,
                              UserName = r.UserName,
+                             Done = r.Done
+
                          };
             return result.ToList();
         }
@@ -177,6 +185,7 @@ namespace Rule.DalEfCore
                 Updated_dt = item.Updated_dt,
                 Action_About = item.Action_About,
                 UserName = item.UserName,
+                Done= item.Done
             };
 
             db.Rule_Alert.Add(newItem);
@@ -208,6 +217,7 @@ namespace Rule.DalEfCore
             data.Updated_dt = item.Updated_dt;
             data.Action_About = item.Action_About;
             data.UserName = item.UserName;
+            data.Done = item.Done;
             var count = db.SaveChanges();
         }
 

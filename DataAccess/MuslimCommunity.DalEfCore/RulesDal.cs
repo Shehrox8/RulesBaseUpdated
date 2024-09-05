@@ -27,6 +27,7 @@ namespace Rule.DalEfCore
         public List<RulesDto> Fetch()
         {
             var result = from r in db.Rules
+                         where r.Active == 1
 
                          select new RulesDto
                          {

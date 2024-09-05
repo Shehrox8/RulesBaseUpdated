@@ -55,15 +55,15 @@ namespace Rule.Library
             }
         }
 
-        [Fetch]
-        private void Fetch([Inject] IRulesDal dal,
-             [Inject] IChildDataPortal<RulesInfo> childDataPortal, [Inject] IDataPortal<Rule_ActionsNewList> childDataPortalRule_Actions)
-        {
-            Fetch(null, dal, childDataPortal, childDataPortalRule_Actions);
-        }
+        //[Fetch]
+        //private void Fetch([Inject] IRulesDal dal,
+        //     [Inject] IChildDataPortal<RulesInfo> childDataPortal, [Inject] IDataPortal<Rule_ActionsNewList> childDataPortalRule_Actions)
+        //{
+        //    Fetch(null, dal, childDataPortal, childDataPortalRule_Actions);
+        //}
 
         [Fetch]
-        private void Fetch(string Module_name, [Inject] IRulesDal dal,
+        private void Fetch( [Inject] IRulesDal dal,
             [Inject] IChildDataPortal<RulesInfo> childDataPortal, [Inject] IDataPortal<Rule_ActionsNewList> childDataPortalRule_Actions)
         {
             //ControlInfo obhControlInfo = ControlList.GetControlList("PRIVATE_KEY").First<ControlInfo>();//Added Latest

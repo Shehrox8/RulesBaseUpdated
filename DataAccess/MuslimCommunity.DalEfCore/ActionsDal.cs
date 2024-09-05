@@ -29,6 +29,7 @@ namespace Rule.DalEfCore
         {
             var result = from r in db.Actions
                          join c in db.RuleActions_Category on r.Category_id equals c.Id
+                         where r.Active == 1
                          select new ActionsDto
                          {
                              Id = r.Id,
@@ -53,7 +54,7 @@ namespace Rule.DalEfCore
         {
             var result = (from r in db.Actions
                           join c in db.RuleActions_Category on r.Category_id equals c.Id
-                          where r.Id == id
+                          where r.Id == id && r.Active == 1
                           select new ActionsDto
                           {
                               Id = r.Id,
@@ -81,7 +82,7 @@ namespace Rule.DalEfCore
         {
             var result = from r in db.Actions
                          join c in db.RuleActions_Category on r.Category_id equals c.Id
-                         where r.Category_id == Category_id
+                         where r.Category_id == Category_id && r.Active == 1
                          select new ActionsDto
                          {
                              Id = r.Id,
@@ -104,7 +105,7 @@ namespace Rule.DalEfCore
         public List<ActionsDto> FetchForActionTaker(string Action_Taker_name)
         {
             var result = from r in db.Actions
-                         where r.Action_For == Action_Taker_name
+                         where r.Action_For == Action_Taker_name && r.Active == 1
                          select new ActionsDto
                          {
                              Id = r.Id,
@@ -126,7 +127,7 @@ namespace Rule.DalEfCore
         public List<ActionsDto> FetchForActionTakerAndCategory(string Action_Taker_name,int categoryId)
         {
             var result = from r in db.Actions
-                         where r.Action_For == Action_Taker_name && r.Category_id == categoryId
+                         where r.Action_For == Action_Taker_name && r.Category_id == categoryId && r.Active == 1
                          select new ActionsDto
                          {
                              Id = r.Id,
@@ -149,6 +150,7 @@ namespace Rule.DalEfCore
         {
             var result = from r in db.Actions
                          join c in db.RuleActions_Category on r.Category_id equals c.Id
+                         where r.Active == 1
                          select new ActionsDto
                          {
                              Id = r.Id,
@@ -172,6 +174,7 @@ namespace Rule.DalEfCore
         {
             var result = from r in db.Actions
                          join c in db.RuleActions_Category on r.Category_id equals c.Id
+                         where r.Active == 1
                          select new ActionsDto
                          {
                              Id = r.Id,

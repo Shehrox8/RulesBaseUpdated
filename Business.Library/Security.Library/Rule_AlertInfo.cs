@@ -143,6 +143,15 @@ RegisterProperty<string>(nameof(Rule_Title));
             get { return GetProperty(Rule_TitleProperty); }
             private set { LoadProperty(Rule_TitleProperty, value); }
         }
+
+        public static readonly PropertyInfo<bool?> DoneProperty =
+RegisterProperty<bool?>(nameof(Done));
+        [Display(Name = "Done")]
+        public bool? Done
+        {
+            get { return GetProperty(DoneProperty); }
+            private set { LoadProperty(DoneProperty, value); }
+        }
         public override string ToString()
         {
             return Rule_id + ", " + Action_About + ", " + Receiver_id + ", ";
@@ -167,6 +176,7 @@ RegisterProperty<string>(nameof(Rule_Title));
             UserName = item.UserName;
             Rule_Alert_Actions = item.Rule_Alert_Actions;
             Rule_Title = item.Rule_Title;
+            Done = item.Done;
         }
     }
 }

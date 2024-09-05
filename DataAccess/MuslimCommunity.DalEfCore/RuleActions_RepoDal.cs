@@ -27,6 +27,7 @@ namespace Rule.DalEfCore
         public List<RuleActions_RepoDto> Fetch()
         {
             var result = from r in db.RuleActions_Repo
+                         where r.Active == 1
                          select new RuleActions_RepoDto
                          {
                              Id = r.Id,
@@ -47,7 +48,7 @@ namespace Rule.DalEfCore
         public RuleActions_RepoDto Fetch(int id)
         {
             var result = (from r in db.RuleActions_Repo
-                          where r.Id == id
+                          where r.Id == id && r.Active == 1
                           select new RuleActions_RepoDto
                           {
                               Id = r.Id,
@@ -71,7 +72,7 @@ namespace Rule.DalEfCore
         public List<RuleActions_RepoDto> FetchForRule(int Category_id)
         {
             var result = from r in db.RuleActions_Repo
-                         where r.Category_id == Category_id
+                         where r.Category_id == Category_id && r.Active == 1
                          select new RuleActions_RepoDto
                          {
                              Id = r.Id,
@@ -92,6 +93,7 @@ namespace Rule.DalEfCore
         public List<RuleActions_RepoDto> FetchForCareTeam(int Action_Taker_id)
         {
             var result = from r in db.RuleActions_Repo
+                         where r.Active == 1
                          select new RuleActions_RepoDto
                          {
                              Id = r.Id,
@@ -111,6 +113,7 @@ namespace Rule.DalEfCore
         public List<RuleActions_RepoDto> FetchForCareTeam(int Category_id, int Action_Taker_id)
         {
             var result = from r in db.RuleActions_Repo
+                         where r.Active == 1
                          select new RuleActions_RepoDto
                          {
                              Id = r.Id,
