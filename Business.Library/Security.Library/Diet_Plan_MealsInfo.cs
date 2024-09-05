@@ -6,7 +6,7 @@ using Rule.Dal;
 namespace Rule.Library
 {
     [Serializable()]
-    public class Meal_PlanInfo : ReadOnlyBase<Meal_PlanInfo>
+    public class Diet_Plan_MealsInfo : ReadOnlyBase<Diet_Plan_MealsInfo>
     {
 
         public static readonly PropertyInfo<int> IdProperty = RegisterProperty<int>(c => c.Id);
@@ -17,12 +17,20 @@ namespace Rule.Library
             private set { LoadProperty(IdProperty, value); }
         }
 
-        public static readonly PropertyInfo<int> Item_idProperty = RegisterProperty<int>(c => c.Item_id);
-        [Display(Name = "Item_id")]
-        public int Item_id
+        public static readonly PropertyInfo<int> Diet_Plan_idProperty = RegisterProperty<int>(c => c.Diet_Plan_id);
+        [Display(Name = "Diet_Plan_id")]
+        public int Diet_Plan_id
         {
-            get { return GetProperty(Item_idProperty); }
-            private set { LoadProperty(Item_idProperty, value); }
+            get { return GetProperty(Diet_Plan_idProperty); }
+            private set { LoadProperty(Diet_Plan_idProperty, value); }
+        }
+
+        public static readonly PropertyInfo<int> Meal_idProperty = RegisterProperty<int>(c => c.Meal_id);
+        [Display(Name = "Meal_id")]
+        public int Meal_id
+        {
+            get { return GetProperty(Meal_idProperty); }
+            private set { LoadProperty(Meal_idProperty, value); }
         }
 
         public static readonly PropertyInfo<int> Time_idProperty = RegisterProperty<int>(c => c.Time_id);
@@ -41,28 +49,21 @@ namespace Rule.Library
             private set { LoadProperty(Day_idProperty, value); }
         }
 
-        public static readonly PropertyInfo<int> Diet_Plan_idProperty = RegisterProperty<int>(c => c.Diet_Plan_id);
-        [Display(Name = "Diet_Plan_id")]
-        public int Diet_Plan_id
+
+        public static readonly PropertyInfo<int> Sequence_noProperty = RegisterProperty<int>(c => c.Sequence_no);
+        [Display(Name = "Sequence_no")]
+        public int Sequence_no
         {
-            get { return GetProperty(Diet_Plan_idProperty); }
-            private set { LoadProperty(Diet_Plan_idProperty, value); }
+            get { return GetProperty(Sequence_noProperty); }
+            private set { LoadProperty(Sequence_noProperty, value); }
         }
 
-        public static readonly PropertyInfo<int> QuantityProperty = RegisterProperty<int>(c => c.Quantity);
-        [Display(Name = "Quantity")]
-        public int Quantity
+        public static readonly PropertyInfo<float> CaloriesProperty = RegisterProperty<float>(c => c.Calories);
+        [Display(Name = "Calories")]
+        public float Calories
         {
-            get { return GetProperty(QuantityProperty); }
-            private set { LoadProperty(QuantityProperty, value); }
-        }
-
-        public static readonly PropertyInfo<int> UnitProperty = RegisterProperty<int>(c => c.Unit);
-        [Display(Name = "Unit")]
-        public int Unit
-        {
-            get { return GetProperty(UnitProperty); }
-            private set { LoadProperty(UnitProperty, value); }
+            get { return GetProperty(CaloriesProperty); }
+            private set { LoadProperty(CaloriesProperty, value); }
         }
 
         public static readonly PropertyInfo<string?> Created_byProperty =
@@ -104,16 +105,14 @@ namespace Rule.Library
 
 
         [FetchChild]
-        private void Fetch(Meal_PlanDto item)
+        private void Fetch(Diet_Plan_MealsDto item)
         {
-
-            Id = item.Id;
-            Item_id = item.Item_id;
+            Diet_Plan_id = item.Diet_Plan_id;
+            Meal_id = item.Meal_id;
             Time_id = item.Time_id;
             Day_id = item.Day_id;
-            Diet_Plan_id = item.Diet_Plan_id;
-            Quantity = item.Quantity;
-            Unit = item.Unit;
+            Sequence_no = item.Sequence_no;
+            Calories = item.Calories;
             Created_by = item.Created_by;
             Created_dt = item.Created_dt;
             Updated_by = item.Updated_by;

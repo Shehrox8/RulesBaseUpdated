@@ -17,7 +17,7 @@ using Rule.DalEfCore;
 namespace Rule.Library
 {
     [Serializable()]
-    public class Meal_PlanEdit : CslaBaseTypes.BusinessBase<Meal_PlanEdit>
+    public class Diet_Plan_MealsEdit : CslaBaseTypes.BusinessBase<Diet_Plan_MealsEdit>
     {
         public static readonly PropertyInfo<byte[]> TimeStampProperty =
           RegisterProperty<byte[]>(nameof(TimeStamp));
@@ -37,13 +37,22 @@ namespace Rule.Library
             private set { SetProperty(IdProperty, value); }
         }
 
-        public static readonly PropertyInfo<int> Item_idProperty =
-RegisterProperty<int>(nameof(Item_id));
-        [Display(Name = "Item_id")]
-        public int Item_id
+        public static readonly PropertyInfo<int> Diet_Plan_idProperty =
+RegisterProperty<int>(nameof(Diet_Plan_id));
+        [Display(Name = "Diet_Plan_id")]
+        public int Diet_Plan_id
         {
-            get { return GetProperty(Item_idProperty); }
-            set { SetProperty(Item_idProperty, value); }
+            get { return GetProperty(Diet_Plan_idProperty); }
+            set { SetProperty(Diet_Plan_idProperty, value); }
+        }
+
+        public static readonly PropertyInfo<int> Meal_idProperty =
+RegisterProperty<int>(nameof(Meal_id));
+        [Display(Name = "Meal_id")]
+        public int Meal_id
+        {
+            get { return GetProperty(Meal_idProperty); }
+            set { SetProperty(Meal_idProperty, value); }
         }
 
         public static readonly PropertyInfo<int> Time_idProperty =
@@ -64,31 +73,22 @@ RegisterProperty<int>(nameof(Day_id));
             set { SetProperty(Day_idProperty, value); }
         }
 
-        public static readonly PropertyInfo<int> Diet_Plan_idProperty =
-RegisterProperty<int>(nameof(Diet_Plan_id));
-        [Display(Name = "Diet_Plan_id")]
-        public int Diet_Plan_id
+        public static readonly PropertyInfo<int> Sequence_noProperty =
+RegisterProperty<int>(nameof(Sequence_no));
+        [Display(Name = "Sequence_no")]
+        public int Sequence_no
         {
-            get { return GetProperty(Diet_Plan_idProperty); }
-            set { SetProperty(Diet_Plan_idProperty, value); }
+            get { return GetProperty(Sequence_noProperty); }
+            set { SetProperty(Sequence_noProperty, value); }
         }
 
-        public static readonly PropertyInfo<int> QuantityProperty =
-RegisterProperty<int>(nameof(Quantity));
-        [Display(Name = "Quantity")]
-        public int Quantity
+        public static readonly PropertyInfo<float> CaloriesProperty =
+RegisterProperty<float>(nameof(Calories));
+        [Display(Name = "Calories")]
+        public float Calories
         {
-            get { return GetProperty(QuantityProperty); }
-            set { SetProperty(QuantityProperty, value); }
-        }
-
-        public static readonly PropertyInfo<int> UnitProperty =
-RegisterProperty<int>(nameof(Unit));
-        [Display(Name = "Unit")]
-        public int Unit
-        {
-            get { return GetProperty(UnitProperty); }
-            set { SetProperty(UnitProperty, value); }
+            get { return GetProperty(CaloriesProperty); }
+            set { SetProperty(CaloriesProperty, value); }
         }
 
         public static readonly PropertyInfo<string?> Created_byProperty =
@@ -135,33 +135,33 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
         public class Factory
         {
-            private IDataPortal<Meal_PlanEdit> _dataPortal;
+            private IDataPortal<Diet_Plan_MealsEdit> _dataPortal;
 
-            public Factory(IDataPortal<Meal_PlanEdit> dataPortal)
+            public Factory(IDataPortal<Diet_Plan_MealsEdit> dataPortal)
             {
                 _dataPortal = dataPortal;
             }
-            public async Task<Meal_PlanEdit> NewMeal_PlanAsync()
+            public async Task<Diet_Plan_MealsEdit> NewDiet_Plan_MealsAsync()
             {
                 return await _dataPortal.CreateAsync();
             }
 
-            public async Task<Meal_PlanEdit> GetMeal_PlanAsync(int P_Id)
+            public async Task<Diet_Plan_MealsEdit> GetDiet_Plan_MealsAsync(int P_Id)
             {
                 return await _dataPortal.FetchAsync(P_Id);
             }
 
-            public Meal_PlanEdit NewMeal_Plan()
+            public Diet_Plan_MealsEdit NewDiet_Plan_Meals()
             {
                 return _dataPortal.Create();
             }
 
-            public Meal_PlanEdit GetMeal_Plan(int p_Id)
+            public Diet_Plan_MealsEdit GetDiet_Plan_Meals(int p_Id)
             {
                 return _dataPortal.Fetch(p_Id);
             }
 
-            public async Task<POJO> DeleteMeal_PlanAsync(int p_Id)
+            public async Task<POJO> DeleteDiet_Plan_MealsAsync(int p_Id)
             {
                 POJO model = new POJO();
                 try
@@ -182,7 +182,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
         protected override void AddBusinessRules()
         {
             base.AddBusinessRules();
-            //BusinessRules.AddRule(new Csla.Meal_Plan.CommonMeal_Plan.Required(NameProperty));
+            //BusinessRules.AddRule(new Csla.Diet_Plan_Meals.CommonDiet_Plan_Meals.Required(NameProperty));
             /*   BusinessRules.AddRule(
                  new StartDateGTEndDate { 
                    PrimaryProperty = StartedProperty, 
@@ -193,50 +193,50 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                    AffectedProperties = { StartedProperty } });
 
                 BusinessRules.AddRule(
-                 new Csla.Meal_Plan.CommonMeal_Plan.IsInRole(
-                   Csla.Meal_Plan.AuthorizationActions.WriteProperty, 
+                 new Csla.Diet_Plan_Meals.CommonDiet_Plan_Meals.IsInRole(
+                   Csla.Diet_Plan_Meals.AuthorizationActions.WriteProperty, 
                    NameProperty, 
-                   "Meal_PlanManager"));
-              BusinessRules.AddRule(new Csla.Meal_Plan.CommonMeal_Plan.IsInRole(
-                 Csla.Meal_Plan.AuthorizationActions.WriteProperty, StartedProperty, Security.Roles.Meal_PlanManager));
-               BusinessRules.AddRule(new Csla.Meal_Plan.CommonMeal_Plan.IsInRole(
-                 Csla.Meal_Plan.AuthorizationActions.WriteProperty, EndedProperty, Security.Roles.Meal_PlanManager));
-               BusinessRules.AddRule(new Csla.Meal_Plan.CommonMeal_Plan.IsInRole(
-                 Csla.Meal_Plan.AuthorizationActions.WriteProperty, DescriptionProperty, Security.Roles.Meal_PlanManager));
+                   "Diet_Plan_MealsManager"));
+              BusinessRules.AddRule(new Csla.Diet_Plan_Meals.CommonDiet_Plan_Meals.IsInRole(
+                 Csla.Diet_Plan_Meals.AuthorizationActions.WriteProperty, StartedProperty, Security.Roles.Diet_Plan_MealsManager));
+               BusinessRules.AddRule(new Csla.Diet_Plan_Meals.CommonDiet_Plan_Meals.IsInRole(
+                 Csla.Diet_Plan_Meals.AuthorizationActions.WriteProperty, EndedProperty, Security.Roles.Diet_Plan_MealsManager));
+               BusinessRules.AddRule(new Csla.Diet_Plan_Meals.CommonDiet_Plan_Meals.IsInRole(
+                 Csla.Diet_Plan_Meals.AuthorizationActions.WriteProperty, DescriptionProperty, Security.Roles.Diet_Plan_MealsManager));
                BusinessRules.AddRule(new NoDuplicateResource { PrimaryProperty = ResourcesProperty });
             */
 
         }
-        protected static IDataPortal<Meal_PlanEdit> GetDataPortal([Inject] ApplicationContext appContext)
+        protected static IDataPortal<Diet_Plan_MealsEdit> GetDataPortal([Inject] ApplicationContext appContext)
         {
             var portalFactory = appContext.CreateInstanceDI<DataPortalFactory>();
-            var portal = portalFactory.GetPortal<Meal_PlanEdit>();
+            var portal = portalFactory.GetPortal<Diet_Plan_MealsEdit>();
             return portal;
         }
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         [ObjectAuthorizationRules]
-        public static void AddObjectAuthorizationMeal_Plan([Inject] AddObjectAuthorizationRulesContext authContext)
+        public static void AddObjectAuthorizationDiet_Plan_Meals([Inject] AddObjectAuthorizationRulesContext authContext)
         {
             //var TableRightsPortal = authContext.DataPortalFactory.GetPortal<TableRightsList>();
 
             //TableRightsList.Factory objTableRights = new TableRightsList.Factory(TableRightsPortal);
-            //objTableRights.ApplyAuth<Meal_PlanEdit>("Meal_Plan");
-            /*Csla.Meal_Plan.BusinessRules.AddRule(
-              typeof(Meal_PlanEdit), 
-              new Csla.Meal_Plan.CommonMeal_Plan.IsInRole(
-                Csla.Meal_Plan.AuthorizationActions.CreateObject, 
+            //objTableRights.ApplyAuth<Diet_Plan_MealsEdit>("Diet_Plan_Meals");
+            /*Csla.Diet_Plan_Meals.BusinessRules.AddRule(
+              typeof(Diet_Plan_MealsEdit), 
+              new Csla.Diet_Plan_Meals.CommonDiet_Plan_Meals.IsInRole(
+                Csla.Diet_Plan_Meals.AuthorizationActions.CreateObject, 
                 "ProjectManager"));
-            Csla.Meal_Plan.BusinessRules.AddRule(typeof(Meal_PlanEdit), 
-              new Csla.Meal_Plan.CommonMeal_Plan.IsInRole(Csla.Meal_Plan.AuthorizationActions.EditObject, Security.Roles.ProjectManager));
-            Csla.Meal_Plan.BusinessRules.AddRule(typeof(Meal_PlanEdit), 
-              new Csla.Meal_Plan.CommonMeal_Plan.IsInRole(Csla.Meal_Plan.AuthorizationActions.DeleteObject, Security.Roles.ProjectManager, Security.Roles.Administrator));
+            Csla.Diet_Plan_Meals.BusinessRules.AddRule(typeof(Diet_Plan_MealsEdit), 
+              new Csla.Diet_Plan_Meals.CommonDiet_Plan_Meals.IsInRole(Csla.Diet_Plan_Meals.AuthorizationActions.EditObject, Security.Roles.ProjectManager));
+            Csla.Diet_Plan_Meals.BusinessRules.AddRule(typeof(Diet_Plan_MealsEdit), 
+              new Csla.Diet_Plan_Meals.CommonDiet_Plan_Meals.IsInRole(Csla.Diet_Plan_Meals.AuthorizationActions.DeleteObject, Security.Roles.ProjectManager, Security.Roles.Administrator));
           */
         }
 
         protected override void OnChildChanged(Csla.Core.ChildChangedEventArgs e)
         {
-            /* if (e.ChildObject is Meal_PlanResources)
+            /* if (e.ChildObject is Diet_Plan_MealsResources)
              {
                BusinessRules.CheckRules(ResourcesProperty);
                OnPropertyChanged(ResourcesProperty);
@@ -248,7 +248,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
         {
             protected override void Execute(IRuleContext context)
             {
-                var target = (Meal_PlanEdit)context.Target;
+                var target = (Diet_Plan_MealsEdit)context.Target;
                 /*foreach (var item in target.Resources)
                 {
                   var count = target.Resources.Count(r => r.ResourceId == item.ResourceId);
@@ -265,7 +265,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
         {
             protected override void Execute(IRuleContext context)
             {
-                var target = (Meal_PlanEdit)context.Target;
+                var target = (Diet_Plan_MealsEdit)context.Target;
 
                 //var started = target.ReadProperty(StartedProperty);
                 //var ended = target.ReadProperty(EndedProperty);
@@ -274,32 +274,32 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             }
         }
 
-        /* public async static Task<Meal_PlanEdit> NewMeal_PlanAsync()
+        /* public async static Task<Diet_Plan_MealsEdit> NewDiet_Plan_MealsAsync()
          {
-           return await DataPortal.CreateAsync<Meal_PlanEdit>();
+           return await DataPortal.CreateAsync<Diet_Plan_MealsEdit>();
          }
 
-         public async static Task<Meal_PlanEdit> GetMeal_PlanAsync(int P_Id)
+         public async static Task<Diet_Plan_MealsEdit> GetDiet_Plan_MealsAsync(int P_Id)
          {
-           return await DataPortal.FetchAsync<Meal_PlanEdit>(P_Id);
+           return await DataPortal.FetchAsync<Diet_Plan_MealsEdit>(P_Id);
          }
 
-         public static Meal_PlanEdit NewMeal_Plan()
+         public static Diet_Plan_MealsEdit NewDiet_Plan_Meals()
          {
-           return DataPortal.Create<Meal_PlanEdit>();
+           return DataPortal.Create<Diet_Plan_MealsEdit>();
          }
 
-         public static Meal_PlanEdit GetMeal_Plan(int p_Id)
+         public static Diet_Plan_MealsEdit GetDiet_Plan_Meals(int p_Id)
          {
-           return DataPortal.Fetch<Meal_PlanEdit>(p_Id);
+           return DataPortal.Fetch<Diet_Plan_MealsEdit>(p_Id);
          }
 
-         public static async Task<POJO> DeleteMeal_PlanAsync(int p_Id)
+         public static async Task<POJO> DeleteDiet_Plan_MealsAsync(int p_Id)
              {
                  POJO model = new POJO();
                  try
                  {
-                     await DataPortal.DeleteAsync<Meal_PlanEdit>(p_Id);
+                     await DataPortal.DeleteAsync<Diet_Plan_MealsEdit>(p_Id);
                      model.Flag = true;
                      model.Message = "Has been Deleted.";
                  }
@@ -313,9 +313,9 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
          public static async Task<bool> ExistsAsync(int id)
          {
-           var cmd = await DataPortal.CreateAsync<Meal_PlanExistsCommand>(id);
+           var cmd = await DataPortal.CreateAsync<Diet_Plan_MealsExistsCommand>(id);
            cmd = await DataPortal.ExecuteAsync(cmd);
-           return cmd.Meal_PlanExists;
+           return cmd.Diet_Plan_MealsExists;
          }*/
 
         [Create]
@@ -325,9 +325,9 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             try
             {
 
-                //     Meal_Plan_Id = null;
+                //     Diet_Plan_Meals_Id = null;
                 //     Facility_Id = null;
-                //  LoadProperty(ResourcesProperty, DataPortal.CreateChild<Meal_PlanResources>());
+                //  LoadProperty(ResourcesProperty, DataPortal.CreateChild<Diet_Plan_MealsResources>());
                 BusinessRules.CheckRules();
             }
             catch (Exception ex)
@@ -337,20 +337,19 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
         }
 
         [Fetch]
-        private void Fetch(int p_Id, [Inject] IMeal_PlanDal dal/*,[Inject] IChildDataPortal<Rule_Actions> childData*/)
+        private void Fetch(int Diet_Plan_id, int Meal_id, int Time_id, int Day_id, [Inject] IDiet_Plan_MealsDal dal/*,[Inject] IChildDataPortal<Rule_Actions> childData*/)
         {
             try
             {
-                var data = dal.Fetch(p_Id);
+                var data = dal.Fetch(Diet_Plan_id, Meal_id, Time_id, Day_id);
                 using (BypassPropertyChecks)
                 {
-                    Id = data.Id;
-                    Item_id = data.Item_id;
+                    Diet_Plan_id = data.Diet_Plan_id;
+                    Meal_id = data.Meal_id;
                     Time_id = data.Time_id;
                     Day_id = data.Day_id;
-                    Diet_Plan_id = data.Diet_Plan_id;
-                    Quantity = data.Quantity;
-                    Unit = data.Unit;
+                    Sequence_no = data.Sequence_no;
+                    Calories = data.Calories;
                     Created_by = data.Created_by;
                     Created_dt = data.Created_dt;
                     Updated_by = data.Updated_by;
@@ -364,29 +363,27 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
         }
 
         [Insert]
-        private void Insert([Inject] IMeal_PlanDal dal)
+        private void Insert([Inject] IDiet_Plan_MealsDal dal)
         {
             try
             {
 
                 using (BypassPropertyChecks)
                 {
-                    var item = new Meal_PlanDto
+                    var item = new Diet_Plan_MealsDto
                     {
-                        Id = Id,
-                        Item_id = Item_id,
+                        Diet_Plan_id = Diet_Plan_id,
+                        Meal_id = Meal_id,
                         Time_id = Time_id,
                         Day_id = Day_id,
-                        Diet_Plan_id = Diet_Plan_id,
-                        Quantity = Quantity,
-                        Unit = Unit,
+                        Sequence_no = Sequence_no,
+                        Calories = Calories,
                         Created_by = Created_by,
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,
                         Updated_dt = Updated_dt,
                     };
                     dal.Insert(item);
-                    Id = item.Id;
                     //TimeStamp = item.LastChanged;
                 }
                 FieldManager.UpdateChildren(this);
@@ -398,21 +395,20 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
         }
 
         [Update]
-        private void Update([Inject] IMeal_PlanDal dal)
+        private void Update([Inject] IDiet_Plan_MealsDal dal)
         {
             try
             {
                 using (BypassPropertyChecks)
                 {
-                    var item = new Meal_PlanDto
+                    var item = new Diet_Plan_MealsDto
                     {
-                        Id = Id,
-                        Item_id = Item_id,
+                        Diet_Plan_id = Diet_Plan_id,
+                        Meal_id= Meal_id,
                         Time_id=Time_id,
                         Day_id = Day_id,
-                        Diet_Plan_id = Diet_Plan_id,
-                        Quantity = Quantity,
-                        Unit= Unit,
+                        Sequence_no = Sequence_no,
+                        Calories= Calories,
                         Created_by = Created_by,
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,
@@ -432,7 +428,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
         }
 
         [DeleteSelf]
-        private void DeleteSelf([Inject] IMeal_PlanDal dal)
+        private void DeleteSelf([Inject] IDiet_Plan_MealsDal dal)
         {
             try
             {
@@ -440,7 +436,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                 {
                     //  Resources.Clear();
                     FieldManager.UpdateChildren(this);
-                    Delete(Id, dal);
+                    Delete(Diet_Plan_id, Meal_id, Time_id, Day_id, dal);
                 }
             }
             catch (Exception ex)
@@ -450,11 +446,11 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
         }
 
         [Delete]
-        private void Delete(int p_Id, [Inject] IMeal_PlanDal dal)
+        private void Delete(int Diet_Plan_id, int Meal_id, int Time_id, int Day_id, [Inject] IDiet_Plan_MealsDal dal)
         {
             try
             {
-                dal.Delete(p_Id);
+                dal.Delete(Diet_Plan_id, Meal_id, Time_id, Day_id);
             }
             catch (Exception ex)
             {
