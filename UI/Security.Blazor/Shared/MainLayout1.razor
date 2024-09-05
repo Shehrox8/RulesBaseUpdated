@@ -4,22 +4,11 @@
 @inject IJSRuntime JSRuntime
 @inject NavigationManager NavigationManager
 
-@* @inject Csla.IDataPortal<RSSFeedEdit> rssFeedDataPortal *@
 @using Csla.Blazor
 @using Csla.Rules
 @using System.Security.Claims;
 
-        @* <a href="Identity/Account/Login">Log in</a> *@ 
 
-        @* <a href="Identity/Account/Login">Log in</a>*@
- 
-@*if((Csla.ApplicationContext.User.Identity==null ||
-!Csla.ApplicationContext.User.Identity.IsAuthenticated)
-&& !NavigationManager.Uri.Contains("ValidateEmail"))
-    {
-        <Community.Ui.Blazor.Pages.Account.RedirectLogin >
-        </Community.Ui.Blazor.Pages.Account.RedirectLogin>
-    }*@
   
      
 <!-- navbar start -->
@@ -102,13 +91,13 @@
                         </ul>
                     </li>
 
-                    <li class="nav-item">
+                   @*  <li class="nav-item">
                         <a class="nav-link d-lg-flex flex-lg-column align-items-lg-center justify-content-lg-center @(viewTab == SubViewNavTabsRules.CareTeamsDetail ? "active" : "" )" @onclick='() => ActiveTab(SubViewNavTabsRules.CareTeamsDetail)'
                            aria-current="page" href="/Details">
                             <i class="fas fa-info-circle mb-lg-2"></i>
                             <span class="navelink-text">Details</span>
                         </a>
-                    </li>
+                    </li> *@
                 </ul>
 
 
@@ -132,8 +121,7 @@
 @Body
 
 @code {
-
-    private string TabSession { get; set; }
+    private string TabSession { get; set; } = null;
     private bool isDropdownOpen = false;
     private bool isDropdownOpenSetup = false;
 
@@ -142,12 +130,13 @@
     protected override async Task OnParametersSetAsync()
     {
 
-        TabSession = httpContextAccessor.HttpContext.Session.GetString("MenuTabs") ?? "";
-        if (!string.IsNullOrEmpty(TabSession))
-        {
-            SubViewNavTabsRules viewModes = (SubViewNavTabsRules)Enum.Parse(typeof(SubViewNavTabsRules), TabSession);
-            await ActiveTab(viewModes);
-        }
+        
+        // TabSession = httpContextAccessor.HttpContext.Session.GetString("MenuTabs") ?? "";
+        // if (!string.IsNullOrEmpty(TabSession))
+        // {
+        //     SubViewNavTabsRules viewModes = (SubViewNavTabsRules)Enum.Parse(typeof(SubViewNavTabsRules), TabSession);
+        //     await ActiveTab(viewModes);
+        // }
     }
 
     private async Task ToggleDropdown()

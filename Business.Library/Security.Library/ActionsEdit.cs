@@ -366,7 +366,6 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
         [Insert]
         private void Insert([Inject] IActionsDal dal) 
-            
         {
             try
             {

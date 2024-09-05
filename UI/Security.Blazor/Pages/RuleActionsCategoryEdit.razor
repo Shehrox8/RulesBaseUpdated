@@ -59,7 +59,7 @@ else
                                 <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Parent_Cat)">
                                     @foreach (var parent in vmCategory.Model)
                                     {
-                                        <option value="@parent.Id" selected="@(parent.Id == ParentId)">@parent.Code</option>
+                                        <option value="@parent.Id" selected="@(parent.Id == ParentId)">@parent.Description</option>
                                     }
                                 </SelectIntWithLabel>
                                 </div>
@@ -111,16 +111,16 @@ else
         {
 
             await vmCategory.RefreshAsync(() => RuleActionCategoryListPortal.FetchAsync("Rule",false));
-        if (Id == 0)
-        {
+            if (Id == 0)
+            {
                 await vm.RefreshAsync(() => RuleActionCategoryEditPortal.CreateAsync());
-            saveButtonTitle = "Insert";
-        }
-        else
-        {
+                saveButtonTitle = "Insert";
+            }
+            else
+            {
                 await vm.RefreshAsync(() => RuleActionCategoryEditPortal.FetchAsync(Id));
-            saveButtonTitle = "Update";
-        }
+                saveButtonTitle = "Update";
+            }
         }
         catch (Dal.DataNotFoundException ex)
         {
@@ -142,9 +142,13 @@ else
     {
         try
         {
+            if (vm.Model.Parent_Cat == 0)
+            {
+                vm.Model.Parent_Cat = ParentId;
+            }
             await vm.SaveAsync();
 
-            NavigationManager.NavigateTo("/RuleActionsCategory");
+            NavigationManager.NavigateTo("/category");
         }
         catch (Dal.DataNotFoundException ex)
         {

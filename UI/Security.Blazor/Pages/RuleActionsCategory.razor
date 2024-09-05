@@ -146,7 +146,7 @@ else
 
         try
         {
-            await vm.RefreshAsync(() => RuleActionCategoryListPortal.FetchAsync());
+            await vm.RefreshAsync(() => RuleActionCategoryListPortal.FetchAsync(null,true));
         }
         catch (Dal.DataNotFoundException ex)
         {

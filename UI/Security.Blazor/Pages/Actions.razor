@@ -228,8 +228,14 @@ else
         try
         {
             await ActionsEditPortal.DeleteAsync(p_Id);
-
-            await vm.RefreshAsync(() => ActionsListPortal.FetchAsync());
+            if (Id == 0)
+            {
+                await vm.RefreshAsync(() => ActionsListPortal.FetchAsync());
+            }
+            else
+            {
+                await vm.RefreshAsync(() => ActionsListPortal.FetchAsync(Id, actionTakerName));
+            }
             StateHasChanged();
         }
         catch (Dal.DataNotFoundException ex)

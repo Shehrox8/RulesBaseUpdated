@@ -709,12 +709,10 @@ namespace Rule.DalEfCore.Configuration
         public string? Action_For { get; set; }
         public int? Active { get; set; }
         public int Category_id { get; set; }
-        public int Sequence_no { get; set; }
         public string? Created_by { get; set; }
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }
         public DateTime? Updated_dt { get; set; }
-        public string? Severity { get; set; }
     }
 
     public class RuleActions_Repo

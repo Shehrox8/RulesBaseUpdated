@@ -28,6 +28,7 @@ namespace Rule.DalEfCore
         public List<Rule_AlertDto> Fetch()
         {
             var result = from r in db.Rule_Alert
+                         where r.Active == 1
                          select new Rule_AlertDto
                          {
                              Id = r.Id,
@@ -53,7 +54,7 @@ namespace Rule.DalEfCore
         public Rule_AlertDto Fetch(int id)
         {
             var result = (from r in db.Rule_Alert
-                          where r.Id == id
+                          where r.Id == id && r.Active == 1
                           select new Rule_AlertDto
                           {
                               Id = r.Id,
@@ -81,7 +82,7 @@ namespace Rule.DalEfCore
         public List<Rule_AlertDto> FetchForRule(int Rule_id)
         {
             var result = from r in db.Rule_Alert
-                         where r.Rule_id == Rule_id
+                         where r.Rule_id == Rule_id && r.Active == 1
                          select new Rule_AlertDto
                          {
                              Id = r.Id,
@@ -108,7 +109,7 @@ namespace Rule.DalEfCore
         {
             var result = from r in db.Rule_Alert
                          join rule in db.Rules on r.Rule_id equals rule.Id
-                         where r.Receiver_id == Receiver_id
+                         where r.Receiver_id == Receiver_id && r.Active == 1
                          select new Rule_AlertDto
                          {
                              Id = r.Id,
@@ -132,7 +133,7 @@ namespace Rule.DalEfCore
         public List<Rule_AlertDto> FetchForCareTeamRuleId(int Rule_id, int Receiver_id)
         {
             var result = from r in db.Rule_Alert
-                         where r.Receiver_id == Receiver_id && r.Rule_id == Rule_id
+                         where r.Receiver_id == Receiver_id && r.Rule_id == Rule_id && r.Active == 1
                          select new Rule_AlertDto
                          {
                              Id = r.Id,
