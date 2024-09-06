@@ -4,6 +4,7 @@ using System.Data;
 using System.Linq;
 using System.Reflection.Emit;
 using System.Threading;
+using Microsoft.EntityFrameworkCore;
 using Rule.Dal;
 using Rule.DalEfCore.Configuration;
 
@@ -47,7 +48,29 @@ namespace Rule.DalEfCore
             return result.ToList();
         }
 
+        public async Task<int> InsertPatientDietPlanAsync(Patient_Diet_PlanDto dto)
+        {
+            // Define SQL command for executing the stored procedure
+            var sql = @"EXEC [dbo].[InsertPatientDietPlan] 
+                    @Provider_id = {0}, 
+                    @Patient_id = {1}, 
+                    @Diet_id = {2}, 
+                    @Start_Date = {3}, 
+                    @End_Date = {4}, 
+                    @Active = {5}";
 
+            // Execute the procedure using the parameters from the DTO
+            await db.Database.ExecuteSqlRawAsync(sql,
+                dto.Provider_id,
+                dto.Patient_id,
+                dto.Diet_Plan_id,
+                dto.Start_Date,
+                dto.End_Date,
+                dto.Active);
+
+            // You can return any necessary result, in this case, we assume a success
+            return 1; // Change this as per your requirement
+        }
         public Patient_Diet_PlanDto Fetch(int id)
         {
             var result = (from r in db.Patient_Diet_Plan

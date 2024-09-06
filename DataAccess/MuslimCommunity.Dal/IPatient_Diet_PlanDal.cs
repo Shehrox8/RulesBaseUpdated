@@ -15,6 +15,8 @@ namespace Rule.Dal
         List<Patient_Diet_PlanDto> FetchForDietPlan(int Diet_Plan_id);
         List<Patient_Diet_PlanDto> FetchForPatientDietPlan(int Patient_id, int Diet_Plan_id);
 
+         Task<int> InsertPatientDietPlanAsync(Patient_Diet_PlanDto dto);
+
         bool Exists(int id);
 
         void Insert(Patient_Diet_PlanDto item);
