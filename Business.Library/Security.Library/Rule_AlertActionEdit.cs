@@ -313,7 +313,7 @@ RegisterProperty<bool?>(nameof(IsDone));
            return cmd.Rule_Alert_ActionNewExists;
          }*/
 
-        private void UpdateRuleAlertStatus(int ruleAlertId, IRule_Alert_ActionsDal dalActions, IRule_AlertDal dalRuleAlert)
+        public void UpdateRuleAlertStatus(int ruleAlertId, IRule_Alert_ActionsDal dalActions, IRule_AlertDal dalRuleAlert)
         {
             // Fetch all actions linked to this RuleAlert_Id
             var actions = dalActions.FetchForRuleAlert(ruleAlertId);
@@ -450,11 +450,11 @@ RegisterProperty<bool?>(nameof(IsDone));
                     dal.Update(item);
                     //  TimeStamp = item.LastChanged;
                 }
-                if ((existingAction.IsDone ?? false) && !(IsDone ?? false))
-                {
-                    // An action has changed from done to undone, recheck Rule_Alert status
-                    UpdateRuleAlertStatus(RuleAlert_id, dal, dalRuleAlert);
-                }
+               if (existingAction.IsDone != IsDone)
+{
+            UpdateRuleAlertStatus(RuleAlert_id, dal, dalRuleAlert);
+}
+
             }
             catch (Exception ex)
             {

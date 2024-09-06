@@ -64,6 +64,7 @@ namespace RuleAPI.Controllers
                         return NotFound();
                     }
                     else
+                         
                         return Ok(obj);
                 }
                 else
