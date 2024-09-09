@@ -17,6 +17,7 @@ namespace Rule.Blazor.Data
         CareTeamsDetail = 3,
         RuleActions = 4,
         Setup = 5,
+        DietPlan = 6,
 
     }
 
