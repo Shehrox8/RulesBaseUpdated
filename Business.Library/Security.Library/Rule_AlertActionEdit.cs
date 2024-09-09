@@ -449,11 +449,12 @@ RegisterProperty<bool?>(nameof(IsDone));
                     };
                     dal.Update(item);
                     //  TimeStamp = item.LastChanged;
+                    if (existingAction.IsDone != item.IsDone)
+                    {
+                        UpdateRuleAlertStatus(RuleAlert_id, dal, dalRuleAlert);
+                    }
                 }
-               if (existingAction.IsDone != IsDone)
-{
-            UpdateRuleAlertStatus(RuleAlert_id, dal, dalRuleAlert);
-}
+              
 
             }
             catch (Exception ex)

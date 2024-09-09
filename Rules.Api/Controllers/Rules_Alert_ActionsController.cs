@@ -97,7 +97,20 @@ namespace RuleAPI.Controllers
             data.Id = item.Id;
         }
 
-      
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetAtions(int Id)
+        {
+            if (Id == 0)
+            {
+                return BadRequest();
+            }
+            var obj = await _dataPortaEdit.FetchAsync(Id);
+            if (obj == null)
+            {
+                return NotFound();
+            }
+            return Ok(obj);
+        }
 
     }
 }
