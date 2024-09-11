@@ -61,6 +61,7 @@ namespace Rule.DalEfCore.Configuration
         public DbSet<Meal_FoodItems> Meal_FoodItems { get; set; }
         public DbSet<Nutrition_Facts> Nutrition_Facts { get; set; }
         public DbSet<Patient_Diet_Plan> Patient_Diet_Plan { get; set; }
+        public DbSet<Patient_Diet_Plan_Meals> Patient_Diet_Plan_Meals { get; set; }
 
         /* public DbSet<Organization> Organization { get; set; }
          public DbSet<OrgAdminToken> OrgAdminToken { get; set; }
@@ -957,6 +958,24 @@ namespace Rule.DalEfCore.Configuration
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }
         public DateTime? Updated_dt { get; set; }
+    }
+
+    public class Patient_Diet_Plan_Meals
+    {
+        [Key]
+        public int Id { get; set; }
+        public int Meal_id { get; set; }
+        public int Food_Item_id { get; set; }
+        public int Patient_Diet_Plan_id { get; set; }
+        public int Day_id { get; set; }
+        public float Serving_Size { get; set; }
+        public string? Serving_Unit { get; set; }
+        public string? Created_by { get; set; }
+        public DateTime? Created_dt { get; set; }
+        public string? Updated_by { get; set; }
+        public DateTime? Updated_dt { get; set; }
+
+
     }
 
     /*  public class Organization : BaseEntity
