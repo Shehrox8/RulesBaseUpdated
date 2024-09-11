@@ -20,5 +20,9 @@ namespace Rule.Dal
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }
         public DateTime? Updated_dt { get; set; }
+        public string? Diet_Name { get; set; }
+        public string? Diet_Description { get; set; }
+        public List<Diet_Plan_MealsDto> Diet_Plan_Meals { get; set; }
+
     }
 }

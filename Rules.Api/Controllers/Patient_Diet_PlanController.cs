@@ -17,10 +17,13 @@ namespace RuleAPI.Controllers
     public class PatientDietPlanController : ControllerBase
     {
         private readonly IPatient_Diet_PlanDal _patientdietplanDal;
+        private IDataPortal<Patient_Diet_PlanList> _dataPortalList;
 
-        public PatientDietPlanController(IPatient_Diet_PlanDal patientdietplanDal)
+
+        public PatientDietPlanController(IPatient_Diet_PlanDal patientdietplanDal, IDataPortal<Patient_Diet_PlanList> dataPortalList)
         {
             _patientdietplanDal = patientdietplanDal;
+            _dataPortalList = dataPortalList;
         }
 
         [HttpPost("Insert")]
@@ -46,6 +49,21 @@ namespace RuleAPI.Controllers
             {
                 return StatusCode(500, $"Internal server error: {ex.Message}");
             }
+        }
+
+        [HttpGet("[action]/{patientid}")]
+        public async Task<IActionResult> GetDietPlanForPatient(int patientId)
+        {
+            if (patientId == 0)
+            {
+                return BadRequest();
+            }
+            var obj = await _dataPortalList.FetchAsync(patientId, 0, 0);
+            if (obj == null)
+            {
+                return NotFound();
+            }
+            return Ok(obj);
         }
     }
 }

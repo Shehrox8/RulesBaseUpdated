@@ -58,9 +58,9 @@ namespace Rule.Library
             private set { LoadProperty(Sequence_noProperty, value); }
         }
 
-        public static readonly PropertyInfo<float> CaloriesProperty = RegisterProperty<float>(c => c.Calories);
+        public static readonly PropertyInfo<double?> CaloriesProperty = RegisterProperty<double?>(c => c.Calories);
         [Display(Name = "Calories")]
-        public float Calories
+        public double? Calories
         {
             get { return GetProperty(CaloriesProperty); }
             private set { LoadProperty(CaloriesProperty, value); }
@@ -102,6 +102,40 @@ namespace Rule.Library
             private set { LoadProperty(Updated_dtProperty, value); }
         }
 
+        public static readonly PropertyInfo<string?> Meal_NameProperty =
+ RegisterProperty<string?>(c => c.Meal_Name);
+        [Display(Name = "Meal Name")]
+        public string? Meal_Name
+        {
+            get { return GetProperty(Meal_NameProperty); }
+            private set { LoadProperty(Meal_NameProperty, value); }
+        }
+
+        public static readonly PropertyInfo<string?> Meal_DescriptionProperty =
+ RegisterProperty<string?>(c => c.Meal_Description);
+        [Display(Name = "Meal Description")]
+        public string? Meal_Description
+        {
+            get { return GetProperty(Meal_DescriptionProperty); }
+            private set { LoadProperty(Meal_DescriptionProperty, value); }
+        }
+        public static readonly PropertyInfo<string?> TimeProperty =
+RegisterProperty<string?>(c => c.Time);
+        [Display(Name = "Time")]
+        public string? Time
+        {
+            get { return GetProperty(TimeProperty); }
+            private set { LoadProperty(TimeProperty, value); }
+        }
+
+        public static readonly PropertyInfo<string?> Day_NameProperty =
+RegisterProperty<string?>(c => c.Day_Name);
+        [Display(Name = "Day Name")]
+        public string? Day_Name
+        {
+            get { return GetProperty(Day_NameProperty); }
+            private set { LoadProperty(Day_NameProperty, value); }
+        }
 
 
         [FetchChild]
@@ -117,6 +151,10 @@ namespace Rule.Library
             Created_dt = item.Created_dt;
             Updated_by = item.Updated_by;
             Updated_dt = item.Updated_dt;
+            Meal_Description = item.Meal_Description;
+            Meal_Name = item.Meal_Name;
+            Time = item.Time;
+            Day_Name = item.Day_Name;
         }
     }
 }

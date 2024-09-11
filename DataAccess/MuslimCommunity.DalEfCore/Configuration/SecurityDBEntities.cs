@@ -236,7 +236,7 @@ namespace Rule.DalEfCore.Configuration
 
             modelBuilder.Entity<Diet_Plan_Meals>()
   .HasKey(o => new { o.Diet_Plan_id, o.Meal_id, o.Time_id,o.Day_id })
-  .HasName("PK_Rule_ActionsNew");
+  .HasName("PK_Diet_Plan_Meals");
             /*  modelBuilder.Entity<OrgAdmins>()
                 .HasKey(o => new { o.Org_Id, o.User_Id })
                 .HasName("Pk_OrgAdmins");
@@ -822,7 +822,7 @@ namespace Rule.DalEfCore.Configuration
         public int Time_id { get; set; }
         public int Day_id { get; set; }
         public int Sequence_no { get; set; }
-        public float Calories { get; set; }
+        public double? Calories { get; set; }
         public string? Created_by { get; set; }
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }

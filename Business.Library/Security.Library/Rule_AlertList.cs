@@ -54,14 +54,16 @@ namespace Rule.Library
 
         [Fetch]
         private void Fetch([Inject] IRule_AlertDal dal,
-             [Inject] IChildDataPortal<Rule_AlertInfo> childDataPortal, [Inject] IDataPortal<Rule_Alert_ActionsList> childDataPortalActions)
+             [Inject] IChildDataPortal<Rule_AlertInfo> childDataPortal, 
+             [Inject] IDataPortal<Rule_Alert_ActionsList> childDataPortalActions)
         {
             Fetch(0, 0, dal, childDataPortal, childDataPortalActions);
         }
 
         [Fetch]
         private void Fetch(int Rule_id,  int receiver_Id, [Inject] IRule_AlertDal dal,
-            [Inject] IChildDataPortal<Rule_AlertInfo> childDataPortal, [Inject] IDataPortal<Rule_Alert_ActionsList> childDataPortalActions)
+            [Inject] IChildDataPortal<Rule_AlertInfo> childDataPortal,
+            [Inject] IDataPortal<Rule_Alert_ActionsList> childDataPortalActions)
         {
 
             using (LoadListMode)
