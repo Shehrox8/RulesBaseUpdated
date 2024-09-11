@@ -126,6 +126,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                 return await _dataPortal.FetchAsync(P_Id);
             }
 
+         
             public Diet_PlanEdit NewDiet_Plan()
             {
                 return _dataPortal.Create();

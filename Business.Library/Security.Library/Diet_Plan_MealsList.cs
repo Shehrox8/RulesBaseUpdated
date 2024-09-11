@@ -29,6 +29,7 @@ namespace Rule.Library
                 IsReadOnly = iro;
             }
         }
+        private static List<Diet_Plan_MealsDto> l;
 
         public class Factory
         {
@@ -53,6 +54,13 @@ namespace Rule.Library
             {
                 return _dataPortal.Fetch(Diet_Plan_MealsName, RoleName, Diet_Plan_MealsToken);
             }
+
+            public List<Diet_Plan_MealsDto> GetDiet_Plan_MealsListForPatient(int Diet_PlanId)
+            {
+                _dataPortal.Fetch(Diet_PlanId, 0,0,0);
+                return l;
+
+            }
         }
 
         [Fetch]
@@ -65,6 +73,7 @@ namespace Rule.Library
                 if (Diet_Plan_id >= 1 && Meal_id == 0 && Time_id == 0 && Day_id == 0)
                 {
                     list = dal.FetchForDiet(Diet_Plan_id);
+                    l = list;
                 }
                 else if (Diet_Plan_id == 0 && Meal_id >= 1 && Time_id == 0 && Day_id == 0)
                 {

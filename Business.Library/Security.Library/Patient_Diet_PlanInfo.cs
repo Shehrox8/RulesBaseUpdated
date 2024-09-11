@@ -2,6 +2,7 @@ using System;
 using System.ComponentModel.DataAnnotations;
 using Csla;
 using Rule.Dal;
+using Rule.DalEfCore.Configuration;
 using static Google.Cloud.Firestore.V1.StructuredQuery.Types.CompositeFilter.Types;
 
 namespace Rule.Library
@@ -92,6 +93,23 @@ RegisterProperty<DateTime?>(nameof(Created_dt));
             private set { LoadProperty(Created_dtProperty, value); }
         }
 
+        public static readonly PropertyInfo<string?> Diet_NameProperty =
+ RegisterProperty<string?>(nameof(Diet_Name));
+        [Display(Name = "Diet_Name")]
+        public string? Diet_Name
+        {
+            get { return GetProperty(Diet_NameProperty); }
+            private set { LoadProperty(Diet_NameProperty, value); }
+        }
+
+        public static readonly PropertyInfo<string?> Diet_DescriptionProperty =
+RegisterProperty<string?>(nameof(Diet_Description));
+        [Display(Name = "Diet_Description")]
+        public string? Diet_Description
+        {
+            get { return GetProperty(Diet_DescriptionProperty); }
+            private set { LoadProperty(Diet_DescriptionProperty, value); }
+        }
         public static readonly PropertyInfo<string?> Updated_byProperty =
 RegisterProperty<string?>(nameof(Updated_by));
         [Display(Name = "Updated_by")]
@@ -110,6 +128,14 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             private set { LoadProperty(Updated_dtProperty, value); }
         }
 
+        public static readonly PropertyInfo<List<Diet_Plan_MealsDto>> Diet_Plan_MealsProperty =
+RegisterProperty<List<Diet_Plan_MealsDto>>(nameof(Diet_Plan_Meals));
+        [Display(Name = "Diet Plan Meals")]
+        public List<Diet_Plan_MealsDto> Diet_Plan_Meals
+        {
+            get { return GetProperty(Diet_Plan_MealsProperty); }
+            set { LoadProperty(Diet_Plan_MealsProperty, value); }
+        }
         public override string ToString()
         {
             return Patient_id + ", " + Provider_id + ", " + Diet_Plan_id + ", ";
@@ -130,7 +156,9 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             Created_dt = item.Created_dt;
             Updated_by = item.Updated_by;
             Updated_dt = item.Updated_dt;
-
+            Diet_Description = item.Diet_Description;
+            Diet_Name = item.Diet_Name;
+            Diet_Plan_Meals = item.Diet_Plan_Meals;
         }
     }
 }

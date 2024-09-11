@@ -71,7 +71,11 @@ namespace Rule.DalEfCore
         public List<Diet_Plan_MealsDto> FetchForDiet(int Diet_Plan_id)
         {
             var result = from r in db.Diet_Plan_Meals
+                         join m in db.Meals on r.Meal_id equals m.Id
+                         join t in db.Time on r.Time_id equals t.Id
+                         join d in db.Day on r.Day_id equals d.Id
                          where r.Diet_Plan_id == Diet_Plan_id
+                         orderby r.Sequence_no ascending
                          select new Diet_Plan_MealsDto
                          {
                              Diet_Plan_id = r.Diet_Plan_id,
@@ -80,6 +84,10 @@ namespace Rule.DalEfCore
                              Day_id = r.Day_id,
                              Sequence_no = r.Sequence_no,
                              Calories = r.Calories,
+                             Meal_Name = m.Name,
+                             Meal_Description = m.Description,
+                             Time = t.Name,
+                             Day_Name = d.Name,
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,

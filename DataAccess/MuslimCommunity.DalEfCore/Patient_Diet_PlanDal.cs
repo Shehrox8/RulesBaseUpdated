@@ -100,7 +100,9 @@ namespace Rule.DalEfCore
         public List<Patient_Diet_PlanDto> FetchForPatient(int Patient_id)
         {
             var result = from r in db.Patient_Diet_Plan
+                         join d in db.Diet_Plan on r.Diet_Plan_id equals d.Id
                          where r.Patient_id == Patient_id
+                         
                          select new Patient_Diet_PlanDto
                          {
                              Id = r.Id,
@@ -115,6 +117,8 @@ namespace Rule.DalEfCore
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
+                             Diet_Name = d.Name,
+                             Diet_Description = d.Description,
 
                          };
             return result.ToList();
