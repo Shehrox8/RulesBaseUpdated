@@ -968,8 +968,9 @@ namespace Rule.DalEfCore.Configuration
         public int Food_Item_id { get; set; }
         public int Patient_Diet_Plan_id { get; set; }
         public int Day_id { get; set; }
-        public float Serving_Size { get; set; }
+        public double? Serving_Size { get; set; }
         public string? Serving_Unit { get; set; }
+        public int? Time_Id { get; set; }
         public string? Created_by { get; set; }
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }

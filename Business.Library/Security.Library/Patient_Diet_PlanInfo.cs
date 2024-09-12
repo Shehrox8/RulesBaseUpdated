@@ -128,13 +128,23 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             private set { LoadProperty(Updated_dtProperty, value); }
         }
 
-        public static readonly PropertyInfo<List<Diet_Plan_MealsDto>> Diet_Plan_MealsProperty =
-RegisterProperty<List<Diet_Plan_MealsDto>>(nameof(Diet_Plan_Meals));
-        [Display(Name = "Diet Plan Meals")]
-        public List<Diet_Plan_MealsDto> Diet_Plan_Meals
+//        public static readonly PropertyInfo<List<Diet_Plan_MealsDto>> Diet_Plan_MealsProperty =
+//RegisterProperty<List<Diet_Plan_MealsDto>>(nameof(Diet_Plan_Meals));
+//        [Display(Name = "Diet Plan Meals")]
+//        public List<Diet_Plan_MealsDto> Diet_Plan_Meals
+//        {
+//            get { return GetProperty(Diet_Plan_MealsProperty); }
+//            set { LoadProperty(Diet_Plan_MealsProperty, value); }
+//        }
+
+
+        public static readonly PropertyInfo<List<Patient_Diet_Plan_MealsDto>> Patient_Diet_Plan_MealsProperty =
+RegisterProperty<List<Patient_Diet_Plan_MealsDto>>(nameof(Patient_Diet_Plan_Meals));
+        [Display(Name = "Patient Diet Plan Meals")]
+        public List<Patient_Diet_Plan_MealsDto> Patient_Diet_Plan_Meals
         {
-            get { return GetProperty(Diet_Plan_MealsProperty); }
-            set { LoadProperty(Diet_Plan_MealsProperty, value); }
+            get { return GetProperty(Patient_Diet_Plan_MealsProperty); }
+            set { LoadProperty(Patient_Diet_Plan_MealsProperty, value); }
         }
         public override string ToString()
         {
@@ -158,7 +168,8 @@ RegisterProperty<List<Diet_Plan_MealsDto>>(nameof(Diet_Plan_Meals));
             Updated_dt = item.Updated_dt;
             Diet_Description = item.Diet_Description;
             Diet_Name = item.Diet_Name;
-            Diet_Plan_Meals = item.Diet_Plan_Meals;
+            //Diet_Plan_Meals = item.Diet_Plan_Meals;
+            Patient_Diet_Plan_Meals = item.Patient_Diet_Plan_Meals;
         }
     }
 }

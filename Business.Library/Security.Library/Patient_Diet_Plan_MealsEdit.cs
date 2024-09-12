@@ -73,10 +73,19 @@ RegisterProperty<int>(nameof(Day_id));
             set { SetProperty(Day_idProperty, value); }
         }
 
-        public static readonly PropertyInfo<float> Serving_SizeProperty =
-RegisterProperty<float>(nameof(Serving_Size));
+        public static readonly PropertyInfo<int?> Time_idProperty =
+RegisterProperty<int?>(nameof(Time_id));
+        [Display(Name = "Day_id")]
+        public int? Time_id
+        {
+            get { return GetProperty(Time_idProperty); }
+            set { SetProperty(Time_idProperty, value); }
+        }
+
+        public static readonly PropertyInfo<double?> Serving_SizeProperty =
+RegisterProperty<double?>(nameof(Serving_Size));
         [Display(Name = "Serving_Size")]
-        public float Serving_Size
+        public double? Serving_Size
         {
             get { return GetProperty(Serving_SizeProperty); }
             set { SetProperty(Serving_SizeProperty, value); }
@@ -355,6 +364,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     Created_dt = data.Created_dt;
                     Updated_by = data.Updated_by;
                     Updated_dt = data.Updated_dt;
+                    Time_id = data.Time_Id;
                 }
             }
             catch (Exception ex)
@@ -384,6 +394,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,
                         Updated_dt = Updated_dt,
+                        Time_Id = Time_id,
                     };
                     dal.Insert(item);
                     Id = item.Id;
@@ -417,6 +428,8 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,
                         Updated_dt = Updated_dt,
+                        Time_Id = Time_id,
+
 
                         // LastChanged = this.TimeStamp
                     };

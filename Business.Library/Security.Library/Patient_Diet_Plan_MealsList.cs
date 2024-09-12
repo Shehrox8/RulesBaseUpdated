@@ -29,6 +29,7 @@ namespace Rule.Library
                 IsReadOnly = iro;
             }
         }
+        private static List<Patient_Diet_Plan_MealsDto> l;
 
         public class Factory
         {
@@ -53,57 +54,50 @@ namespace Rule.Library
             {
                 return _dataPortal.Fetch(Patient_Diet_Plan_MealsName, RoleName, Patient_Diet_Plan_MealsToken);
             }
+
+            public List<Patient_Diet_Plan_MealsDto> GetPatient_Diet_Plan_MealsListForPatient(int Patient_Diet_Plan_Id)
+            {
+                _dataPortal.Fetch(0, 0, Patient_Diet_Plan_Id, 0,0);
+                return l;
+            }
         }
 
         [Fetch]
         private void Fetch([Inject] IPatient_Diet_Plan_MealsDal dal,
-             [Inject] IChildDataPortal<Patient_Diet_Plan_MealsInfo> childDataPortal, [Inject] IDataPortal<Rule_ActionsList> childDataPortalRule_Actions)
+             [Inject] IChildDataPortal<Patient_Diet_Plan_MealsInfo> childDataPortal)
         {
-            Fetch(null, dal, childDataPortal, childDataPortalRule_Actions);
+            Fetch(0,0,0,0,0, dal, childDataPortal);
         }
+
+
+
+
 
         [Fetch]
-        private void Fetch(string Name, [Inject] IPatient_Diet_Plan_MealsDal dal,
-                   [Inject] IChildDataPortal<Patient_Diet_Plan_MealsInfo> childDataPortal, [Inject] IDataPortal<Rule_ActionsList> childDataPortalRule_Actions)
+        private void Fetch(int Meal_Id, int FoodItem_Id,int Patient_Diet_Plan_Id, int Day_Id, int Time_Id,
+            [Inject] IPatient_Diet_Plan_MealsDal dal, [Inject] IChildDataPortal<Patient_Diet_Plan_MealsInfo> childDataPortal)
         {
-            //ControlInfo obhControlInfo = ControlList.GetControlList("PRIVATE_KEY").First<ControlInfo>();//Added Latest
-
             using (LoadListMode)
             {
-                List<Patient_Diet_Plan_MealsDto> list = null;
-                //    if (Name == null)
-                    list = dal.Fetch();
-
-
-
-                foreach (var item in list)
+                List<Dal.Patient_Diet_Plan_MealsDto> list = null;
+                if (Meal_Id >= 1)
+                    list = dal.FetchForMeal(Meal_Id);
+                else if (FoodItem_Id >= 1)
+                    list = dal.FetchForFood(FoodItem_Id);
+                else if (Patient_Diet_Plan_Id >= 0)
                 {
-
-                    Add(childDataPortal.FetchChild(item));
+                    list = dal.FetchForDietPlan(Patient_Diet_Plan_Id);
+                    l = list;
                 }
-                //Add(DataPortal.FetchChild<EDocumentsInfo>(item, obhControlInfo.control_data));
-
+                else if (Day_Id >= 0)
+                    list = dal.FetchForDay(Day_Id);
+                else if (Time_Id >= 0)
+                    list = dal.FetchForTime(Time_Id);
+                else
+                    list = dal.Fetch();
+                foreach (var item in list)
+                    Add(childDataPortal.FetchChild(item));
             }
         }
-
-
-
-        //[Fetch]
-        //private void Fetch(int orgadmin_Id, int Patient_Diet_Plan_Mealsadmin_Id, [Inject] IPatient_Diet_Plan_MealsDal dal)
-        //{
-        //    using (LoadListMode)
-        //    {
-        //        List<Dal.Patient_Diet_Plan_MealsDto> list = null;
-        //        if (orgadmin_Id >= 1)
-        //            list = dal.FetchForOrgAdmin(orgadmin_Id);
-        //        else if (Patient_Diet_Plan_Mealsadmin_Id >= 1)
-        //            list = dal.FetchForPatient_Diet_Plan_MealsAdmin(Patient_Diet_Plan_Mealsadmin_Id);
-        //        else
-        //            list = dal.Fetch();
-
-        //        foreach (var item in list)
-        //            Add(DataPortal.FetchChild<Patient_Diet_Plan_MealsInfo>(item));
-        //    }
-        //}
     }
 }

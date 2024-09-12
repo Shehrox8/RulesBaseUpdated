@@ -57,14 +57,14 @@ namespace Rule.Library
 
         [Fetch]
         private void Fetch([Inject] IMeal_FoodItemsDal dal,
-             [Inject] IChildDataPortal<Meal_FoodItemsInfo> childDataPortal, [Inject] IDataPortal<Rule_ActionsList> childDataPortalRule_Actions)
+             [Inject] IChildDataPortal<Meal_FoodItemsInfo> childDataPortal)
         {
-            Fetch(null, dal, childDataPortal, childDataPortalRule_Actions);
+            Fetch(null, dal, childDataPortal);
         }
 
         [Fetch]
         private void Fetch(string Name, [Inject] IMeal_FoodItemsDal dal,
-                   [Inject] IChildDataPortal<Meal_FoodItemsInfo> childDataPortal, [Inject] IDataPortal<Rule_ActionsList> childDataPortalRule_Actions)
+                   [Inject] IChildDataPortal<Meal_FoodItemsInfo> childDataPortal)
         {
             //ControlInfo obhControlInfo = ControlList.GetControlList("PRIVATE_KEY").First<ControlInfo>();//Added Latest
 

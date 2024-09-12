@@ -40,7 +40,8 @@ namespace Rule.DalEfCore
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,
-                             Updated_dt = r.Updated_dt
+                             Updated_dt = r.Updated_dt,
+                             Time_Id = r.Time_Id
 
                          };
             
@@ -64,7 +65,9 @@ namespace Rule.DalEfCore
                               Created_by = r.Created_by,
                               Created_dt = r.Created_dt,
                               Updated_by = r.Updated_by,
-                              Updated_dt = r.Updated_dt
+                              Updated_dt = r.Updated_dt,
+                              Time_Id = r.Time_Id
+
 
 
 
@@ -91,7 +94,9 @@ namespace Rule.DalEfCore
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,
-                             Updated_dt = r.Updated_dt
+                             Updated_dt = r.Updated_dt,
+                             Time_Id = r.Time_Id
+
 
                          };
 
@@ -115,7 +120,9 @@ namespace Rule.DalEfCore
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,
-                             Updated_dt = r.Updated_dt
+                             Updated_dt = r.Updated_dt,
+                             Time_Id = r.Time_Id
+
 
                          };
 
@@ -125,6 +132,10 @@ namespace Rule.DalEfCore
         public List<Patient_Diet_Plan_MealsDto> FetchForDietPlan(int Patient_Diet_Plan_id)
         {
             var result = from r in db.Patient_Diet_Plan_Meals
+                         join m in db.Meals on r.Meal_id equals m.Id
+                         join d in db.Day on r.Day_id equals d.Id
+                         join f in db.Food_Item on r.Food_Item_id equals f.Id
+                         join t in db.Time on r.Time_Id equals t.Id
                          where r.Patient_Diet_Plan_id == Patient_Diet_Plan_id
 
                          select new Patient_Diet_Plan_MealsDto
@@ -136,10 +147,20 @@ namespace Rule.DalEfCore
                              Day_id = r.Day_id,
                              Serving_Size = r.Serving_Size,
                              Serving_Unit = r.Serving_Unit,
+                             Meal_Name = m.Name, 
+                             Meal_Description = m.Description,
+                             Calories = m.Calories,
+                             Day_Name = d.Name,
+                             Food_Item_Name = f.Name,
+                             Food_Item_Description = f.Description,
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,
-                             Updated_dt = r.Updated_dt
+                             Updated_dt = r.Updated_dt,
+                             Time_Id = r.Time_Id,
+                             Time_Name = t.Name
+                             
+
 
                          };
 
@@ -163,7 +184,35 @@ namespace Rule.DalEfCore
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,
-                             Updated_dt = r.Updated_dt
+                             Updated_dt = r.Updated_dt,
+                             Time_Id = r.Time_Id
+
+
+                         };
+
+            return result.ToList();
+        }
+
+        public List<Patient_Diet_Plan_MealsDto> FetchForTime(int Time_Id)
+        {
+            var result = from r in db.Patient_Diet_Plan_Meals
+                         where r.Time_Id == Time_Id
+
+                         select new Patient_Diet_Plan_MealsDto
+                         {
+                             Id = r.Id,
+                             Meal_id = r.Meal_id,
+                             Food_Item_id = r.Food_Item_id,
+                             Patient_Diet_Plan_id = r.Patient_Diet_Plan_id,
+                             Day_id = r.Day_id,
+                             Serving_Size = r.Serving_Size,
+                             Serving_Unit = r.Serving_Unit,
+                             Created_by = r.Created_by,
+                             Created_dt = r.Created_dt,
+                             Updated_by = r.Updated_by,
+                             Updated_dt = r.Updated_dt,
+                             Time_Id = r.Time_Id
+
 
                          };
 
@@ -192,6 +241,7 @@ namespace Rule.DalEfCore
                 Created_dt = item.Created_dt,
                 Updated_by = item.Updated_by,
                 Updated_dt = item.Updated_dt,
+                Time_Id = item.Time_Id
             };
 
             db.Patient_Diet_Plan_Meals.Add(newItem);
@@ -220,6 +270,7 @@ namespace Rule.DalEfCore
             data.Created_dt = item.Created_dt;
             data.Updated_by = item.Updated_by;
             data.Updated_dt = item.Updated_dt;
+            data.Time_Id = item.Time_Id;
 
             var count = db.SaveChanges();
         }
@@ -237,48 +288,5 @@ namespace Rule.DalEfCore
         }
     }
 
-    public class Patient_Diet_Plan_MealsData
-    {
-        public int Id { get; set; }
-        public string Patient_Diet_Plan_Mealsname { get; set; }
-        public string Email { get; set; }
-        public string Password { get; set; }
-        public string? FullName { get; set; }
-        public string? PublicEmail { get; set; }
-        public string? Bio { get; set; }
-        public string? LinkdInProfileURL { get; set; }
-        public string? TwitterPatient_Diet_Plan_MealsName { get; set; }
-        public string? Company { get; set; }
-        public string? Location { get; set; }
-
-        public string? Entered_By { get; set; }
-        public string? Modified_By { get; set; }
-        public int? Default_Role_Id { get; set; }
-        public string Invitation_Code { get; set; }
-        //public int? org_id { get; set; }
-        //public int? masjid_id { get; set; }
-        public string? First_Name { get; set; }
-        public string? Middle_Name { get; set; }
-        public string? Last_Name { get; set; }
-        public string? Phone { get; set; }
-        public string? Street_No { get; set; }
-        public string? StreetName { get; set; }
-        public string? City { get; set; }
-        public string? State { get; set; }
-        public string? Country { get; set; }
-        public string? ZipCode { get; set; }
-        public string? DOB { get; set; }
-        public string? HomePhone { get; set; }
-        public string? WorkPhone { get; set; }
-        public string? StreetAddress { get; set; }
-        public string? AptNo { get; set; }
-        public string? FacebookProfile { get; set; }
-        public string? About { get; set; }
-        public int IsForwardAllowed { get; set; }
-        public int GroupRequest { get; set; }
-        public int AllowGroupJoin { get; set; }
-        public string? Patient_Diet_Plan_MealsToken { get; set; }
-        public string? ImageLink { get; set; }
-        public string[]? Roles { get; set; }
-    }
+  
 }

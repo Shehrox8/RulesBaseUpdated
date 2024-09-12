@@ -13,13 +13,22 @@ namespace Rule.Dal
         public int Food_Item_id { get; set; }
         public int Patient_Diet_Plan_id { get; set; }
         public int Day_id { get; set; }
-        public float Serving_Size { get; set; }
+        public double? Serving_Size { get; set; }
         public string? Serving_Unit { get; set; }
         public string? Created_by { get; set; }
+        public string? Meal_Name { get; set; }
+        public string? Meal_Description { get; set; }
+        public double? Calories { get; set; }
+        public string? Day_Name { get; set; }
+        public string? Food_Item_Name { get; set; }
+        public string? Food_Item_Description { get; set; }
+        public int? Time_Id { get; set; }
+        public string? Time_Name { get; set; }
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }
         public DateTime? Updated_dt { get; set; }
+       
 
-     
+
     }
 }

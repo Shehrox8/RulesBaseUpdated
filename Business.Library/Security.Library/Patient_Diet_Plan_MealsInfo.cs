@@ -2,6 +2,7 @@ using System;
 using System.ComponentModel.DataAnnotations;
 using Csla;
 using Rule.Dal;
+using Rule.DalEfCore.Configuration;
 
 namespace Rule.Library
 {
@@ -49,9 +50,9 @@ namespace Rule.Library
             private set { LoadProperty(Day_idProperty, value); }
         }
 
-        public static readonly PropertyInfo<float> Serving_SizeProperty = RegisterProperty<float>(c => c.Serving_Size);
+        public static readonly PropertyInfo<double?> Serving_SizeProperty = RegisterProperty<double?>(c => c.Serving_Size);
         [Display(Name = "Serving_Size")]
-        public float Serving_Size
+        public double? Serving_Size
         {
             get { return GetProperty(Serving_SizeProperty); }
             private set { LoadProperty(Serving_SizeProperty, value); }
@@ -66,12 +67,21 @@ namespace Rule.Library
             private set { LoadProperty(Serving_UnitProperty, value); }
         }
 
-        public static readonly PropertyInfo<int> Catagory_idProperty = RegisterProperty<int>(c => c.Catagory_id);
-        [Display(Name = "Catagory_id")]
-        public int Catagory_id
+        public static readonly PropertyInfo<int?> Time_IdProperty = RegisterProperty<int?>(c => c.Time_Id);
+        [Display(Name = "Time_Id")]
+        public int? Time_Id
         {
-            get { return GetProperty(Catagory_idProperty); }
-            private set { LoadProperty(Catagory_idProperty, value); }
+            get { return GetProperty(Time_IdProperty); }
+            private set { LoadProperty(Time_IdProperty, value); }
+        }
+
+        public static readonly PropertyInfo<string?> Time_NameProperty =
+     RegisterProperty<string?>(c => c.Time_Name);
+        [Display(Name = "Time_Name")]
+        public string? Time_Name
+        {
+            get { return GetProperty(Time_NameProperty); }
+            private set { LoadProperty(Time_NameProperty, value); }
         }
 
         public static readonly PropertyInfo<string?> Created_byProperty =
@@ -110,6 +120,60 @@ namespace Rule.Library
             private set { LoadProperty(Updated_dtProperty, value); }
         }
 
+        public static readonly PropertyInfo<string?> Meal_NameProperty =
+ RegisterProperty<string?>(c => c.Meal_Name);
+        [Display(Name = "Meal_Name")]
+        public string? Meal_Name
+        {
+            get { return GetProperty(Meal_NameProperty); }
+            private set { LoadProperty(Meal_NameProperty, value); }
+        }
+
+        public static readonly PropertyInfo<string?> Meal_DescriptionProperty =
+ RegisterProperty<string?>(c => c.Meal_Description);
+        [Display(Name = "Meal_Description")]
+        public string? Meal_Description
+        {
+            get { return GetProperty(Meal_DescriptionProperty); }
+            private set { LoadProperty(Meal_DescriptionProperty, value); }
+        }
+
+        public static readonly PropertyInfo<double?> CaloriesProperty =
+ RegisterProperty<double?>(c => c.Calories);
+        [Display(Name = "Calories")]
+        public double? Calories
+        {
+            get { return GetProperty(CaloriesProperty); }
+            private set { LoadProperty(CaloriesProperty, value); }
+        }
+
+        public static readonly PropertyInfo<string?> Day_NameProperty =
+ RegisterProperty<string?>(c => c.Day_Name);
+        [Display(Name = "Day_Name")]
+        public string? Day_Name
+        {
+            get { return GetProperty(Day_NameProperty); }
+            private set { LoadProperty(Day_NameProperty, value); }
+        }
+
+        public static readonly PropertyInfo<string?> Food_Item_NameProperty =
+ RegisterProperty<string?>(c => c.Food_Item_Name);
+        [Display(Name = "Food_Item_Name")]
+        public string? Food_Item_Name
+        {
+            get { return GetProperty(Food_Item_NameProperty); }
+            private set { LoadProperty(Food_Item_NameProperty, value); }
+        }
+
+        public static readonly PropertyInfo<string?> Food_Item_DescriptionProperty =
+RegisterProperty<string?>(c => c.Food_Item_Description);
+        [Display(Name = " Food_Item_Description")]
+        public string? Food_Item_Description
+        {
+            get { return GetProperty(Food_Item_DescriptionProperty); }
+            private set { LoadProperty(Food_Item_DescriptionProperty, value); }
+        }
+
         [FetchChild]
         private void Fetch(Patient_Diet_Plan_MealsDto item)
         {
@@ -125,6 +189,14 @@ namespace Rule.Library
             Created_dt = item.Created_dt;
             Updated_by = item.Updated_by;
             Updated_dt = item.Updated_dt;
+            Meal_Name = item.Meal_Name;
+            Meal_Description = item.Meal_Description;
+            Calories = item.Calories;
+            Day_Name = item.Day_Name;
+            Food_Item_Name = item.Food_Item_Name;
+            Food_Item_Description = item.Food_Item_Description;
+            Time_Id = item.Time_Id;
+           Time_Name = item.Time_Name;
         }
     }
 }

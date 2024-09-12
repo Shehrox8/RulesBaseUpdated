@@ -13,6 +13,7 @@ namespace Rule.Dal
         List<Patient_Diet_Plan_MealsDto> FetchForFood(int Food_id);
         List<Patient_Diet_Plan_MealsDto> FetchForDietPlan(int Patient_Diet_Plan_id);
         List<Patient_Diet_Plan_MealsDto> FetchForDay(int Day_id);
+        List<Patient_Diet_Plan_MealsDto> FetchForTime(int Time_Id);
 
 
         bool Exists(int id);

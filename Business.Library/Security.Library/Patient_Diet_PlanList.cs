@@ -55,7 +55,7 @@ namespace Rule.Library
         [Fetch]
         private void Fetch([Inject] IPatient_Diet_PlanDal dal,
              [Inject] IChildDataPortal<Patient_Diet_PlanInfo> childDataPortal, 
-             [Inject] IDataPortal<Diet_Plan_MealsList> childDataPortalMealsList)
+             [Inject] IDataPortal<Patient_Diet_Plan_MealsList> childDataPortalMealsList)
         {
             Fetch(0, 0, 0, dal, childDataPortal, childDataPortalMealsList);
         }
@@ -63,7 +63,7 @@ namespace Rule.Library
         [Fetch]
         private void Fetch(int Patient_id,  int Provider_id, int Diet_Plan_id, [Inject] IPatient_Diet_PlanDal dal,
             [Inject] IChildDataPortal<Patient_Diet_PlanInfo> childDataPortal,
-            [Inject] IDataPortal<Diet_Plan_MealsList> childDataPortalMealsList)
+            [Inject] IDataPortal<Patient_Diet_Plan_MealsList> childDataPortalMealsList)
         {
 
             using (LoadListMode)
@@ -88,9 +88,9 @@ namespace Rule.Library
 
                 foreach (var item in list)
                 {
-                    Diet_Plan_MealsList.Factory o = new Diet_Plan_MealsList.Factory(childDataPortalMealsList);
-                    List<Diet_Plan_MealsDto> list2 = o.GetDiet_Plan_MealsListForPatient(item.Diet_Plan_id);
-                    item.Diet_Plan_Meals = list2;
+                    Patient_Diet_Plan_MealsList.Factory o = new Patient_Diet_Plan_MealsList.Factory(childDataPortalMealsList);
+                    List<Patient_Diet_Plan_MealsDto> list2 = o.GetPatient_Diet_Plan_MealsListForPatient(item.Id);
+                    item.Patient_Diet_Plan_Meals = list2;
                     Add(childDataPortal.FetchChild(item));
                 }
                    
