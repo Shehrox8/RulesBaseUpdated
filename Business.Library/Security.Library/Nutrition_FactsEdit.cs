@@ -45,6 +45,14 @@ namespace Rule.Library
             set { SetProperty(Food_idProperty, value); }
         }
 
+        public static readonly PropertyInfo<string?> Food_NameProperty = RegisterProperty<string?>(c => c.Food_Name);
+        [Display(Name = "Food Name")]
+        public string? Food_Name
+        {
+            get { return GetProperty(Food_NameProperty); }
+            set { SetProperty(Food_NameProperty, value); }
+        }
+
         public static readonly PropertyInfo<string?> CarbsProperty =
 RegisterProperty<string?>(nameof(Carbs));
         [Display(Name = "Carbs")]
@@ -247,6 +255,11 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             public async Task<Nutrition_FactsEdit> GetNutrition_FactsAsync(int P_Id)
             {
                 return await _dataPortal.FetchAsync(P_Id);
+            }
+
+            public async Task<Nutrition_FactsEdit> GetNutrition_FactsFoodAsync(int food_Id)
+            {
+                return await _dataPortal.FetchAsync(food_Id);
             }
 
             public Nutrition_FactsEdit NewNutrition_Facts()
@@ -471,6 +484,35 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             }
         }
 
+
+        [FetchChild]
+        private void Fetch(Nutrition_FactsDto data)
+        {
+            using (BypassPropertyChecks)
+            {
+                Id = data.Id;
+                Carbs = data.Carbs;
+                Calcium = data.Calcium;
+                Cholesterol = data.Cholesterol;
+                Dietary_Fiber = data.Dietary_Fiber;
+                Saturated_Fat = data.Saturated_Fat;
+                Polyunsaturated_Fat = data.Polyunsaturated_Fat;
+                Monounsaturated_Fat = data.Monounsaturated_Fat;
+                Trans_Fat = data.Trans_Fat;
+                Total_Fat = data.Total_Fat;
+                Iron = data.Iron;
+                Potassium = data.Potassium;
+                Protein = data.Protein;
+                Sugars = data.Sugars;
+                Sodium = data.Sodium;
+                VitaminA = data.VitaminA;
+                VitaminC = data.VitaminC;
+                Created_by = data.Created_by;
+                Created_dt = data.Created_dt;
+                Updated_by = data.Updated_by;
+                Updated_dt = data.Updated_dt;
+            }
+        }
         [Insert]
         private void Insert([Inject] INutrition_FactsDal dal)
         {

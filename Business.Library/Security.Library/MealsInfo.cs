@@ -103,6 +103,8 @@ namespace Rule.Library
             private set { LoadProperty(Updated_dtProperty, value); }
         }
 
+       
+
         public override string ToString()
         {
             return Id + ", " + Name;
@@ -123,6 +125,7 @@ namespace Rule.Library
             Created_dt = item.Created_dt;
             Updated_by = item.Updated_by;
             Updated_dt = item.Updated_dt;
+           
         }
     }
 }

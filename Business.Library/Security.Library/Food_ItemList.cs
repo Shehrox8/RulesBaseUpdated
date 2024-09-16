@@ -49,22 +49,19 @@ namespace Rule.Library
                 return _dataPortal.Fetch();
             }
 
-            public Food_ItemList GetFood_ItemList(string Food_ItemName, string RoleName, string Food_ItemToken)
-            {
-                return _dataPortal.Fetch(Food_ItemName, RoleName, Food_ItemToken);
-            }
+            
         }
 
         [Fetch]
         private void Fetch([Inject] IFood_ItemDal dal,
-             [Inject] IChildDataPortal<Food_ItemInfo> childDataPortal, [Inject] IDataPortal<Rule_ActionsList> childDataPortalRule_Actions)
+             [Inject] IChildDataPortal<Food_ItemInfo> childDataPortal)
         {
-            Fetch(null, dal, childDataPortal, childDataPortalRule_Actions);
+            Fetch( dal, childDataPortal);
         }
 
         [Fetch]
         private void Fetch(string Name, [Inject] IFood_ItemDal dal,
-                   [Inject] IChildDataPortal<Food_ItemInfo> childDataPortal, [Inject] IDataPortal<Rule_ActionsList> childDataPortalRule_Actions)
+                   [Inject] IChildDataPortal<Food_ItemInfo> childDataPortal)
         {
             //ControlInfo obhControlInfo = ControlList.GetControlList("PRIVATE_KEY").First<ControlInfo>();//Added Latest
 

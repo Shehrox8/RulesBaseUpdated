@@ -13,6 +13,7 @@ using Csla.DataPortalClient;
 using Csla.Rules;
 using Utility.Library;
 using Rule.DalEfCore;
+using Rule.DalEfCore.Configuration;
 
 namespace Rule.Library
 {
@@ -56,13 +57,13 @@ RegisterProperty<string?>(nameof(Description));
             set { SetProperty(DescriptionProperty, value); }
         }
 
-        public static readonly PropertyInfo<int> Standard_WeightProperty =
-RegisterProperty<int>(nameof(Standard_Weight));
-        [Display(Name = "Standard_Weight")]
-        public int Standard_Weight
+        public static readonly PropertyInfo<int?> Standard_QuantityProperty =
+RegisterProperty<int?>(nameof(Standard_Quantity));
+        [Display(Name = "Standard_Quantity")]
+        public int? Standard_Quantity
         {
-            get { return GetProperty(Standard_WeightProperty); }
-            set { SetProperty(Standard_WeightProperty, value); }
+            get { return GetProperty(Standard_QuantityProperty); }
+            set { SetProperty(Standard_QuantityProperty, value); }
         }
 
         public static readonly PropertyInfo<string?> Standard_UnitProperty =
@@ -74,6 +75,23 @@ RegisterProperty<string?>(nameof(Standard_Unit));
             set { SetProperty(Standard_UnitProperty, value); }
         }
 
+        public static readonly PropertyInfo<int?> User_Friendly_QuantityProperty =
+RegisterProperty<int?>(nameof(User_Friendly_Quantity));
+        [Display(Name = "User_Friendly_Quantity")]
+        public int? User_Friendly_Quantity
+        {
+            get { return GetProperty(User_Friendly_QuantityProperty); }
+            set { SetProperty(User_Friendly_QuantityProperty, value); }
+        }
+
+        public static readonly PropertyInfo<string?> User_Friendly_UnitProperty =
+RegisterProperty<string?>(nameof(User_Friendly_Unit));
+        [Display(Name = "User_Friendly_Unit")]
+        public string? User_Friendly_Unit
+        {
+            get { return GetProperty(User_Friendly_UnitProperty); }
+            set { SetProperty(User_Friendly_UnitProperty, value); }
+        }
         public static readonly PropertyInfo<string?> Created_byProperty =
   RegisterProperty<string?>(nameof(Created_by));
         [Display(Name = "Created_by")]
@@ -108,6 +126,14 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
         {
             get { return GetProperty(Updated_dtProperty); }
             set { SetProperty(Updated_dtProperty, value); }
+        }
+
+        public static readonly PropertyInfo<NutritionFacts> NutritionFactsProperty =
+RegisterProperty<NutritionFacts>(nameof(NutritionFacts));
+        public NutritionFacts NutritionFacts
+        {
+            get { return GetProperty(NutritionFactsProperty); }
+            private set { LoadProperty(NutritionFactsProperty, value); }
         }
 
 
@@ -320,7 +346,8 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
         }
 
         [Fetch]
-        private void Fetch(int p_Id, [Inject] IFood_ItemDal dal/*,[Inject] IChildDataPortal<Rule_Actions> childData*/)
+        private void Fetch(int p_Id, [Inject] IFood_ItemDal dal,
+            [Inject] IChildDataPortal<NutritionFacts> childDataPortal)
         {
             try
             {
@@ -330,12 +357,16 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     Id = data.Id;
                     Name = data.Name;
                     Description = data.Description;
-                    Standard_Weight = data.Standard_Weight;
+                    Standard_Quantity = data.Standard_Quantity;
                     Standard_Unit = data.Standard_Unit;
+                    User_Friendly_Quantity = data.User_Friendly_Quantity;
+                    User_Friendly_Unit = data.User_Friendly_Unit;
                     Created_by = data.Created_by;
                     Created_dt = data.Created_dt;
                     Updated_by = data.Updated_by;
                     Updated_dt = data.Updated_dt;
+                    NutritionFacts = childDataPortal.FetchChild(Id);
+                    
                 }
             }
             catch (Exception ex)
@@ -357,8 +388,10 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Id = Id,
                         Name = Name,
                         Description = Description,
-                        Standard_Weight = Standard_Weight,
+                        Standard_Quantity = Standard_Quantity,
                         Standard_Unit = Standard_Unit,
+                        User_Friendly_Quantity = User_Friendly_Quantity,
+                        User_Friendly_Unit = User_Friendly_Unit,
                         Created_by = Created_by,
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,
@@ -388,8 +421,10 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Id = Id,
                         Name = Name,
                         Description = Description,
-                        Standard_Weight = Standard_Weight,
+                        Standard_Quantity = Standard_Quantity,
                         Standard_Unit = Standard_Unit,
+                        User_Friendly_Quantity = User_Friendly_Quantity,
+                        User_Friendly_Unit = User_Friendly_Unit,
                         Created_by = Created_by,
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,

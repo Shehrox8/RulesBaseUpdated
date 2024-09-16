@@ -35,12 +35,12 @@ namespace Rule.Library
             private set { LoadProperty(DescriptionProperty, value); }
         }
 
-        public static readonly PropertyInfo<int> Standard_WeightProperty = RegisterProperty<int>(c => c.Standard_Weight);
-        [Display(Name = "Standard_Weight")]
-        public int Standard_Weight
+        public static readonly PropertyInfo<int?> Standard_QuantityProperty = RegisterProperty<int?>(c => c.Standard_Quantity);
+        [Display(Name = "Standard_Quantity")]
+        public int? Standard_Quantity
         {
-            get { return GetProperty(Standard_WeightProperty); }
-            private set { LoadProperty(Standard_WeightProperty, value); }
+            get { return GetProperty(Standard_QuantityProperty); }
+            private set { LoadProperty(Standard_QuantityProperty, value); }
         }
 
         public static readonly PropertyInfo<string?> Standard_UnitProperty = RegisterProperty<string?>(c => c.Standard_Unit);
@@ -48,9 +48,25 @@ namespace Rule.Library
         public string? Standard_Unit
         {
             get { return GetProperty(Standard_UnitProperty); }
-            private set { LoadProperty(Standard_WeightProperty, value); }
+            private set { LoadProperty(Standard_UnitProperty, value); }
         }
 
+        public static readonly PropertyInfo<int?> User_Friendly_QuantityProperty = RegisterProperty<int?>(c => c.User_Friendly_Quantity);
+        [Display(Name = "User_Friendly_Quantity")]
+        public int? User_Friendly_Quantity
+        {
+            get { return GetProperty(User_Friendly_QuantityProperty); }
+            private set { LoadProperty(User_Friendly_QuantityProperty, value); }
+        }
+
+
+        public static readonly PropertyInfo<string?> User_Friendly_UnitProperty = RegisterProperty<string?>(c => c.User_Friendly_Unit);
+        [Display(Name = "User_Friendly_Unit")]
+        public string? User_Friendly_Unit
+        {
+            get { return GetProperty(User_Friendly_UnitProperty); }
+            private set { LoadProperty(User_Friendly_UnitProperty, value); }
+        }
         public static readonly PropertyInfo<string?> Created_byProperty =
   RegisterProperty<string?>(c => c.Created_by);
         [Display(Name = "Created_by")]
@@ -99,8 +115,10 @@ namespace Rule.Library
             Id = item.Id;
             Name = item.Name;
             Description = item.Description;
-            Standard_Weight = item.Standard_Weight;
-            Standard_Unit = item.Standard_Unit;
+            Standard_Quantity = item.Standard_Quantity; 
+            Standard_Unit = item.Standard_Unit; 
+            User_Friendly_Quantity = item.User_Friendly_Quantity; 
+            User_Friendly_Unit = item.User_Friendly_Unit;
             Created_by = item.Created_by;
             Created_dt = item.Created_dt;
             Updated_by = item.Updated_by;

@@ -55,10 +55,10 @@ RegisterProperty<int>(nameof(FoodItem_id));
             set { SetProperty(FoodItem_idProperty, value); }
         }
 
-        public static readonly PropertyInfo<float> Serving_SizeProperty =
-RegisterProperty<float>(nameof(Serving_Size));
+        public static readonly PropertyInfo<double?> Serving_SizeProperty =
+RegisterProperty<double?>(nameof(Serving_Size));
         [Display(Name = "Serving_Size")]
-        public float Serving_Size
+        public double? Serving_Size
         {
             get { return GetProperty(Serving_SizeProperty); }
             set { SetProperty(Serving_SizeProperty, value); }
@@ -82,10 +82,10 @@ RegisterProperty<int>(nameof(Sequence_no));
             set { SetProperty(Sequence_noProperty, value); }
         }
 
-        public static readonly PropertyInfo<float> CaloriesProperty =
-RegisterProperty<float>(nameof(Calories));
+        public static readonly PropertyInfo<double?> CaloriesProperty =
+RegisterProperty<double?>(nameof(Calories));
         [Display(Name = "Calories")]
-        public float Calories
+        public double? Calories
         {
             get { return GetProperty(CaloriesProperty); }
             set { SetProperty(CaloriesProperty, value); }
@@ -362,6 +362,8 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                 throw new Exception("Error Fetching: " + ex.Message);
             }
         }
+
+        
 
         [Insert]
         private void Insert([Inject] IMeal_FoodItemsDal dal)

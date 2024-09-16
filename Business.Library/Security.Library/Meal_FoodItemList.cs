@@ -29,7 +29,7 @@ namespace Rule.Library
                 IsReadOnly = iro;
             }
         }
-
+        private static List<Meal_FoodItemsDto> l;
         public class Factory
         {
             private IDataPortal<Meal_FoodItemsList> _dataPortal;
@@ -49,9 +49,10 @@ namespace Rule.Library
                 return _dataPortal.Fetch();
             }
 
-            public Meal_FoodItemsList GetMeal_FoodItemsList(string Meal_FoodItemsName, string RoleName, string Meal_FoodItemsToken)
+            public List<Meal_FoodItemsDto> GetMeal_FoodItemsList(int Meal_Id)
             {
-                return _dataPortal.Fetch(Meal_FoodItemsName, RoleName, Meal_FoodItemsToken);
+                _dataPortal.Fetch(Meal_Id, 0);
+                return l;
             }
         }
 
@@ -59,11 +60,11 @@ namespace Rule.Library
         private void Fetch([Inject] IMeal_FoodItemsDal dal,
              [Inject] IChildDataPortal<Meal_FoodItemsInfo> childDataPortal)
         {
-            Fetch(null, dal, childDataPortal);
+            Fetch(0,0, dal, childDataPortal);
         }
 
         [Fetch]
-        private void Fetch(string Name, [Inject] IMeal_FoodItemsDal dal,
+        private void Fetch(int Meal_Id, int Food_Item, [Inject] IMeal_FoodItemsDal dal,
                    [Inject] IChildDataPortal<Meal_FoodItemsInfo> childDataPortal)
         {
             //ControlInfo obhControlInfo = ControlList.GetControlList("PRIVATE_KEY").First<ControlInfo>();//Added Latest
@@ -71,7 +72,14 @@ namespace Rule.Library
             using (LoadListMode)
             {
                 List<Meal_FoodItemsDto> list = null;
-                //    if (Name == null)
+                if (Meal_Id >= 1) { 
+
+                    list = dal.FetchForMeal(Meal_Id);
+                    l = list;
+                }
+                else if (Food_Item >= 1)
+                    list = dal.FetchForFood(Food_Item);
+                else
                     list = dal.Fetch();
 
 
@@ -80,6 +88,7 @@ namespace Rule.Library
                 {
 
                     Add(childDataPortal.FetchChild(item));
+
                 }
                 //Add(DataPortal.FetchChild<EDocumentsInfo>(item, obhControlInfo.control_data));
 

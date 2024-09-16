@@ -77,6 +77,7 @@ namespace Rule.DalEfCore
         public List<Meal_FoodItemsDto> FetchForMeal(int Meal_id)
         {
             var result = from r in db.Meal_FoodItems
+                         join f in db.Food_Item on r.FoodItem_id equals f.Id
                          where r.Meal_id == Meal_id
 
                          select new Meal_FoodItemsDto
@@ -88,6 +89,8 @@ namespace Rule.DalEfCore
                              Serving_Unit = r.Serving_Unit,
                              Sequence_no = r.Sequence_no,
                              Calories = r.Calories,
+                             Food_item_Name = f.Name,
+                             Food_item_Description = f.Description,
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,

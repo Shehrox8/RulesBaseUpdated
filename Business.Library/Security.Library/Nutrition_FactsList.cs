@@ -44,27 +44,32 @@ namespace Rule.Library
                 return await _dataPortal.FetchAsync();
             }
 
+            public async Task<Nutrition_FactsList> GetNutrition_FactsListAsync(int food_Id)
+            {
+                return await _dataPortal.FetchAsync(food_Id);
+            }
+
             public Nutrition_FactsList GetNutrition_FactsList()
             {
                 return _dataPortal.Fetch();
             }
 
-            public Nutrition_FactsList GetNutrition_FactsList(string Nutrition_FactsName, string RoleName, string Nutrition_FactsToken)
-            {
-                return _dataPortal.Fetch(Nutrition_FactsName, RoleName, Nutrition_FactsToken);
-            }
+            //public Nutrition_FactsList GetNutrition_FactsList(string Nutrition_FactsName, string RoleName, string Nutrition_FactsToken)
+            //{
+            //    return _dataPortal.Fetch(Nutrition_FactsName, RoleName, Nutrition_FactsToken);
+            //}
         }
 
         [Fetch]
         private void Fetch([Inject] INutrition_FactsDal dal,
-             [Inject] IChildDataPortal<Nutrition_FactsInfo> childDataPortal, [Inject] IDataPortal<Rule_ActionsList> childDataPortalRule_Actions)
+             [Inject] IChildDataPortal<Nutrition_FactsInfo> childDataPortal)
         {
-            Fetch(0, dal, childDataPortal, childDataPortalRule_Actions);
+            Fetch(dal, childDataPortal);
         }
 
         [Fetch]
-        private void Fetch(int Food_id, [Inject] INutrition_FactsDal dal,
-                   [Inject] IChildDataPortal<Nutrition_FactsInfo> childDataPortal, [Inject] IDataPortal<Rule_ActionsList> childDataPortalRule_Actions)
+        private void Fetch(int Food_id, [Inject] INutrition_FactsDal dal,    
+               [Inject] IChildDataPortal<Nutrition_FactsInfo> childDataPortal)
         {
             //ControlInfo obhControlInfo = ControlList.GetControlList("PRIVATE_KEY").First<ControlInfo>();//Added Latest
 

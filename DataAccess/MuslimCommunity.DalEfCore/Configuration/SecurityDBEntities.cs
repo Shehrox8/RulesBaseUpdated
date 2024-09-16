@@ -835,8 +835,10 @@ namespace Rule.DalEfCore.Configuration
         public int Id { get; set; }
         public string? Name { get; set; }
         public string? Description { get; set; }
-        public int Standard_Weight { get; set; }
+        public int? Standard_Quantity { get; set; }
         public string? Standard_Unit { get; set; }
+        public int? User_Friendly_Quantity { get; set; }
+        public string? User_Friendly_Unit { get; set; }
         public string? Created_by { get; set; }
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }
@@ -902,10 +904,10 @@ namespace Rule.DalEfCore.Configuration
         public int Id { get; set; }
         public int Meal_id { get; set; }
         public int FoodItem_id { get; set; }
-        public float Serving_Size { get; set; }
+        public double? Serving_Size { get; set; }
         public string? Serving_Unit { get; set; }
         public int Sequence_no { get; set; }
-        public float Calories { get; set; }
+        public double? Calories { get; set; }
         public string? Created_by { get; set; }
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }

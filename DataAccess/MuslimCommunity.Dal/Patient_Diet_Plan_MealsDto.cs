@@ -20,13 +20,12 @@ namespace Rule.Dal
         public string? Meal_Description { get; set; }
         public double? Calories { get; set; }
         public string? Day_Name { get; set; }
-        public string? Food_Item_Name { get; set; }
-        public string? Food_Item_Description { get; set; }
         public int? Time_Id { get; set; }
         public string? Time_Name { get; set; }
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }
         public DateTime? Updated_dt { get; set; }
+        public List<Meal_FoodItemsDto> Food_Items { get; set; }
        
 
 

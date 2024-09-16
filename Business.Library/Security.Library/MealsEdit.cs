@@ -142,7 +142,7 @@ RegisterProperty<Meal_FoodItem>(nameof(Food_Item));
         //{
         //    return Id + ": " + Description;
         //}
-
+        
         public class Factory
         {
             private IDataPortal<MealsEdit> _dataPortal;
@@ -347,7 +347,8 @@ RegisterProperty<Meal_FoodItem>(nameof(Food_Item));
         }
 
         [Fetch]
-        private void Fetch(int p_Id, [Inject] IMealsDal dal,[Inject] IChildDataPortal<Meal_FoodItem> childData)
+        private void Fetch(int p_Id, [Inject] IMealsDal dal,[Inject] IChildDataPortal<Meal_FoodItem> childData
+            )
         {
             try
             {

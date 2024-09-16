@@ -156,23 +156,18 @@ namespace Rule.Library
             private set { LoadProperty(Day_NameProperty, value); }
         }
 
-        public static readonly PropertyInfo<string?> Food_Item_NameProperty =
- RegisterProperty<string?>(c => c.Food_Item_Name);
-        [Display(Name = "Food_Item_Name")]
-        public string? Food_Item_Name
+        
+
+        public static readonly PropertyInfo<List<Meal_FoodItemsDto>> Food_ItemProperty =
+RegisterProperty<List<Meal_FoodItemsDto>>(c => c.Food_Item);
+        [Display(Name = " Food_Item_Description")]
+        public List<Meal_FoodItemsDto> Food_Item
         {
-            get { return GetProperty(Food_Item_NameProperty); }
-            private set { LoadProperty(Food_Item_NameProperty, value); }
+            get { return GetProperty(Food_ItemProperty); }
+            private set { LoadProperty(Food_ItemProperty, value); }
         }
 
-        public static readonly PropertyInfo<string?> Food_Item_DescriptionProperty =
-RegisterProperty<string?>(c => c.Food_Item_Description);
-        [Display(Name = " Food_Item_Description")]
-        public string? Food_Item_Description
-        {
-            get { return GetProperty(Food_Item_DescriptionProperty); }
-            private set { LoadProperty(Food_Item_DescriptionProperty, value); }
-        }
+
 
         [FetchChild]
         private void Fetch(Patient_Diet_Plan_MealsDto item)
@@ -193,10 +188,9 @@ RegisterProperty<string?>(c => c.Food_Item_Description);
             Meal_Description = item.Meal_Description;
             Calories = item.Calories;
             Day_Name = item.Day_Name;
-            Food_Item_Name = item.Food_Item_Name;
-            Food_Item_Description = item.Food_Item_Description;
             Time_Id = item.Time_Id;
            Time_Name = item.Time_Name;
+            Food_Item = item.Food_Items;
         }
     }
 }

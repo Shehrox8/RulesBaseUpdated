@@ -33,9 +33,9 @@ namespace Rule.Library
             private set { LoadProperty(FoodItem_idProperty, value); }
         }
 
-        public static readonly PropertyInfo<float> Serving_SizeProperty = RegisterProperty<float>(c => c.Serving_Size);
+        public static readonly PropertyInfo<double?> Serving_SizeProperty = RegisterProperty<double?>(c => c.Serving_Size);
         [Display(Name = "Serving_Size")]
-        public float Serving_Size
+        public double? Serving_Size
         {
             get { return GetProperty(Serving_SizeProperty); }
             private set { LoadProperty(Serving_SizeProperty, value); }
@@ -58,9 +58,9 @@ namespace Rule.Library
             private set { LoadProperty(Sequence_noProperty, value); }
         }
 
-        public static readonly PropertyInfo<float> CaloriesProperty = RegisterProperty<float>(c => c.Calories);
+        public static readonly PropertyInfo<double?> CaloriesProperty = RegisterProperty<double?>(c => c.Calories);
         [Display(Name = "Calories")]
-        public float Calories
+        public double? Calories
         {
             get { return GetProperty(CaloriesProperty); }
             private set { LoadProperty(CaloriesProperty, value); }
@@ -81,6 +81,24 @@ namespace Rule.Library
         {
             get { return GetProperty(Created_byProperty); }
             private set { LoadProperty(Created_byProperty, value); }
+        }
+
+        public static readonly PropertyInfo<string?> Food_Item_NameProperty =
+ RegisterProperty<string?>(c => c.Food_Item_Name);
+        [Display(Name = "Food_Item_Name")]
+        public string? Food_Item_Name
+        {
+            get { return GetProperty(Food_Item_NameProperty); }
+            private set { LoadProperty(Food_Item_NameProperty, value); }
+        }
+
+        public static readonly PropertyInfo<string?> Food_Item_DescriptionProperty =
+ RegisterProperty<string?>(c => c.Food_Item_Description);
+        [Display(Name = "Food_Item_Description")]
+        public string? Food_Item_Description
+        {
+            get { return GetProperty(Food_Item_DescriptionProperty); }
+            private set { LoadProperty(Food_Item_DescriptionProperty, value); }
         }
 
         public static readonly PropertyInfo<DateTime?> Created_dtProperty =
@@ -125,6 +143,8 @@ namespace Rule.Library
             Created_dt = item.Created_dt;
             Updated_by = item.Updated_by;
             Updated_dt = item.Updated_dt;
+            Food_Item_Name = item.Food_item_Name;
+            Food_Item_Description = item.Food_item_Description;
         }
     }
 }

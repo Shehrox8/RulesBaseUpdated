@@ -33,8 +33,10 @@ namespace Rule.DalEfCore
                              Id = r.Id,
                              Name = r.Name,
                              Description = r.Description,
-                             Standard_Weight = r.Standard_Weight,
+                             Standard_Quantity = r.Standard_Quantity,
                              Standard_Unit = r.Standard_Unit,
+                             User_Friendly_Quantity = r.User_Friendly_Quantity,
+                             User_Friendly_Unit = r.User_Friendly_Unit,
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,
@@ -55,8 +57,10 @@ namespace Rule.DalEfCore
                               Id = r.Id,
                               Name = r.Name,
                               Description = r.Description,
-                              Standard_Weight = r.Standard_Weight,
+                              Standard_Quantity = r.Standard_Quantity,
                               Standard_Unit = r.Standard_Unit,
+                              User_Friendly_Quantity = r.User_Friendly_Quantity,
+                              User_Friendly_Unit = r.User_Friendly_Unit,
                               Created_by = r.Created_by,
                               Created_dt = r.Created_dt,
                               Updated_by = r.Updated_by,
@@ -79,8 +83,10 @@ namespace Rule.DalEfCore
                              Id = r.Id,
                              Name = r.Name,
                              Description = r.Description,
-                             Standard_Weight = r.Standard_Weight,
+                             Standard_Quantity = r.Standard_Quantity,
                              Standard_Unit = r.Standard_Unit,
+                             User_Friendly_Quantity = r.User_Friendly_Quantity,
+                             User_Friendly_Unit = r.User_Friendly_Unit,
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,
@@ -107,8 +113,10 @@ namespace Rule.DalEfCore
             {
                 Name = item.Name,
                 Description = item.Description,
-                Standard_Weight = item.Standard_Weight, 
+                Standard_Quantity = item.Standard_Quantity, 
                 Standard_Unit = item.Standard_Unit,
+                User_Friendly_Quantity = item.User_Friendly_Quantity,
+                User_Friendly_Unit = item.User_Friendly_Unit,
                 Created_by = item.Created_by,
                 Created_dt = item.Created_dt,
                 Updated_by = item.Updated_by,
@@ -133,8 +141,10 @@ namespace Rule.DalEfCore
             //  data.Id=item.Id
             data.Name = item.Name;
             data.Description = item.Description;
-            data.Standard_Weight = item.Standard_Weight;
+            data.Standard_Quantity = item.Standard_Quantity;
             data.Standard_Unit = item.Standard_Unit;
+            data.User_Friendly_Quantity = item.User_Friendly_Quantity;
+            data.User_Friendly_Unit = item.User_Friendly_Unit;
             data.Created_by = item.Created_by;
             data.Created_dt = item.Created_dt;
             data.Updated_by = item.Updated_by;
@@ -156,48 +166,5 @@ namespace Rule.DalEfCore
         }
     }
 
-    public class Food_ItemData
-    {
-        public int Id { get; set; }
-        public string Food_Itemname { get; set; }
-        public string Email { get; set; }
-        public string Password { get; set; }
-        public string? FullName { get; set; }
-        public string? PublicEmail { get; set; }
-        public string? Bio { get; set; }
-        public string? LinkdInProfileURL { get; set; }
-        public string? TwitterFood_ItemName { get; set; }
-        public string? Company { get; set; }
-        public string? Location { get; set; }
-
-        public string? Entered_By { get; set; }
-        public string? Modified_By { get; set; }
-        public int? Default_Role_Id { get; set; }
-        public string Invitation_Code { get; set; }
-        //public int? org_id { get; set; }
-        //public int? masjid_id { get; set; }
-        public string? First_Name { get; set; }
-        public string? Middle_Name { get; set; }
-        public string? Last_Name { get; set; }
-        public string? Phone { get; set; }
-        public string? Street_No { get; set; }
-        public string? StreetName { get; set; }
-        public string? City { get; set; }
-        public string? State { get; set; }
-        public string? Country { get; set; }
-        public string? ZipCode { get; set; }
-        public string? DOB { get; set; }
-        public string? HomePhone { get; set; }
-        public string? WorkPhone { get; set; }
-        public string? StreetAddress { get; set; }
-        public string? AptNo { get; set; }
-        public string? FacebookProfile { get; set; }
-        public string? About { get; set; }
-        public int IsForwardAllowed { get; set; }
-        public int GroupRequest { get; set; }
-        public int AllowGroupJoin { get; set; }
-        public string? Food_ItemToken { get; set; }
-        public string? ImageLink { get; set; }
-        public string[]? Roles { get; set; }
-    }
+    
 }
