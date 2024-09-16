@@ -1,0 +1,127 @@
+﻿@page "/"
+@model Security.Blazor.Areas.Identity.Pages.Account.LoginModel
+@inject Blazored.SessionStorage.ISessionStorageService sessionstorage
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+
+
+@*inject Csla.Blazor.ViewModel<Security.Library.Credentials> vm*@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Work Flow</title>
+    <base href="~/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <link href="https://cdn.syncfusion.com/blazor/21.1.35/styles/bootstrap5.css" rel="stylesheet" />
+    <script src="https://cdn.syncfusion.com/blazor/21.1.35/syncfusion-blazor.min.js" type="text/javascript"></script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>Alkhwadim</title>
+    <link href="https://cdn.syncfusion.com/blazor/23.2.4/styles/bootstrap5.css" rel="stylesheet" />
+    <!-- bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
+    <!-- font  -->
+    <link href="http://fonts.googleapis.com/css?family=Roboto" rel="stylesheet" type="text/css" />
+    <!-- font-awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+          integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/css/style.css" />
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            max-width: 100%;
+            overflow-x: hidden; 
+        }
+    </style>
+</head>
+<body>
+    <app>
+
+        <!-- Outer Row -->
+        <div class="container-fluid">
+            <div class="row" style="height: 100svh; width: 100svw;">
+                <div class="col-12">
+                    <div class="row" style="height: 90svh;">
+                        <div class="col  d-flex flex-column justify-content-center align-items-center">
+                            <div class="login-card px-3 pt-4">
+                                <h1 class="login-title">Login</h1>
+                                <p class="login-lead">
+                                    Enter the information below to login into your account
+                                </p>
+
+
+                                @if (!string.IsNullOrWhiteSpace(Model.ErrorText))
+                                {
+                                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                        @Model.ErrorText
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                    </div>
+
+                                }
+
+
+                                <form method="post">
+
+                                    <div class="user-input-div mb-2 mt-4">
+                                        <input asp-for="@Model.UsermailOrUsername" placeholder="Email..." />
+                                        <img src="images/user.svg" alt="userIcon" />
+                                    </div>
+                                    <div class="user-input-div mb-2">
+                                        <input type="password" asp-for="@Model.Password" placeholder="Password..." />
+                                        <img src="images/lock.svg" alt="userIcon" />
+                                    </div>
+                                    @*   <div class="d-flex align-items-center">
+                                    <input type="checkbox" />
+                                    <span class="remember-text"> Remember me </span>
+                                    </div>*@
+                                    <div class="d-flex justify-content-center mt-4">
+                                        <button class="login-btn" type="submit">Log in</button>
+                                    </div>
+                                </form>
+                                @*    <div class="d-flex justify-content-center align-items-end pb-2">
+                                <a href="#" id="forgotPass">Forgot Password?</a><br />
+                                </div>*@
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="height: 10svh;">
+                        <div class="col-12 d-flex justify-content-center align-items-center">
+                            <div>
+                                <span id="signUp">
+                                    Don't have an account?
+                                    <a href="/createaccount" style="color: var(--primary-color); text-decoration: none;">Sign up</a> <br>
+                                    @* <a href="/createaccount" style="color: var(--primary-color); text-decoration: none;">Sign up Via Email</a>*@
+                                </span>
+                            </div>
+
+                            <div>
+                              <span>&nbsp; |</span> 
+                                <span id="signUp">
+                                  
+                                    <a href="/ForgotPassword" style="color: var(--primary-color); text-decoration: none;">Forgot Password?</a> <br>
+                                    @* <a href="/createaccount" style="color: var(--primary-color); text-decoration: none;">Sign up Via Email</a>*@
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </app>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+            crossorigin="anonymous"></script>
+</body>
+</html>
