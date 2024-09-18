@@ -937,6 +937,7 @@ namespace Rule.DalEfCore.Configuration
         public string? Sodium { get; set; }
         public string? VitaminA { get; set; }
         public string? VitaminC { get; set; }
+        public string? Calories { get; set; }
         public string? Created_by { get; set; }
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }
@@ -973,6 +974,7 @@ namespace Rule.DalEfCore.Configuration
         public double? Serving_Size { get; set; }
         public string? Serving_Unit { get; set; }
         public int? Time_Id { get; set; }
+        public int? Sequence_No { get; set; }
         public string? Created_by { get; set; }
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }

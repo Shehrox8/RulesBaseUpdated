@@ -74,6 +74,34 @@ namespace Rule.DalEfCore
             return result;
         }
 
+        public Food_ItemDto FetchCalories(int id)
+        {
+            var result = (from r in db.Food_Item
+                          join n in db.Nutrition_Facts on r.Id equals n.Food_id
+                          where r.Id == id
+                          select new Food_ItemDto
+                          {
+                              Id = r.Id,
+                              Name = r.Name,
+                              Description = r.Description,
+                              Standard_Quantity = r.Standard_Quantity,
+                              Standard_Unit = r.Standard_Unit,
+                              User_Friendly_Quantity = r.User_Friendly_Quantity,
+                              User_Friendly_Unit = r.User_Friendly_Unit,
+                              Created_by = r.Created_by,
+                              Created_dt = r.Created_dt,
+                              Updated_by = r.Updated_by,
+                              Updated_dt = r.Updated_dt,
+                              Calories = n.Calories
+
+
+
+                          }).FirstOrDefault();
+            if (result == null)
+                throw new DataNotFoundException("Food_Item");
+            return result;
+        }
+
         public List<Food_ItemDto> FetchForName(string Name)
         {
             var result = from r in db.Food_Item

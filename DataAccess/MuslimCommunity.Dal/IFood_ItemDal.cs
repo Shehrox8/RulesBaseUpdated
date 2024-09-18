@@ -9,6 +9,7 @@ namespace Rule.Dal
     {
         List<Food_ItemDto> Fetch();
         Food_ItemDto Fetch(int id);
+        Food_ItemDto FetchCalories(int id);
         List<Food_ItemDto> FetchForName(string Name);
 
         bool Exists(int id);

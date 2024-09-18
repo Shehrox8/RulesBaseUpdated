@@ -100,6 +100,17 @@ RegisterProperty<string?>(nameof(Serving_Unit));
             set { SetProperty(Serving_UnitProperty, value); }
         }
 
+
+
+        public static readonly PropertyInfo<int?> Sequence_NoProperty =
+RegisterProperty<int?>(nameof(Sequence_No));
+        [Display(Name = "Sequence_No")]
+        public int? Sequence_No
+        {
+            get { return GetProperty(Sequence_NoProperty); }
+            set { SetProperty(Sequence_NoProperty, value); }
+        }
+
         public static readonly PropertyInfo<string?> Created_byProperty =
   RegisterProperty<string?>(nameof(Created_by));
         [Display(Name = "Created_by")]
@@ -365,6 +376,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     Updated_by = data.Updated_by;
                     Updated_dt = data.Updated_dt;
                     Time_id = data.Time_Id;
+                    Sequence_No = data.Sequence_No;
                 }
             }
             catch (Exception ex)
@@ -395,6 +407,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Updated_by = Updated_by,
                         Updated_dt = Updated_dt,
                         Time_Id = Time_id,
+                        Sequence_No = Sequence_No,
                     };
                     dal.Insert(item);
                     Id = item.Id;
@@ -429,6 +442,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Updated_by = Updated_by,
                         Updated_dt = Updated_dt,
                         Time_Id = Time_id,
+                        Sequence_No = Sequence_No,
 
 
                         // LastChanged = this.TimeStamp

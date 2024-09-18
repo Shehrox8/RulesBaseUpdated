@@ -22,6 +22,7 @@ namespace Rule.Dal
         public string? Day_Name { get; set; }
         public int? Time_Id { get; set; }
         public string? Time_Name { get; set; }
+        public int? Sequence_No { get; set; }
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }
         public DateTime? Updated_dt { get; set; }

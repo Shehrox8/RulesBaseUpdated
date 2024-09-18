@@ -156,7 +156,16 @@ namespace Rule.Library
             private set { LoadProperty(Day_NameProperty, value); }
         }
 
-        
+        public static readonly PropertyInfo<int?> Sequence_NoProperty =
+ RegisterProperty<int?>(c => c.Sequence_No);
+        [Display(Name = "Sequence_No")]
+        public int? Sequence_No
+        {
+            get { return GetProperty(Sequence_NoProperty); }
+            private set { LoadProperty(Sequence_NoProperty, value); }
+        }
+
+
 
         public static readonly PropertyInfo<List<Meal_FoodItemsDto>> Food_ItemProperty =
 RegisterProperty<List<Meal_FoodItemsDto>>(c => c.Food_Item);
@@ -191,6 +200,7 @@ RegisterProperty<List<Meal_FoodItemsDto>>(c => c.Food_Item);
             Time_Id = item.Time_Id;
            Time_Name = item.Time_Name;
             Food_Item = item.Food_Items;
+            Sequence_No = item.Sequence_No;
         }
     }
 }

@@ -13,6 +13,7 @@ using Csla.DataPortalClient;
 using Csla.Rules;
 using Utility.Library;
 using Rule.DalEfCore;
+using Rule.DalEfCore.Configuration;
 
 namespace Rule.Library
 {
@@ -363,7 +364,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
         }
 
         [Insert]
-        private void Insert([Inject] IDiet_Plan_MealsDal dal)
+        private void Insert([Inject] IDiet_Plan_MealsDal dal, [Inject] IMeal_FoodItemsDal meal_FoodItemsDal)
         {
             try
             {
@@ -383,6 +384,12 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Updated_by = Updated_by,
                         Updated_dt = Updated_dt,
                     };
+                    var Meal_foodItems = meal_FoodItemsDal.FetchForMeal(Meal_id);
+                    double tempCalories = 0.0;
+                    foreach (var meal in Meal_foodItems) {
+                        tempCalories += Convert.ToDouble(meal.Calories);
+                            }
+                    Calories = tempCalories;
                     dal.Insert(item);
                     //TimeStamp = item.LastChanged;
                 }
@@ -395,7 +402,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
         }
 
         [Update]
-        private void Update([Inject] IDiet_Plan_MealsDal dal)
+        private void Update([Inject] IDiet_Plan_MealsDal dal, [Inject] IMeal_FoodItemsDal meal_FoodItemsDal)
         {
             try
             {
@@ -416,6 +423,13 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
                         // LastChanged = this.TimeStamp
                     };
+                    var Meal_foodItems = meal_FoodItemsDal.FetchForMeal(Meal_id);
+                    double tempCalories = 0.0;
+                    foreach (var meal in Meal_foodItems)
+                    {
+                        tempCalories += Convert.ToDouble(meal.Calories);
+                    }
+                    Calories = tempCalories;
                     dal.Update(item);
                     //  TimeStamp = item.LastChanged;
                 }

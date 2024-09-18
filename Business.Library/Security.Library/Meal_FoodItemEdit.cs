@@ -366,7 +366,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
         
 
         [Insert]
-        private void Insert([Inject] IMeal_FoodItemsDal dal)
+        private void Insert([Inject] IMeal_FoodItemsDal dal, [Inject] IFood_ItemDal fooditemdal)
         {
             try
             {
@@ -387,6 +387,8 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Updated_by = Updated_by,
                         Updated_dt = Updated_dt,
                     };
+                    var fooditems = fooditemdal.FetchCalories(FoodItem_id);
+                    Calories = (Convert.ToDouble (fooditems.Calories)/fooditems.Standard_Quantity)* Serving_Size;
                     dal.Insert(item);
                     Id = item.Id;
                     //TimeStamp = item.LastChanged;
@@ -400,7 +402,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
         }
 
         [Update]
-        private void Update([Inject] IMeal_FoodItemsDal dal)
+        private void Update([Inject] IMeal_FoodItemsDal dal, [Inject] IFood_ItemDal foodItemDal)
         {
             try
             {
@@ -422,6 +424,8 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
                         // LastChanged = this.TimeStamp
                     };
+                    var fooditems = foodItemDal.FetchCalories(FoodItem_id);
+                    Calories = (Convert.ToDouble(fooditems.Calories) / fooditems.Standard_Quantity) * Serving_Size;
                     dal.Update(item);
                     //  TimeStamp = item.LastChanged;
                 }
