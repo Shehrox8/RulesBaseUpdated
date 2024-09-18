@@ -1,0 +1,134 @@
+using System;
+using System.Net.Http;
+using System.Text;
+using System.Text.Json;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Blazored.SessionStorage;
+using System.Text.Json.Serialization;
+
+namespace Security.Blazor.Areas.Identity.Pages.Account
+{
+    [AllowAnonymous]
+    public class LoginModel : PageModel
+    {
+        private readonly ISessionStorageService _sessionStorage;
+        private readonly HttpClient _httpClient;
+
+        [BindProperty]
+        public string UsermailOrUsername { get; set; } = "";
+
+        [BindProperty]
+        public string Password { get; set; } = "";
+
+        private readonly IConfiguration _Configuration;
+
+        public LoginModel(
+            IConfiguration Configuration,
+            ISessionStorageService sessionStorage,
+            HttpClient httpClient
+        )
+        {
+            _sessionStorage = sessionStorage;
+            _Configuration = Configuration;
+            _httpClient = httpClient;
+        }
+
+        [BindProperty]
+        public string? ErrorText { get; set; }
+
+        public async Task<IActionResult> OnPostAsync()
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(UsermailOrUsername) || string.IsNullOrWhiteSpace(Password))
+                {
+                    ErrorText = "Username/Email and Password are required";
+                    return Page();
+                }
+
+                if (User.Identity.IsAuthenticated)
+                {
+                    await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+                }
+
+                // Prepare the JSON payload
+                var loginData = new
+                {
+                    username = UsermailOrUsername,
+                    password = Password,
+                    macaddress = "ec:aa:a0:2d:dc:67" // Static MAC address (replace with dynamic value if needed)
+                };
+
+                var content = new StringContent(JsonSerializer.Serialize(loginData), Encoding.UTF8, "application/json");
+
+                // Create the request and add the business token header
+                var request = new HttpRequestMessage(HttpMethod.Post, "https://api.vdap.health/Login/login")
+                {
+                    Content = content
+                };
+                request.Headers.Add("businesstoken", "sMYZDPra9UKHwdczfYhVwUF/OFld6qfNq885td/ZLzA="); // Add the business token header
+
+                // Send the POST request
+                var response = await _httpClient.SendAsync(request);
+
+                if (response.IsSuccessStatusCode)
+                {
+                    // Read and parse the response
+                    var responseContent = await response.Content.ReadAsStringAsync();
+                    var loginResponse = JsonSerializer.Deserialize<LoginResponse>(responseContent);
+
+                    if (loginResponse != null && !string.IsNullOrEmpty(loginResponse.AccessToken))
+                    {
+                        // Store the access token or other required data
+                        HttpContext.Session.SetString("SessionToken", loginResponse.AccessToken);
+
+                        // Redirect to the "rule" page directly
+                        return LocalRedirect(Url.Content("~/rules"));
+                    }
+                    else
+                    {
+                        ErrorText = "Invalid login credentials.";
+                        return Page();
+                    }
+                }
+                else
+                {
+                    ErrorText = "Error in user validation. Server error: " + response.ReasonPhrase;
+                    return Page();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorText = "Error in User Validation Server Error: " + ex.Message;
+                return Page();
+            }
+        }
+
+        // Example response class
+        private class LoginResponse
+        {
+            [JsonPropertyName("access_token")]
+            public string AccessToken { get; set; }
+
+            [JsonPropertyName("expires_in")]
+            public int ExpiresIn { get; set; }
+
+            [JsonPropertyName("data")]
+            public UserData Data { get; set; }
+        }
+
+        private class UserData
+        {
+            public int Id { get; set; }
+            public string FirstName { get; set; }
+            public string LastName { get; set; }
+            public string Email { get; set; }
+            public string RoleID { get; set; }
+        }
+    }
+}
