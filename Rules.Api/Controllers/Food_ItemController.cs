@@ -38,14 +38,34 @@ namespace RuleAPI.Controllers
             _Food_ItemList = Food_ItemList;
         }
 
-        [HttpGet("[action]/{ReceiverId}")]
-        public async Task<IActionResult> GetAlertsForReceiver(int Id)
+        [HttpPost]
+        public async Task<IActionResult> Save([FromBody] Food_ItemDto item)
         {
-            if (Id == 0)
+            if (item == null)
             {
                 return BadRequest();
             }
-            var obj = await _dataPortalList.FetchAsync(0, Id);
+            else
+            {
+                var data = await _dataPortaEdit.CreateAsync();
+
+                AssignValues(item, data);
+
+                var obj = await data.SaveAsync();
+                if (obj == null)
+                {
+                    return NotFound();
+                }
+                else
+                    return Ok(obj);
+            }
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetFoodItems()
+        {
+            
+            var obj = await _dataPortalList.FetchAsync(null);
             if (obj == null)
             {
                 return NotFound();
@@ -128,6 +148,5 @@ namespace RuleAPI.Controllers
         }
 
       
-
     }
 }

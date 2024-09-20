@@ -126,7 +126,6 @@ namespace Rule.DalEfCore
             db.Meals.Add(newItem);
             db.SaveChanges();
             item.Id = newItem.Id;
-            //item.LastChanged = newItem.LastChanged;
         }
 
         public void Update(MealsDto item)
@@ -136,9 +135,6 @@ namespace Rule.DalEfCore
                         select r).FirstOrDefault();
             if (data == null)
                 throw new DataNotFoundException("Meals");
-            // if (!data.LastChanged.Matches(item.LastChanged))
-            // throw new ConcurrencyException("TableRights");
-            //  data.Id=item.Id
             data.Name = item.Name;
             data.Description = item.Description;
             data.Calories = item.Calories;
@@ -160,7 +156,7 @@ namespace Rule.DalEfCore
                         select r).FirstOrDefault();
             if (data != null)
             {
-                db.Meals.Remove(data);
+                data.Active = true;
                 db.SaveChanges();
             }
         }
