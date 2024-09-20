@@ -9,6 +9,7 @@ namespace Rule.Dal
     {
         List<Patient_Diet_PlanDto> Fetch();
         Patient_Diet_PlanDto Fetch(int id);
+        Patient_Diet_PlanDto FetchForPatientEdit(int patient_id);
 
         List<Patient_Diet_PlanDto> FetchForPatient(int Patient_id);
         List<Patient_Diet_PlanDto> FetchForProvider(int Provider_id);

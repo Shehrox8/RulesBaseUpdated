@@ -55,7 +55,7 @@ namespace Rule.Library
 
         public static readonly PropertyInfo<string?> Dietary_FiberProperty =
       RegisterProperty<string?>(c => c.Dietary_Fiber);
-        [Display(Name = "Dietary_Fiber")]
+        [Display(Name = "Dietary Fiber")]
         public string? Dietary_Fiber
         {
             get { return GetProperty(Dietary_FiberProperty); }
@@ -64,7 +64,7 @@ namespace Rule.Library
 
         public static readonly PropertyInfo<string?> Saturated_FatProperty =
       RegisterProperty<string?>(c => c.Saturated_Fat);
-        [Display(Name = "Saturated_Fat")]
+        [Display(Name = "Saturated Fat")]
         public string? Saturated_Fat
         {
             get { return GetProperty(Saturated_FatProperty); }
@@ -73,7 +73,7 @@ namespace Rule.Library
 
         public static readonly PropertyInfo<string?> Polyunsaturated_FatProperty =
       RegisterProperty<string?>(c => c.Polyunsaturated_Fat);
-        [Display(Name = "Polyunsaturated_Fat")]
+        [Display(Name = "Polyunsaturated Fat")]
         public string? Polyunsaturated_Fat
         {
             get { return GetProperty(Polyunsaturated_FatProperty); }
@@ -82,7 +82,7 @@ namespace Rule.Library
 
         public static readonly PropertyInfo<string?> Monounsaturated_FatProperty =
       RegisterProperty<string?>(c => c.Monounsaturated_Fat);
-        [Display(Name = "Monounsaturated_Fat")]
+        [Display(Name = "Monounsaturated Fat")]
         public string? Monounsaturated_Fat
         {
             get { return GetProperty(Monounsaturated_FatProperty); }
@@ -91,7 +91,7 @@ namespace Rule.Library
 
         public static readonly PropertyInfo<string?> Trans_FatProperty =
       RegisterProperty<string?>(c => c.Trans_Fat);
-        [Display(Name = "Trans_Fat")]
+        [Display(Name = "Trans Fat")]
         public string? Trans_Fat
         {
             get { return GetProperty(Trans_FatProperty); }
@@ -100,7 +100,7 @@ namespace Rule.Library
 
         public static readonly PropertyInfo<string?> Total_FatProperty =
       RegisterProperty<string?>(c => c.Total_Fat);
-        [Display(Name = "Total_Fat")]
+        [Display(Name = "Total Fat")]
         public string? Total_Fat
         {
             get { return GetProperty(Total_FatProperty); }
@@ -170,6 +170,15 @@ namespace Rule.Library
             private set { LoadProperty(VitaminCProperty, value); }
         }
 
+        public static readonly PropertyInfo<string?> CaloriesProperty =
+      RegisterProperty<string?>(c => c.Calories);
+        [Display(Name = "Calories")]
+        public string? Calories
+        {
+            get { return GetProperty(CaloriesProperty); }
+            private set { LoadProperty(CaloriesProperty, value); }
+        }
+
         public static readonly PropertyInfo<string?> Created_byProperty =
   RegisterProperty<string?>(c => c.Created_by);
         [Display(Name = "Created_by")]
@@ -227,6 +236,7 @@ namespace Rule.Library
             Sodium = item.Sodium;
             VitaminA = item.VitaminA;
             VitaminC = item.VitaminC;
+            Calories = item.Calories;
             Created_by = item.Created_by;
             Created_dt = item.Created_dt;
             Updated_by = item.Updated_by;

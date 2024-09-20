@@ -98,9 +98,9 @@ namespace Rule.Library
                     list = dal.Fetch();
                 foreach (var item in list)
                 {
-                    Meal_FoodItemsList.Factory o = new Meal_FoodItemsList.Factory(childDataFoodItems);
-                    List<Meal_FoodItemsDto> list2 = o.GetMeal_FoodItemsList(item.Meal_id);
-                    item.Food_Items = list2;
+                    //Meal_FoodItemsList.Factory o = new Meal_FoodItemsList.Factory(childDataFoodItems);
+                    //List<Meal_FoodItemsDto> list2 = o.GetMeal_FoodItemsList(item.Meal_id);
+                    //item.Food_Items = list2;
                     Add(childDataPortal.FetchChild(item));
                 }
                    

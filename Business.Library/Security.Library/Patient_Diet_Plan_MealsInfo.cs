@@ -199,7 +199,7 @@ RegisterProperty<List<Meal_FoodItemsDto>>(c => c.Food_Item);
             Day_Name = item.Day_Name;
             Time_Id = item.Time_Id;
            Time_Name = item.Time_Name;
-            Food_Item = item.Food_Items;
+            //Food_Item = item.Food_Items;
             Sequence_No = item.Sequence_No;
         }
     }

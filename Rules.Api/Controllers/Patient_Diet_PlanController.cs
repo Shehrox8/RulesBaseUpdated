@@ -18,12 +18,15 @@ namespace RuleAPI.Controllers
     {
         private readonly IPatient_Diet_PlanDal _patientdietplanDal;
         private IDataPortal<Patient_Diet_PlanList> _dataPortalList;
+        private IDataPortal<Patient_Diet_PlanEdit> _dataPortalEdit;
 
 
-        public PatientDietPlanController(IPatient_Diet_PlanDal patientdietplanDal, IDataPortal<Patient_Diet_PlanList> dataPortalList)
+        public PatientDietPlanController(IPatient_Diet_PlanDal patientdietplanDal, IDataPortal<Patient_Diet_PlanList> dataPortalList, 
+            IDataPortal<Patient_Diet_PlanEdit> dataPortalEdit)
         {
             _patientdietplanDal = patientdietplanDal;
             _dataPortalList = dataPortalList;
+            _dataPortalEdit = dataPortalEdit;
         }
 
         [HttpPost("Insert")]
@@ -58,7 +61,7 @@ namespace RuleAPI.Controllers
             {
                 return BadRequest();
             }
-            var obj = await _dataPortalList.FetchAsync(patientId, 0, 0);
+            var obj = await _dataPortalEdit.FetchAsync(0,patientId);
             if (obj == null)
             {
                 return NotFound();
