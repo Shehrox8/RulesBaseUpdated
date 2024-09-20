@@ -40,7 +40,7 @@ namespace Rule.Library
 
         public static readonly PropertyInfo<string?> NoteProperty =
   RegisterProperty<string?>(nameof(Note));
-        [Display(Name = "Note")]
+        [Display(Name = "Name")]
         public string? Note
         {
             get { return GetProperty(NoteProperty); }

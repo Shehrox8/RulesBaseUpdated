@@ -152,11 +152,11 @@
 
     protected override async Task OnParametersSetAsync()
     {
-        TabSession = httpContextAccessor.HttpContext?.Session?.GetString("SessionToken") ?? "";
-        if (string.IsNullOrEmpty(TabSession))
-        {
-            NavigationManager.NavigateTo("/",true);
-        }
+        // TabSession = httpContextAccessor.HttpContext?.Session?.GetString("SessionToken") ?? "";
+        // if (string.IsNullOrEmpty(TabSession))
+        // {
+        //     NavigationManager.NavigateTo("/",true);
+        // }
     }
 
     private async Task ToggleDropdown()

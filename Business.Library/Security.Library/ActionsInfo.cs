@@ -48,7 +48,7 @@ RegisterProperty<string?>(c => c.Description);
 
         public static readonly PropertyInfo<string?> NoteProperty =
 RegisterProperty<string?>(c => c.Note);
-        [Display(Name = "Note")]
+        [Display(Name = "Name")]
         public string? Note
         {
             get { return GetProperty(NoteProperty); }

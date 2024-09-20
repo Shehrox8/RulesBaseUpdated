@@ -55,24 +55,24 @@ else
                         <div class="card-body">
 
                             <div class="row">
-                                <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Note)" />
-                                <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Code)" />
-                                <TextAreaRowWithLabelA Col_Nos="mb-2" ShowCount=true Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Description)" />
-                                    <SelectWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Action_For)" >
-                                    @foreach (var cat in vmActionTaker.Model)
-                                    {
-                                        <option value="@cat.Name" selected="@(cat.Name == Actionfor)">@cat.Name</option>
-                                    }
-                                </SelectWithLabel>
-                                <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Active)">
-                                    <option value="1">Active</option>
-                                    <option value="0">InActive</option>
-                                </SelectIntWithLabel>
                                 <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Category_id)">
                                     @foreach (var cat in vmCategory.Model)
                                     {
                                         <option value="@cat.Id" selected="@(cat.Id == CategoryId)">@cat.Description</option>
                                     }
+                                </SelectIntWithLabel>
+                                    <SelectWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Action_For)" >
+                                    @foreach (var cat in vmActionTaker.Model)
+                                    {
+                                        <option value="@cat.Name" selected="@(cat.Description == Actionfor)">@cat.Name</option>
+                                    }
+                                </SelectWithLabel>
+                                <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Note)" />
+                                <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Code)" />
+                                <TextAreaRowWithLabelA Col_Nos="mb-2" ShowCount=true Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Description)" />
+                                <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Active)">
+                                    <option value="1">Active</option>
+                                    <option value="0">InActive</option>
                                 </SelectIntWithLabel>
 
 
