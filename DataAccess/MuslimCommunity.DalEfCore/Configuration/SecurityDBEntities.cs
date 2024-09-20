@@ -886,7 +886,7 @@ namespace Rule.DalEfCore.Configuration
         public int Id { get; set; }
         public string? Name { get; set; }
         public string? Description { get; set; }
-        public float Calories { get; set; }
+        public double? Calories { get; set; }
         public bool Active { get; set; }
         public int Catagory_id { get; set; }
         public bool Deleted { get; set; }

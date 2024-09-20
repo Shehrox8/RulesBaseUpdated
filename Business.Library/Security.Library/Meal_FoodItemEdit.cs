@@ -363,7 +363,34 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             }
         }
 
-        
+        [FetchChild]
+        private void Fetch(Meal_FoodItemsDto data/*,[Inject] IChildDataPortal<Rule_Actions> childData*/)
+        {
+            try
+            {
+                
+                using (BypassPropertyChecks)
+                {
+                    Id = data.Id;
+                    Meal_id = data.Meal_id;
+                    FoodItem_id = data.FoodItem_id;
+                    Serving_Size = data.Serving_Size;
+                    Serving_Unit = data.Serving_Unit;
+                    Sequence_no = data.Sequence_no;
+                    Calories = data.Calories;
+                    Created_by = data.Created_by;
+                    Created_dt = data.Created_dt;
+                    Updated_by = data.Updated_by;
+                    Updated_dt = data.Updated_dt;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error Fetching: " + ex.Message);
+            }
+        }
+
+
 
         [Insert]
         private void Insert([Inject] IMeal_FoodItemsDal dal, [Inject] IFood_ItemDal fooditemdal)

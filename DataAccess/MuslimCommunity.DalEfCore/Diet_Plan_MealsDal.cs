@@ -27,6 +27,7 @@ namespace Rule.DalEfCore
         public List<Diet_Plan_MealsDto> Fetch()
         {
             var result = from r in db.Diet_Plan_Meals
+                         join m in db.Meals on r.Meal_id equals m.Id
                          select new Diet_Plan_MealsDto
                          {
                              Diet_Plan_id = r.Diet_Plan_id,
@@ -35,6 +36,8 @@ namespace Rule.DalEfCore
                              Day_id = r.Day_id,
                              Sequence_no = r.Sequence_no,
                              Calories = r.Calories,
+                             Meal_Name = m.Name,
+                             Meal_Description = m.Description,
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,

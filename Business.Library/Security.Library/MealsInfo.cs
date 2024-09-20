@@ -35,9 +35,9 @@ namespace Rule.Library
             private set { LoadProperty(DescriptionProperty, value); }
         }
 
-        public static readonly PropertyInfo<float> CaloriesProperty = RegisterProperty<float>(c => c.Calories);
+        public static readonly PropertyInfo<double?> CaloriesProperty = RegisterProperty<double?>(c => c.Calories);
         [Display(Name = "Calories")]
-        public float Calories
+        public double? Calories
         {
             get { return GetProperty(CaloriesProperty); }
             private set { LoadProperty(CaloriesProperty, value); }

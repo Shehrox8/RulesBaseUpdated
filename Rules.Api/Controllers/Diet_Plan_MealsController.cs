@@ -62,10 +62,10 @@ namespace RuleAPI.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetFoodItems()
+        public async Task<IActionResult> GetDietPlanMeals()
         {
             
-            var obj = await _dataPortalList.FetchAsync(null);
+            var obj = await _dataPortalList.FetchAsync();
             if (obj == null)
             {
                 return NotFound();
@@ -74,7 +74,7 @@ namespace RuleAPI.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetFoodItems(int Id)
+        public async Task<IActionResult> GetDietPlanMeals(int Id)
         {
             if (Id == 0)
             {

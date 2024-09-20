@@ -62,7 +62,12 @@ namespace Rule.Library
 
             //}
         }
-
+        [Fetch]
+        private void Fetch([Inject] IDiet_Plan_MealsDal dal,
+            [Inject] IChildDataPortal<Diet_Plan_MealsInfo> childDataPortal)
+        {
+            Fetch(0,0,0,0,dal, childDataPortal);
+        }
         [Fetch]
         private void Fetch(int Diet_Plan_id, int Meal_id, int Time_id, int Day_id,
             [Inject] IDiet_Plan_MealsDal dal, [Inject] IChildDataPortal<Diet_Plan_MealsInfo> childDataPortal)

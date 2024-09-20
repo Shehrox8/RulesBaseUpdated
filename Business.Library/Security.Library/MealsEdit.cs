@@ -57,10 +57,10 @@ RegisterProperty<string?>(nameof(Description));
             set { SetProperty(DescriptionProperty, value); }
         }
 
-        public static readonly PropertyInfo<float> CaloriesProperty =
-RegisterProperty<float>(nameof(Calories));
+        public static readonly PropertyInfo<double?> CaloriesProperty =
+RegisterProperty<double?>(nameof(Calories));
         [Display(Name = "Calories")]
-        public float Calories
+        public double? Calories
         {
             get { return GetProperty(CaloriesProperty); }
             set { SetProperty(CaloriesProperty, value); }
