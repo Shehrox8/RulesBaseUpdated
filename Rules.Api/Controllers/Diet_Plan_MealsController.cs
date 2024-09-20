@@ -65,7 +65,7 @@ namespace RuleAPI.Controllers
         public async Task<IActionResult> GetFoodItems()
         {
             
-            var obj = await _dataPortalList.FetchAsync(null);
+            var obj = await _dataPortalList.FetchAsync();
             if (obj == null)
             {
                 return NotFound();
