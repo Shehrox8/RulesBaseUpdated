@@ -147,7 +147,66 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             set { SetProperty(Updated_dtProperty, value); }
         }
 
+        public static readonly PropertyInfo<string?> Day_NameProperty =
+ RegisterProperty<string?>(nameof(Day_Name));
+        [Display(Name = "Day_Name")]
+        public string? Day_Name
+        {
+            get { return GetProperty(Day_NameProperty); }
+            set { SetProperty(Day_NameProperty, value); }
+        }
+        public static readonly PropertyInfo<string?> Time_NameProperty =
+RegisterProperty<string?>(nameof(Time_Name));
+        [Display(Name = "Time_Name")]
+        public string? Time_Name
+        {
+            get { return GetProperty(Time_NameProperty); }
+            set { SetProperty(Time_NameProperty, value); }
+        }
+        public static readonly PropertyInfo<string?> Meal_NameProperty =
+  RegisterProperty<string?>(nameof(Meal_Name));
+        [Display(Name = "Meal_Name")]
+        public string? Meal_Name
+        {
+            get { return GetProperty(Meal_NameProperty); }
+            set { SetProperty(Meal_NameProperty, value); }
+        }
 
+        public static readonly PropertyInfo<string?> Meal_DescriptionProperty =
+  RegisterProperty<string?>(nameof(Meal_Description));
+        [Display(Name = "Meal_Description")]
+        public string? Meal_Description
+        {
+            get { return GetProperty(Meal_DescriptionProperty); }
+            set { SetProperty(Meal_DescriptionProperty, value); }
+        }
+
+        public static readonly PropertyInfo<double?> CaloriesProperty =
+ RegisterProperty<double?>(nameof(Calories));
+        [Display(Name = "Calories")]
+        public double? Calories
+        {
+            get { return GetProperty(CaloriesProperty); }
+            set { SetProperty(CaloriesProperty, value); }
+        }
+
+        public static readonly PropertyInfo<string?> FoodItem_NameProperty =
+  RegisterProperty<string?>(nameof(FoodItem_Name));
+        [Display(Name = "FoodItem_Name")]
+        public string? FoodItem_Name
+        {
+            get { return GetProperty(FoodItem_NameProperty); }
+            set { SetProperty(FoodItem_NameProperty, value); }
+        }
+
+        public static readonly PropertyInfo<string?> FoodItem_DescriptionProperty =
+ RegisterProperty<string?>(nameof(FoodItem_Description));
+        [Display(Name = "FoodItem_Description")]
+        public string? FoodItem_Description
+        {
+            get { return GetProperty(FoodItem_DescriptionProperty); }
+            set { SetProperty(FoodItem_DescriptionProperty, value); }
+        }
         //public override string ToString()
         //{
         //    return Id + ": " + Description;
@@ -369,6 +428,41 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     Food_Item_id = data.Food_Item_id;
                     Patient_Diet_Plan_id = data.Patient_Diet_Plan_id;
                     Day_id = data.Day_id;
+                    Serving_Size = data.Serving_Size;
+                    Serving_Unit = data.Serving_Unit;
+                    Created_by = data.Created_by;
+                    Created_dt = data.Created_dt;
+                    Updated_by = data.Updated_by;
+                    Updated_dt = data.Updated_dt;
+                    Time_id = data.Time_Id;
+                    Sequence_No = data.Sequence_No;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error Fetching: " + ex.Message);
+            }
+        }
+
+        [FetchChild]
+        private void Fetch(Patient_Diet_Plan_MealsDto data/*,[Inject] IChildDataPortal<Rule_Actions> childData*/)
+        {
+            try
+            {
+                using (BypassPropertyChecks)
+                {
+                    Id = data.Id;
+                    Meal_id = data.Meal_id;
+                    Food_Item_id = data.Food_Item_id;
+                    Patient_Diet_Plan_id = data.Patient_Diet_Plan_id;
+                    Day_id = data.Day_id;
+                    Day_Name = data.Day_Name;
+                    Time_Name = data.Time_Name;
+                    Meal_Name = data.Meal_Name;
+                    Meal_Description = data.Meal_Description;
+                    Calories = data.Calories;
+                    FoodItem_Name = data.FoodItem_Name;
+                    FoodItem_Description = data.FoodItem_Description;
                     Serving_Size = data.Serving_Size;
                     Serving_Unit = data.Serving_Unit;
                     Created_by = data.Created_by;

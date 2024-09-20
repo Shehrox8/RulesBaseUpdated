@@ -92,6 +92,24 @@ RegisterProperty<DateTime?>(nameof(End_Date));
             get { return GetProperty(AciveProperty); }
             set { SetProperty(AciveProperty, value); }
         }
+
+        public static readonly PropertyInfo<string?> Diet_NameProperty =
+  RegisterProperty<string?>(nameof(Diet_Name));
+        [Display(Name = "Diet_Name")]
+        public string? Diet_Name
+        {
+            get { return GetProperty(Diet_NameProperty); }
+            set { SetProperty(Diet_NameProperty, value); }
+        }
+
+        public static readonly PropertyInfo<string?> Diet_DescriptionProperty =
+ RegisterProperty<string?>(nameof(Diet_Description));
+        [Display(Name = "Diet_Description")]
+        public string? Diet_Description
+        {
+            get { return GetProperty(Diet_DescriptionProperty); }
+            set { SetProperty(Diet_DescriptionProperty, value); }
+        }
         public static readonly PropertyInfo<string?> Created_byProperty =
   RegisterProperty<string?>(nameof(Created_by));
         [Display(Name = "Created_by")]
@@ -126,6 +144,15 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
         {
             get { return GetProperty(Updated_dtProperty); }
             set { SetProperty(Updated_dtProperty, value); }
+        }
+
+        public static readonly PropertyInfo<Patient_Diet_PlanMeals> Patient_Diet_PlanMealsProperty =
+RegisterProperty<Patient_Diet_PlanMeals>(nameof(Patient_Diet_PlanMeals));
+        [Display(Name = "Patient_Diet_PlanMeals")]
+        public Patient_Diet_PlanMeals Patient_Diet_PlanMeals
+        {
+            get { return GetProperty(Patient_Diet_PlanMealsProperty); }
+            set { SetProperty(Patient_Diet_PlanMealsProperty, value); }
         }
 
 
@@ -338,35 +365,66 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
         }
 
         [Fetch]
-        private void Fetch(int id, [Inject] IPatient_Diet_PlanDal dal)
+        private void Fetch(int id, int patient_Id,[Inject] IPatient_Diet_PlanDal dal,
+            [Inject] IChildDataPortal<Patient_Diet_PlanMeals> childdatapatient)
         {
             try
             {
-                var data = dal.Fetch(id);
-                using (BypassPropertyChecks)
+                if (id != 0)
                 {
-                    Id = data.Id;
-                    Patient_id = data.Patient_id;
-                    Provider_id = data.Provider_id;
-                    Diet_Plan_id = data.Diet_Plan_id;
-                    Start_Date = data.Start_Date;
-                    End_Date = data.End_Date;
-                    Deleted = data.Deleted;
-                    Acive = data.Active;
-                    Created_by = data.Created_by;
-                    Created_dt = data.Created_dt;
-                    Updated_by = data.Updated_by;
-                    Updated_dt = data.Updated_dt;
-                    
+                    var data = dal.Fetch(id);
+                    using (BypassPropertyChecks)
+                    {
+                        Id = data.Id;
+                        Patient_id = data.Patient_id;
+                        Provider_id = data.Provider_id;
+                        Diet_Plan_id = data.Diet_Plan_id;
+                        Start_Date = data.Start_Date;
+                        End_Date = data.End_Date;
+                        Deleted = data.Deleted;
+                        Acive = data.Active;
+                        Created_by = data.Created_by;
+                        Created_dt = data.Created_dt;
+                        Updated_by = data.Updated_by;
+                        Updated_dt = data.Updated_dt;
+                        //Patient_Diet_PlanMeals = childdatapatient.FetchChild(id);
+
+                    }
                 }
-            }
+                else if (patient_Id > 0)
+                {
+                    var data = dal.FetchForPatientEdit(patient_Id);
+                    using (BypassPropertyChecks)
+                    {
+                        Id = data.Id;
+                        Patient_id = data.Patient_id;
+                        Provider_id = data.Provider_id;
+                        Diet_Plan_id = data.Diet_Plan_id;
+                        Start_Date = data.Start_Date;
+                        End_Date = data.End_Date;
+                        Deleted = data.Deleted;
+                        Acive = data.Active;
+                        Diet_Name = data.Diet_Name;
+                        Diet_Description = data.Diet_Description;
+                        Created_by = data.Created_by;
+                        Created_dt = data.Created_dt;
+                        Updated_by = data.Updated_by;
+                        Updated_dt = data.Updated_dt;
+                        Patient_Diet_PlanMeals = childdatapatient.FetchChild(Id);
+
+                    }
+                }
+                }
             catch (Exception ex)
             {
                 throw new Exception("Error Fetching: " + ex.Message);
             }
+
         }
 
        
+
+
         [Insert]
         private void Insert([Inject] IPatient_Diet_PlanDal dal)
         {

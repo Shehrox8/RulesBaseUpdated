@@ -82,7 +82,7 @@ RegisterProperty<string?>(nameof(Cholesterol));
 
         public static readonly PropertyInfo<string?> Dietary_FiberProperty =
 RegisterProperty<string?>(nameof(Dietary_Fiber));
-        [Display(Name = "Dietary_Fiber")]
+        [Display(Name = "Dietary Fiber")]
         public string? Dietary_Fiber
         {
             get { return GetProperty(Dietary_FiberProperty); }
@@ -91,7 +91,7 @@ RegisterProperty<string?>(nameof(Dietary_Fiber));
 
         public static readonly PropertyInfo<string?> Saturated_FatProperty =
 RegisterProperty<string?>(nameof(Saturated_Fat));
-        [Display(Name = "Saturated_Fat")]
+        [Display(Name = "Saturated Fat")]
         public string? Saturated_Fat
         {
             get { return GetProperty(Saturated_FatProperty); }
@@ -100,7 +100,7 @@ RegisterProperty<string?>(nameof(Saturated_Fat));
 
         public static readonly PropertyInfo<string?> Polyunsaturated_FatProperty =
 RegisterProperty<string?>(nameof(Polyunsaturated_Fat));
-        [Display(Name = "Polyunsaturated_Fat")]
+        [Display(Name = "Polyunsaturated Fat")]
         public string? Polyunsaturated_Fat
         {
             get { return GetProperty(Polyunsaturated_FatProperty); }
@@ -109,7 +109,7 @@ RegisterProperty<string?>(nameof(Polyunsaturated_Fat));
 
         public static readonly PropertyInfo<string?> Monounsaturated_FatProperty =
 RegisterProperty<string?>(nameof(Monounsaturated_Fat));
-        [Display(Name = "Monounsaturated_Fat")]
+        [Display(Name = "Monounsaturated Fat")]
         public string? Monounsaturated_Fat
         {
             get { return GetProperty(Monounsaturated_FatProperty); }
@@ -118,7 +118,7 @@ RegisterProperty<string?>(nameof(Monounsaturated_Fat));
 
         public static readonly PropertyInfo<string?> Trans_FatProperty =
 RegisterProperty<string?>(nameof(Trans_Fat));
-        [Display(Name = "Trans_Fat")]
+        [Display(Name = "Trans Fat")]
         public string? Trans_Fat
         {
             get { return GetProperty(Trans_FatProperty); }
@@ -127,7 +127,7 @@ RegisterProperty<string?>(nameof(Trans_Fat));
 
         public static readonly PropertyInfo<string?> Total_FatProperty =
 RegisterProperty<string?>(nameof(Total_Fat));
-        [Display(Name = "Total_Fat")]
+        [Display(Name = "Total Fat")]
         public string? Total_Fat
         {
             get { return GetProperty(Total_FatProperty); }
@@ -195,6 +195,15 @@ RegisterProperty<string?>(nameof(VitaminC));
         {
             get { return GetProperty(VitaminCProperty); }
             set { SetProperty(VitaminCProperty, value); }
+        }
+
+        public static readonly PropertyInfo<string?> CaloriesProperty =
+RegisterProperty<string?>(nameof(Calories));
+        [Display(Name = "Calories")]
+        public string? Calories
+        {
+            get { return GetProperty(CaloriesProperty); }
+            set { SetProperty(CaloriesProperty, value); }
         }
 
         public static readonly PropertyInfo<string?> Created_byProperty =
@@ -472,6 +481,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     Sodium = data.Sodium;
                     VitaminA = data.VitaminA;
                     VitaminC = data.VitaminC;
+                    Calories = data.Calories;
                     Created_by = data.Created_by;
                     Created_dt = data.Created_dt;
                     Updated_by = data.Updated_by;
@@ -507,6 +517,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                 Sodium = data.Sodium;
                 VitaminA = data.VitaminA;
                 VitaminC = data.VitaminC;
+                Calories = data.Calories;
                 Created_by = data.Created_by;
                 Created_dt = data.Created_dt;
                 Updated_by = data.Updated_by;
@@ -540,6 +551,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Sodium = Sodium,
                         VitaminA = VitaminA,
                         VitaminC = VitaminC,
+                        Calories = Calories,
                         Created_by = Created_by,
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,
@@ -583,6 +595,8 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Sodium = Sodium,
                         VitaminA = VitaminA,
                         VitaminC = VitaminC,
+                        Calories = Calories,
+
                         Created_by = Created_by,
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,

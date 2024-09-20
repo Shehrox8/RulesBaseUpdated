@@ -26,6 +26,7 @@ namespace Rule.Dal
         public string? Sodium { get; set; }
         public string? VitaminA { get; set; }
         public string? VitaminC { get; set; }
+        public string? Calories { get; set; }
         public string? Created_by { get; set; }
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }

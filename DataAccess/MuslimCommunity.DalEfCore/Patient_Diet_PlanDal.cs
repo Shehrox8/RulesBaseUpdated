@@ -97,6 +97,35 @@ namespace Rule.DalEfCore
             return result;
         }
 
+        public Patient_Diet_PlanDto FetchForPatientEdit(int patient_id)
+        {
+            var result = (from r in db.Patient_Diet_Plan
+                          join d in db.Diet_Plan on r.Diet_Plan_id equals d.Id
+                          where r.Patient_id == patient_id
+                          select new Patient_Diet_PlanDto
+                          {
+                              Id = r.Id,
+                              Patient_id = r.Patient_id,
+                              Provider_id = r.Provider_id,
+                              Diet_Plan_id = r.Diet_Plan_id,
+                              Diet_Name = d.Name,
+                              Diet_Description = d.Description,
+                              Start_Date = r.Start_Date,
+                              End_Date = r.End_Date,
+                              Deleted = r.Deleted,
+                              Active = r.Active,
+                              Created_by = r.Created_by,
+                              Created_dt = r.Created_dt,
+                              Updated_by = r.Updated_by,
+                              Updated_dt = r.Updated_dt,
+
+
+                          }).FirstOrDefault();
+            if (result == null)
+                throw new DataNotFoundException("Patient_Diet_Plan");
+            return result;
+        }
+
         public List<Patient_Diet_PlanDto> FetchForPatient(int Patient_id)
         {
             var result = from r in db.Patient_Diet_Plan
