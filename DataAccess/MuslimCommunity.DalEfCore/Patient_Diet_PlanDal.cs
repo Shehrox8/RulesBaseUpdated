@@ -121,8 +121,8 @@ namespace Rule.DalEfCore
 
 
                           }).FirstOrDefault();
-            if (result == null)
-                throw new DataNotFoundException("Patient_Diet_Plan");
+            //if (result == null)
+            //    throw new DataNotFoundException("Patient_Diet_Plan");
             return result;
         }
 
