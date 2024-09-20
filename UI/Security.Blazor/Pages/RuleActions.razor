@@ -10,6 +10,9 @@
 @inject Csla.Blazor.ViewModel<ActionsList> vmActionsList
 @inject Csla.IDataPortal<ActionsList> actionsListPortal
 
+@inject Csla.Blazor.ViewModel<RuleActions_CategoryList> vmActionsCatList
+@inject Csla.IDataPortal<RuleActions_CategoryList> actionscatListPortal
+
 @if(vm.Model != null)
 {
     
@@ -18,8 +21,8 @@
 <ul class="list-group">
     @foreach (var item in vm.Model)
     {
-        <li class="list-group-item">
-            <div @onclick="() => ToggleExpand(item.Id,item.Name)">
+            <li class="list-group-item border-0 p-0 pb-2">
+                <div @onclick="() => ToggleExpand(item.Id,item.Name)" style="background-color: #152e43;color: #fff; padding-left:5px;">
                 @item.Name
                 <span class="float-right">@((expandedItemId == item.Id) ? "-" : "+")</span>
             </div>
@@ -27,7 +30,23 @@
             {
                  <div class="expanded-content mt-2">
                        <div class="d-flex align-items-end">
-                            <SelectIntWithLabel Alert="false" Col_Nos="col-4 mb-3 me-2" Placeholder="~ Select ~" Property="vmRuleActionsEdit.GetPropertyInfo(() => vmRuleActionsEdit.Model.Actions_id)">
+                            <div class="col mb-3 ">
+                                <label class="form-label profile-img-title mb-2">
+                                 Category
+                                </label>
+                            <select class="form-select" Placeholder="~ Select ~" @onchange="categorySelected">
+                                @if (vmActionsCatList.Model != null)
+                                {
+                                        <option value="" selected>~ Select ~</option>
+                                    @foreach (var cat in vmActionsCatList.Model)
+                                    {
+
+                                        <option value="@cat.Id">@cat.Description</option>
+                                    }
+                                }
+                            </select>
+                           </div>
+                            <SelectIntWithLabel Alert="false" Col_Nos="col mb-3" Placeholder="~ Select ~" Property="vmRuleActionsEdit.GetPropertyInfo(() => vmRuleActionsEdit.Model.Actions_id)">
                                 @if(vmActionsList.Model != null)
                                 {
                                     @foreach(var cat in vmActionsList.Model){
@@ -36,8 +55,11 @@
                                     }
                                 }
                             </SelectIntWithLabel>
-                            <NumberInputWithLabel Col_Nos="col-2 mb-3 me-2" ShowCount="true" Alert="false" Property="vmRuleActionsEdit.GetPropertyInfo(()=> vmRuleActionsEdit.Model.Sequence_no)" />
-                            <SelectWithLabel Alert="false" Col_Nos="col-4 mb-3 me-2" Placeholder="~ Select ~" Property="vmRuleActionsEdit.GetPropertyInfo(() => vmRuleActionsEdit.Model.Severity)">
+                            @* </div>
+                            <div class="d-flex align-items-end"> *@
+
+                            <NumberInputWithLabel Col_Nos="col mb-3" ShowCount="true" Alert="false" Property="vmRuleActionsEdit.GetPropertyInfo(()=> vmRuleActionsEdit.Model.Sequence_no)" />
+                            <SelectWithLabel Alert="false" Col_Nos="col mb-3 " Placeholder="~ Select ~" Property="vmRuleActionsEdit.GetPropertyInfo(() => vmRuleActionsEdit.Model.Severity)">
                                 <option value="Emergency">Emergency</option>
                                 <option value="Medium Emergency">Medium Emergency</option>
                                 <option value="Normal">Normal</option>
@@ -61,6 +83,7 @@
     protected override async Task OnParametersSetAsync()
     {
         await vm.RefreshAsync(() => ActionTakersPortal.FetchAsync());
+        await vmActionsCatList.RefreshAsync(() => actionscatListPortal.FetchAsync("Rule",false));
         await vmRuleActionsEdit.RefreshAsync(() => ruleActionsEditPortal.CreateAsync());
     }
     private async void ToggleExpand(int itemId,string name)
@@ -77,7 +100,13 @@
         await vmActionsList.RefreshAsync(() => actionsListPortal.FetchAsync(0, name));
         StateHasChanged();
     }
-
+    private async Task categorySelected(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out int id))
+        {
+            await vmActionsList.RefreshAsync(() => actionsListPortal.FetchAsync(id, expandedItemname));
+        }
+    }
     private async Task SubmitForm()
     {
 

@@ -9,6 +9,7 @@
 @functions {
   public async Task<IActionResult> OnPost()
   {
+        HttpContext.Session.SetString("SessionToken", "");
 
     if (User != null && User.Identity != null && User.Identity.IsAuthenticated)
     {
@@ -37,6 +38,7 @@
             //    HttpContext.Current.Session.Abandon();
             //    HttpContext.Current.Session.Clear();
             //}
+
 
     }
 

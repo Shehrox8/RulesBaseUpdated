@@ -1,0 +1,391 @@
+﻿@page "/SuperAdminDashboard"
+@using Csla.Blazor
+@using Csla.Rules
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor httpContextAccessor
+@inject NavigationManager NavManager
+
+
+
+<div class="container-fluid bg-gray" >
+
+    <div class="card-body">
+
+        <div class="row">
+        
+            <div class="col-lg-12 m-auto">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <ul class="nav nav-tabs nav-tabsTab mt-3" id="myTab" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link nav-linkTab @(viewMode == SubViewAdminDashboard.Rule ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewAdminDashboard.Rule)">Rule Base</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link nav-linkTab @(viewMode == SubViewAdminDashboard.Work ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewAdminDashboard.Work)">Work Flow</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link nav-linkTab @(viewMode == SubViewAdminDashboard.Diet ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewAdminDashboard.Diet)">Diet</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+       
+
+
+        <div class="row mt-5" id="cardContainer">
+            <!----------- Work ----------->
+            @if (viewMode == SubViewAdminDashboard.Rule)
+            {
+
+
+                <!-- Rules -->
+                <div class="col-md-4 mb-3">
+                    <a href="/rules" class="tile-link" style="text-decoration:none">
+                        <div class="card shadow admin13-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Rules</h4>
+                                <i class="fa fa-solid fa-graduation-cap fa-3x admin13-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Action Takers -->
+                <div class="col-md-4 mb-3">
+                    <a href="/ActionTaker" class="tile-link" style="text-decoration:none">
+                        <div class="card shadow admin13-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Action Takers</h4>
+                                <i class="fa fa-solid fa-graduation-cap fa-3x admin13-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            }
+
+            <!----------- Work ----------->
+            @if (viewMode == SubViewAdminDashboard.Work)
+            {
+                <!-- Students -->
+                <div class="col-md-4 mb-3">
+                    <a href="/students" class="tile-link" style="text-decoration:none">
+                        <div class="card shadow admin13-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Students</h4>
+                                <i class="fa fa-solid fa-graduation-cap fa-3x admin13-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Teachers -->
+                <div class="col-md-4 mb-3">
+                    <a href="/teachers" class="tile-link" style="text-decoration:none">
+                        <div class="card shadow admin14-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Teachers</h4>
+                                <i class="fa fa-solid fa-users fa-3x admin14-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Parents -->
+                <div class="col-md-4 mb-3">
+                    <a href="/parents" class="tile-link" style="text-decoration:none">
+                        <div class="card shadow admin15-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Parents</h4>
+                                <i class="fas fa-user-friends fa-3x admin15-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Courses -->
+                <div class="col-md-4 mb-3">
+                    <a href="/courses" class="tile-link" style="text-decoration:none">
+                        <div class="card shadow admin1-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Courses</h4>
+                                <i class="fas fa-book fa-3x admin1-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Term -->
+                <div class="col-md-4 mb-3">
+                    <a href="/terms" class="tile-link">
+                        <div class="card shadow admin2-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Terms</h4>
+                                <i class="fas fa-calendar-alt fa-3x admin2-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Grades -->
+                <div class="col-md-4 mb-3">
+                    <a href="/grades" class="tile-link">
+                        <div class="card shadow admin3-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">
+                                    @if (GradeValue == "P")
+                                    {
+                                        <span>Program</span>
+                                    }
+                                    else
+                                    {
+                                        <span>Grade </span>
+                                    }
+                                    </h4>
+                                <i class="fas fa-poll fa-3x admin3-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Section -->
+                @if (SectionValue == 1)
+                {
+                    <div class="col-md-4 mb-3">
+                        <a href="/sections" class="tile-link">
+                            <div class="card shadow admin4-tile">
+                                <div class="card-body d-flex justify-content-between">
+                                    <h4 class="card-title mt-2">Section</h4>
+                                    <i class="fas fa-users fa-3x admin4-icon"></i>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                }
+              
+
+                <!-- Classroom -->
+                <div class="col-md-4 mb-3">
+                    <a href="/classrooms" class="tile-link">
+                        <div class="card shadow admin5-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Classroom</h4>
+                                <i class="fas fa-chalkboard-teacher fa-3x admin5-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Timeslots -->
+                <div class="col-md-4 mb-3">
+                    <a href="/timeslots" class="tile-link">
+                        <div class="card shadow admin6-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Timeslots</h4>
+                                <i class="fas fa-clock fa-3x admin6-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Remarks -->
+                <div class="col-md-4 mb-3">
+                    <a href="/remarks" class="tile-link">
+                        <div class="card shadow admin7-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Remarks</h4>
+                                <i class="far fa-comments fa-3x admin7-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <h4 class="topbar-title mt-2 mb-1">
+                    Score Work
+                </h4>
+                <hr style="margin-left: -3%">
+
+                <!-- Score Category -->
+                <div class="col-md-4 mb-3">
+                    <a href="/scoreCategory" class="tile-link" style="text-decoration:none">
+                        <div class="card shadow admin8-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Score Category</h4>
+                                <i class="fas fa-poll fa-3x admin8-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Units -->
+                <div class="col-md-4 mb-3">
+                    <a href="/blockType" class="tile-link">
+                        <div class="card shadow admin9-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Unit</h4>
+                                <i class="fas fa-file-alt  fa-3x admin9-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Tasks -->
+                <div class="col-md-4 mb-3">
+                    <a href="/scoreAssesment" class="tile-link">
+                        <div class="card shadow admin10-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Tasks</h4>
+                                <i class="fas fa-tasks fa-3x admin10-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Marking Tools -->
+                <div class="col-md-4 mb-3">
+                    <a href="/scoreEvalution" class="tile-link">
+                        <div class="card shadow admin11-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Marking Tools</h4>
+                                <i class="fas fa-clipboard fa-3x admin11-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Mids -->
+                <div class="col-md-4 mb-3">
+                    <a href="/midTerms" class="tile-link">
+                        <div class="card shadow admin12-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Exam Type</h4>
+                                <i class="fas fa-tasks fa-3x admin12-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            }
+
+
+            <!------------------Config ---------------------->
+            @if (viewMode == SubViewAdminDashboard.Diet)
+            {
+                <!-- Term Section Course -->
+                <div class="col-md-4 mb-3">
+                    <a href="/termsectioncourse" class="tile-link" style="text-decoration:none">
+                        <div class="card shadow admin1-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Term Section Course Config</h4>
+                                <i class="fas fa-book fa-3x admin1-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Asign Teachers -->
+                <div class="col-md-4 mb-3">
+                    <a href="/tscteacher" class="tile-link">
+                        <div class="card shadow admin3-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Asign Teachers/Students</h4>
+                                <i class="fa fa-solid fa-users fa-3x admin3-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Teachers Attandence -->
+                <div class="col-md-4 mb-3">
+                    <a href="/TeachersAttendance" class="tile-link">
+                        <div class="card shadow admin2-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Teacher's Attandence</h4>
+                                <i class="fa fa-solid fa-users fa-3x admin2-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            }
+
+
+        </div>
+    </div>
+</div>
+
+
+
+
+
+@code {
+
+
+    private int? SectionValue;
+    private string GradeValue = null;
+
+    private int CountryIdSession { get; set; }
+    private int UserIdSession { get; set; }
+
+    private string AdminTabSession { get; set; }
+
+    private SFNotificationToast ToastComponent = new SFNotificationToast();
+
+    private string ToastTitle = "";
+    private string ToastContent = "";
+    private string ToastCssClass = "";
+
+    private async Task ShowToast()
+    {
+        ToastTitle = "Title !";
+        ToastContent = "Test Content";
+        ToastCssClass = "e-toast-success";
+        await ToastComponent.ShowToastAsync();
+    }
+
+    private SubViewAdminDashboard viewMode = SubViewAdminDashboard.Rule;
+
+    private async Task detectTabClick(SubViewAdminDashboard tabs)
+    {
+
+        httpContextAccessor.HttpContext.Session.SetString("AdminTabs", tabs.ToString());
+        viewMode = tabs;
+        StateHasChanged();
+    }
+
+    // protected override async Task OnInitializedAsync()
+    // {
+    //     try
+    //     {
+    //         CountryIdSession = httpContextAccessor.HttpContext.Session.GetInt32("CountryId") ?? 0;
+    //         UserIdSession = httpContextAccessor.HttpContext.Session.GetInt32("SessionUserId") ?? 0;
+    //         if (UserIdSession == 0)
+    //         {
+    //             NavManager.NavigateTo("/login", true);
+    //         }
+
+    //         AdminTabSession = httpContextAccessor.HttpContext.Session.GetString("AdminTabs") ?? "";
+    //         if (!string.IsNullOrEmpty(AdminTabSession))
+    //         {
+
+    //             SubViewAdminDashboard viewModes = (SubViewAdminDashboard)Enum.Parse(typeof(SubViewAdminDashboard), AdminTabSession);
+    //             await detectTabClick(viewModes);
+
+
+    //         }
+
+           
+    //     }
+    //     catch (Exception ex)
+    //     {
+    //         NavManager.NavigateTo("/index", true);
+    //     }
+    // }
+
+}

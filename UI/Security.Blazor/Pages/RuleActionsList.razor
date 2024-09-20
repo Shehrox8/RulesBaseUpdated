@@ -28,20 +28,20 @@ else
 
     <!-- navbar end -->
     <!-- main content Start -->
-    <div class="container-fluid  bg-gray">
+    <div class="container-fluid p-0">
 
 
-        <div class="row">
+        @* <div class="row"> *@
 
             <div class="col-lg-12">
 
                 <div id="my-tab-content" class="tab-content">
 
 
-                    <div class="card mb-3">
-                        <div class="card-body">
+                <div class="card mb-3 border-0 p-0">
+                        <div class="card-body border-0 p-0">
 
-                            <div class="table-responsive">
+                        <div class="table-responsive border-0 remove-border">
 
                                 <SfGrid DataSource="@vm.Model" GridLines="GridLine.Default" AllowTextWrap="true" AllowPaging="true" RowHeight="50" AllowFiltering="true" AllowReordering="true" AllowSorting="true" AllowGrouping="false" AllowResizing="true">
                                     <GridTextWrapSettings WrapMode="Syncfusion.Blazor.Grids.WrapMode.Both"></GridTextWrapSettings>
@@ -60,7 +60,7 @@ else
                                                 @Action_Taker_Name
                                             </Template>
                                         </GridColumn>
-                                        <GridColumn Field=@nameof(Rule_ActionsNewInfo.Sequence_no) HeaderText="Sequence No" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                                        <GridColumn Field=@nameof(Rule_ActionsNewInfo.Sequence_no) HeaderText="Seq. No" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
                                         <GridColumn Field=@nameof(Rule_ActionsNewInfo.Severity) HeaderText="Severity" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
                                     
                                         <GridColumn HeaderText="Action" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
@@ -116,7 +116,7 @@ else
             </div>
         </div>
 
-    </div>
+    @* </div> *@
     <!-- Main content End -->
 }
 

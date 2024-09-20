@@ -32,7 +32,7 @@ namespace Rule.DalEfCore
                              Rule_id = r.Rule_id,
                              Actions_id = r.Actions_id,
                              ActionTaker_id = r.ActionTaker_id,
-                             Actions_Note = r.Actions_Note,
+                             //Actions_Note = r.Actions_Note,
                              Sequence_no = r.Sequence_no,
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
@@ -53,7 +53,7 @@ namespace Rule.DalEfCore
                               Rule_id = r.Rule_id,
                               Actions_id = r.Actions_id,
                               ActionTaker_id = r.ActionTaker_id,
-                              Actions_Note = r.Actions_Note,
+                              //Actions_Note = r.Actions_Note,
                               Sequence_no = r.Sequence_no,
                               Created_by = r.Created_by,
                               Created_dt = r.Created_dt,
@@ -75,7 +75,7 @@ namespace Rule.DalEfCore
                              Rule_id = r.Rule_id,
                              Actions_id = r.Actions_id,
                              ActionTaker_id = r.ActionTaker_id,
-                             Actions_Note = r.Actions_Note,
+                             //Actions_Note = r.Actions_Note,
                              Sequence_no = r.Sequence_no,
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
@@ -94,7 +94,7 @@ namespace Rule.DalEfCore
                              Rule_id = r.Rule_id,
                              Actions_id = r.Actions_id,
                              ActionTaker_id = r.ActionTaker_id,
-                             Actions_Note = r.Actions_Note,
+                             //Actions_Note = r.Actions_Note,
                              Sequence_no = r.Sequence_no,
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
@@ -112,7 +112,7 @@ namespace Rule.DalEfCore
                              Rule_id = r.Rule_id,
                              Actions_id = r.Actions_id,
                              ActionTaker_id = r.ActionTaker_id,
-                             Actions_Note = r.Actions_Note,
+                             //Actions_Note = r.Actions_Note,
                              Sequence_no = r.Sequence_no,
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
@@ -130,7 +130,7 @@ namespace Rule.DalEfCore
                              Rule_id = r.Rule_id,
                              Actions_id = r.Actions_id,
                              ActionTaker_id = r.ActionTaker_id,
-                             Actions_Note = r.Actions_Note,
+                             //Actions_Note = r.Actions_Note,
                              Sequence_no =r.Sequence_no,
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
@@ -148,7 +148,7 @@ namespace Rule.DalEfCore
                              Rule_id = r.Rule_id,
                              Actions_id = r.Actions_id,
                              ActionTaker_id = r.ActionTaker_id,
-                             Actions_Note = r.Actions_Note,
+                             //Actions_Note = r.Actions_Note,
                              Sequence_no = r.Sequence_no,
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
@@ -175,7 +175,7 @@ namespace Rule.DalEfCore
                 Rule_id = item.Rule_id,
                 Actions_id = item.Actions_id,
                 ActionTaker_id = item.ActionTaker_id,
-                Actions_Note = item.Actions_Note,
+                //Actions_Note = item.Actions_Note,
                 Sequence_no = item.Sequence_no,
                 Created_by = item.Created_by,
                 Created_dt = item.Created_dt,
@@ -201,7 +201,7 @@ namespace Rule.DalEfCore
             data.Rule_id = item.Rule_id;
             data.Actions_id = item.Actions_id;
             data.ActionTaker_id = item.ActionTaker_id;
-            data.Actions_Note = item.Actions_Note;
+            //data.Actions_Note = item.Actions_Note;
             data.Sequence_no = item.Sequence_no;
             data.Created_by = item.Created_by;
             data.Created_dt = item.Created_dt;

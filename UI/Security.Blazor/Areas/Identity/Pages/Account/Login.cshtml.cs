@@ -10,6 +10,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Blazored.SessionStorage;
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Http;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Security.Blazor.Areas.Identity.Pages.Account
 {
@@ -18,6 +20,7 @@ namespace Security.Blazor.Areas.Identity.Pages.Account
     {
         private readonly ISessionStorageService _sessionStorage;
         private readonly HttpClient _httpClient;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
         [BindProperty]
         public string UsermailOrUsername { get; set; } = "";
@@ -30,12 +33,14 @@ namespace Security.Blazor.Areas.Identity.Pages.Account
         public LoginModel(
             IConfiguration Configuration,
             ISessionStorageService sessionStorage,
-            HttpClient httpClient
+            HttpClient httpClient,
+            IHttpContextAccessor httpContextAccessor
         )
         {
             _sessionStorage = sessionStorage;
             _Configuration = Configuration;
             _httpClient = httpClient;
+            _httpContextAccessor = httpContextAccessor;
         }
 
         [BindProperty]
@@ -85,7 +90,7 @@ namespace Security.Blazor.Areas.Identity.Pages.Account
                     if (loginResponse != null && !string.IsNullOrEmpty(loginResponse.AccessToken))
                     {
                         // Store the access token or other required data
-                        HttpContext.Session.SetString("SessionToken", loginResponse.AccessToken);
+                        _httpContextAccessor.HttpContext?.Session?.SetString("SessionToken", loginResponse.AccessToken);
 
                         // Redirect to the "rule" page directly
                         return LocalRedirect(Url.Content("~/rules"));
