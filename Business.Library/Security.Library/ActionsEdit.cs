@@ -409,7 +409,11 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     {
                         Id = Id,   
                         Note = Note,
+                        Description = Description,
                         Category_id= Category_id,
+                        Action_For = Action_For,
+                        Active = Active,
+                        Code = Code,
                         Created_by = Created_by,
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,

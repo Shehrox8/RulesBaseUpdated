@@ -64,7 +64,10 @@ else
                                     <SelectWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Action_For)" >
                                     @foreach (var cat in vmActionTaker.Model)
                                     {
-                                        <option value="@cat.Name" selected="@(cat.Description == Actionfor)">@cat.Name</option>
+                                        <option value="@cat.Name" selected="@(cat.Description != null && cat.Description == Actionfor)">@cat.Name</option>
+
+
+
                                     }
                                 </SelectWithLabel>
                                 <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Note)" />
