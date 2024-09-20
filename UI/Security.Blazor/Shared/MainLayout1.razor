@@ -121,12 +121,18 @@
                 <div class="align-items-center">
         
                     <div class="btn-group">
-                        <a class=""  role="button"
+                      @*   <a class=""  role="button"
                            data-bs-toggle="dropdown" aria-expanded="false">
                             <img src="/images/profile-image.png" alt="profile-image" class="profile-image" />
-                           @*  <i class="fa fa-angle-down text-color-light"></i> *@
-                        </a>
+                            <i class="fa fa-angle-down text-color-light"></i> 
+                        </a> *@
+                        <form method="post" action="Identity/Account/LogOut">
+                            <button class="dropdown-item" type="submit">
+                                <i class="fa fa-right-from-bracket fa-rotate-180 text-danger me-2"></i>
+                                <span class="profile-img-title">Logout</span>
+                            </button>
 
+                        </form>
             </div>
         </div>
 </div>
@@ -146,14 +152,11 @@
 
     protected override async Task OnParametersSetAsync()
     {
-
-        
-        // TabSession = httpContextAccessor.HttpContext.Session.GetString("MenuTabs") ?? "";
-        // if (!string.IsNullOrEmpty(TabSession))
-        // {
-        //     SubViewNavTabsRules viewModes = (SubViewNavTabsRules)Enum.Parse(typeof(SubViewNavTabsRules), TabSession);
-        //     await ActiveTab(viewModes);
-        // }
+        TabSession = httpContextAccessor.HttpContext?.Session?.GetString("SessionToken") ?? "";
+        if (string.IsNullOrEmpty(TabSession))
+        {
+            NavigationManager.NavigateTo("/",true);
+        }
     }
 
     private async Task ToggleDropdown()

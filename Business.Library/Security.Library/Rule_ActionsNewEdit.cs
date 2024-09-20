@@ -38,7 +38,7 @@ namespace Rule.Library
         }
 
         public static readonly PropertyInfo<int> Actions_idProperty = RegisterProperty<int>(c => c.Actions_id);
-        [Display(Name = " Actions id")]
+        [Display(Name = " Actions")]
         public int Actions_id
         {
             get { return GetProperty(Actions_idProperty); }
@@ -54,7 +54,7 @@ namespace Rule.Library
         }
 
         public static readonly PropertyInfo<int> Sequence_noProperty = RegisterProperty<int>(c => c.Sequence_no);
-        [Display(Name = " Sequence")]
+        [Display(Name = " Seq. No")]
         public int Sequence_no
         {
             get { return GetProperty(Sequence_noProperty); }

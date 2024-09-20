@@ -52,10 +52,10 @@ else
 
                                 <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Code)" />
                                 <TextAreaRowWithLabelA Col_Nos="mb-2" ShowCount=true Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Description)" />
-                                <SelectWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Type)">
+                              @*   <SelectWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Type)">
                                     <option value="Rule">Rule</option>
                                     <option value="Food">Food</option>
-                                </SelectWithLabel>
+                                </SelectWithLabel> *@
                                 <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Parent_Cat)">
                                     @foreach (var parent in vmCategory.Model)
                                     {
@@ -64,7 +64,6 @@ else
                                 </SelectIntWithLabel>
                                 </div>
                             <br>
-
 
                             @if (Id == 0)
                             {
