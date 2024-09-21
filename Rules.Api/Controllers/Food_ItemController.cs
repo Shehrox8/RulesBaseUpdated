@@ -147,6 +147,21 @@ namespace RuleAPI.Controllers
             data.Updated_dt = item.Updated_dt;
         }
 
-      
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            if (id == 0)
+            {
+                return BadRequest();
+            }
+            var model = _dataPortaEdit.DeleteAsync(id);
+
+            if (model == null)
+            {
+                return NotFound();
+            }
+            return Ok(id);
+        }
     }
 }

@@ -68,5 +68,7 @@ namespace RuleAPI.Controllers
             }
             return Ok(obj);
         }
+
+       
     }
 }

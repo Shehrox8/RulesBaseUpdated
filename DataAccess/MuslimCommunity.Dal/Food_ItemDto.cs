@@ -20,7 +20,7 @@ namespace Rule.Dal
         public string? Updated_by { get; set; }
         public DateTime? Updated_dt { get; set; }
         public string? Calories { get; set; }
-        public Nutrition_FactsDto NutritionFacts { get; set; }
+        public Nutrition_FactsDto? NutritionFacts { get; set; }
 
 
 
