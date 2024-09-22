@@ -204,6 +204,7 @@ namespace Rule.DalEfCore
 
             db.Diet_Plan_Meals.Add(newItem);
             db.SaveChanges();
+           
             //item.LastChanged = newItem.LastChanged;
         }
 

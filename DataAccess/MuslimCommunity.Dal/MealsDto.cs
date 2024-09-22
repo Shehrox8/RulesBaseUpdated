@@ -19,7 +19,7 @@ namespace Rule.Dal
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }
         public DateTime? Updated_dt { get; set; }
-        public List<Food_ItemDto> FoodItems { get; set; }
+        //public List<Food_ItemDto> FoodItems { get; set; }
 
      
     }

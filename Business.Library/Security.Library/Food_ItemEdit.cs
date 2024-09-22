@@ -92,6 +92,15 @@ RegisterProperty<string?>(nameof(User_Friendly_Unit));
             get { return GetProperty(User_Friendly_UnitProperty); }
             set { SetProperty(User_Friendly_UnitProperty, value); }
         }
+
+        public static readonly PropertyInfo<bool?> ActiveProperty =
+RegisterProperty<bool?>(nameof(Active));
+        [Display(Name = "Active")]
+        public bool? Active
+        {
+            get { return GetProperty(ActiveProperty); }
+            set { SetProperty(ActiveProperty, value); }
+        }
         public static readonly PropertyInfo<string?> Created_byProperty =
   RegisterProperty<string?>(nameof(Created_by));
         [Display(Name = "Created_by")]
@@ -361,6 +370,7 @@ RegisterProperty<NutritionFacts>(nameof(NutritionFacts));
                     Standard_Unit = data.Standard_Unit;
                     User_Friendly_Quantity = data.User_Friendly_Quantity;
                     User_Friendly_Unit = data.User_Friendly_Unit;
+                    Active = data.Active;
                     Created_by = data.Created_by;
                     Created_dt = data.Created_dt;
                     Updated_by = data.Updated_by;
@@ -392,6 +402,7 @@ RegisterProperty<NutritionFacts>(nameof(NutritionFacts));
                         Standard_Unit = Standard_Unit,
                         User_Friendly_Quantity = User_Friendly_Quantity,
                         User_Friendly_Unit = User_Friendly_Unit,
+                        Active = Active,
                         Created_by = Created_by,
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,
@@ -425,6 +436,7 @@ RegisterProperty<NutritionFacts>(nameof(NutritionFacts));
                         Standard_Unit = Standard_Unit,
                         User_Friendly_Quantity = User_Friendly_Quantity,
                         User_Friendly_Unit = User_Friendly_Unit,
+                        Active = Active,
                         Created_by = Created_by,
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,

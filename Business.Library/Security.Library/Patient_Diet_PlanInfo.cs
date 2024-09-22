@@ -169,7 +169,7 @@ RegisterProperty<List<Patient_Diet_Plan_MealsDto>>(nameof(Patient_Diet_Plan_Meal
             Diet_Description = item.Diet_Description;
             Diet_Name = item.Diet_Name;
             //Diet_Plan_Meals = item.Diet_Plan_Meals;
-            Patient_Diet_Plan_Meals = item.Patient_Diet_Plan_Meals;
+           // Patient_Diet_Plan_Meals = item.Patient_Diet_Plan_Meals;
         }
     }
 }

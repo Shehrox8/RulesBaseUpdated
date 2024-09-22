@@ -465,6 +465,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                 using (BypassPropertyChecks)
                 {
                     Id = data.Id;
+                    Food_id = data.Food_id;
                     Carbs = data.Carbs;
                     Calcium = data.Calcium;
                     Cholesterol = data.Cholesterol;
@@ -501,6 +502,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             using (BypassPropertyChecks)
             {
                 Id = data.Id;
+                Food_id = data.Food_id;
                 Carbs = data.Carbs;
                 Calcium = data.Calcium;
                 Cholesterol = data.Cholesterol;
@@ -535,6 +537,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     var item = new Nutrition_FactsDto
                     {
                         Id = Id,
+                        Food_id = Food_id,
                         Carbs = Carbs,
                         Calcium = Calcium,
                         Cholesterol = Cholesterol,
@@ -579,6 +582,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     var item = new Nutrition_FactsDto
                     {
                         Id = Id,
+                        Food_id = Food_id,
                         Carbs = Carbs,
                         Calcium = Calcium,
                         Cholesterol = Cholesterol,
@@ -596,7 +600,6 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         VitaminA = VitaminA,
                         VitaminC = VitaminC,
                         Calories = Calories,
-
                         Created_by = Created_by,
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,

@@ -9,6 +9,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Rule.Dal;
 using Csla;
+using Csla.Server;
 
 namespace RuleAPI.Controllers
 {
@@ -62,7 +63,7 @@ namespace RuleAPI.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetFoodItems()
+        public async Task<IActionResult> GetMealFoodItems()
         {
             
             var obj = await _dataPortalList.FetchAsync();
@@ -74,7 +75,7 @@ namespace RuleAPI.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetFoodItems(int Id)
+        public async Task<IActionResult> GetMealFoodItems(int Id)
         {
             if (Id == 0)
             {
@@ -85,6 +86,24 @@ namespace RuleAPI.Controllers
             {
                 return NotFound();
             }
+            return Ok(obj);
+        }
+
+        [HttpGet("GetByMeal/{mealId}")]
+        public async Task<IActionResult> GetMealByMealId(int mealId)
+        {
+            if (mealId == 0)
+            {
+                return BadRequest();
+            }
+
+            var obj = await _dataPortalList.FetchAsync(mealId, 0);
+
+            if (obj == null)
+            {
+                return NotFound();
+            }
+
             return Ok(obj);
         }
 

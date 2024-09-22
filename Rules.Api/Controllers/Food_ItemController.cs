@@ -27,15 +27,18 @@ namespace RuleAPI.Controllers
 
         private IDataPortal<Food_ItemEdit> _dataPortaEdit;
 
-        Food_ItemList.Factory _Food_ItemList;
+        private readonly Food_ItemList.Factory _Food_ItemList;
+        private readonly Food_ItemEdit.Factory _Food_ItemEdit;
 
         private IDataPortal<Food_ItemList> _dataPortalList;
 
-        public Food_ItemController( IDataPortal<Food_ItemEdit> dataPortalEdit, IDataPortal<Food_ItemList> dataPortalList, Food_ItemList.Factory Food_ItemList)
+        public Food_ItemController(IDataPortal<Food_ItemEdit> dataPortalEdit, IDataPortal<Food_ItemList> dataPortalList,
+            Food_ItemList.Factory Food_ItemList, Food_ItemEdit.Factory fooditemEdit)
         {
             _dataPortaEdit = dataPortalEdit;
             _dataPortalList = dataPortalList;
             _Food_ItemList = Food_ItemList;
+            _Food_ItemEdit = fooditemEdit;
         }
 
         [HttpPost]
@@ -64,7 +67,7 @@ namespace RuleAPI.Controllers
         [HttpGet]
         public async Task<IActionResult> GetFoodItems()
         {
-            
+
             var obj = await _dataPortalList.FetchAsync(null);
             if (obj == null)
             {
@@ -142,11 +145,37 @@ namespace RuleAPI.Controllers
             data.Standard_Unit = item.Standard_Unit;
             data.User_Friendly_Quantity = item.User_Friendly_Quantity;
             data.User_Friendly_Unit = item.User_Friendly_Unit;
+            data.Active = item.Active;
             data.Created_by = item.Created_by;
             data.Updated_by = item.Updated_by;
             data.Updated_dt = item.Updated_dt;
         }
 
-      
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            if (id == 0)
+            {
+                return BadRequest();
+            }
+            //var Event = GetCommunityEventForEventId(id);
+            //if (Event == null)
+            // {
+            //     return NotFound();
+            // }
+
+            // itemSelectedForDeletion = -1;
+            var model = await _Food_ItemEdit.DeleteFood_ItemAsync(id);
+            // var model = await Community.LibraryEventEdit.DeleteCommunityEventAsync(id);
+            //  var model = await Community.LibraryEventEdit.ExistsAsync(id);
+
+            // if (model == false)
+            if (model == null)
+            {
+                return NotFound();
+            }
+            return Ok(id);
+        }
     }
 }

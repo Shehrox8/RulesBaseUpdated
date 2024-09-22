@@ -88,6 +88,25 @@ namespace RuleAPI.Controllers
             return Ok(obj);
         }
 
+
+        [HttpGet("GetByDietPlan/{dietplanId}")]
+        public async Task<IActionResult> GetMealByMealId(int dietplanId)
+        {
+            if (dietplanId == 0)
+            {
+                return BadRequest();
+            }
+
+            var obj = await _dataPortalList.FetchAsync(dietplanId, 0, 0, 0);
+
+            if (obj == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(obj);
+        }
+
         [HttpPut("{id}")]
         public async Task<IActionResult> ModifyOrInsert(int id, [FromBody] Diet_Plan_MealsDto item)
         {

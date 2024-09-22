@@ -67,6 +67,14 @@ namespace Rule.Library
             get { return GetProperty(User_Friendly_UnitProperty); }
             private set { LoadProperty(User_Friendly_UnitProperty, value); }
         }
+
+        public static readonly PropertyInfo<bool?> ActiveProperty = RegisterProperty<bool?>(c => c.Active);
+        [Display(Name = "Active")]
+        public bool? Active
+        {
+            get { return GetProperty(ActiveProperty); }
+            private set { LoadProperty(ActiveProperty, value); }
+        }
         public static readonly PropertyInfo<string?> Created_byProperty =
   RegisterProperty<string?>(c => c.Created_by);
         [Display(Name = "Created_by")]
@@ -119,6 +127,7 @@ namespace Rule.Library
             Standard_Unit = item.Standard_Unit; 
             User_Friendly_Quantity = item.User_Friendly_Quantity; 
             User_Friendly_Unit = item.User_Friendly_Unit;
+            Active = item.Active;
             Created_by = item.Created_by;
             Created_dt = item.Created_dt;
             Updated_by = item.Updated_by;
