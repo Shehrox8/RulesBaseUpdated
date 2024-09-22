@@ -27,7 +27,7 @@ namespace Rule.DalEfCore
         public List<Food_ItemDto> Fetch()
         {
             var result = from r in db.Food_Item
-                        
+                        where r.Active == true
                          select new Food_ItemDto
                          {
                              Id = r.Id,
@@ -37,6 +37,7 @@ namespace Rule.DalEfCore
                              Standard_Unit = r.Standard_Unit,
                              User_Friendly_Quantity = r.User_Friendly_Quantity,
                              User_Friendly_Unit = r.User_Friendly_Unit,
+                             Active = r.Active,
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,
@@ -61,6 +62,8 @@ namespace Rule.DalEfCore
                               Standard_Unit = r.Standard_Unit,
                               User_Friendly_Quantity = r.User_Friendly_Quantity,
                               User_Friendly_Unit = r.User_Friendly_Unit,
+                              Active = r.Active,
+
                               Created_by = r.Created_by,
                               Created_dt = r.Created_dt,
                               Updated_by = r.Updated_by,
@@ -87,6 +90,7 @@ namespace Rule.DalEfCore
                               Standard_Quantity = r.Standard_Quantity,
                               Standard_Unit = r.Standard_Unit,
                               User_Friendly_Quantity = r.User_Friendly_Quantity,
+                             Active = r.Active,
                               User_Friendly_Unit = r.User_Friendly_Unit,
                               Created_by = r.Created_by,
                               Created_dt = r.Created_dt,
@@ -115,6 +119,8 @@ namespace Rule.DalEfCore
                              Standard_Unit = r.Standard_Unit,
                              User_Friendly_Quantity = r.User_Friendly_Quantity,
                              User_Friendly_Unit = r.User_Friendly_Unit,
+                             Active = r.Active,
+
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,
@@ -145,6 +151,7 @@ namespace Rule.DalEfCore
                 Standard_Unit = item.Standard_Unit,
                 User_Friendly_Quantity = item.User_Friendly_Quantity,
                 User_Friendly_Unit = item.User_Friendly_Unit,
+                Active = item.Active,
                 Created_by = item.Created_by,
                 Created_dt = item.Created_dt,
                 Updated_by = item.Updated_by,
@@ -173,6 +180,7 @@ namespace Rule.DalEfCore
             data.Standard_Unit = item.Standard_Unit;
             data.User_Friendly_Quantity = item.User_Friendly_Quantity;
             data.User_Friendly_Unit = item.User_Friendly_Unit;
+            data.Active = item.Active;
             data.Created_by = item.Created_by;
             data.Created_dt = item.Created_dt;
             data.Updated_by = item.Updated_by;

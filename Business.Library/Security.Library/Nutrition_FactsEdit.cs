@@ -600,7 +600,6 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         VitaminA = VitaminA,
                         VitaminC = VitaminC,
                         Calories = Calories,
-
                         Created_by = Created_by,
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,

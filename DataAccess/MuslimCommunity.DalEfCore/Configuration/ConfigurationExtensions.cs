@@ -49,6 +49,7 @@ namespace Rule.DalEfCore.Configuration
             services.AddTransient<INutrition_FactsDal, Nutrition_FactsDal>();
             services.AddTransient<IPatient_Diet_PlanDal, Patient_Diet_PlanDal>();
             services.AddTransient<IPatient_Diet_Plan_MealsDal, Patient_Diet_Plan_MealsDal>();
+            services.AddTransient<IPatient_Diet_Plan_NotesDal, Patient_Diet_Plan_NotesDal>();
 
 
 

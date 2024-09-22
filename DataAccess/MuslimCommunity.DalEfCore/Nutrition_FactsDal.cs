@@ -49,6 +49,7 @@ namespace Rule.DalEfCore
                              Sodium = r.Sodium,
                              VitaminA = r.VitaminA,
                              VitaminC = r.VitaminC,
+                             Calories = r.Calories,
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,
@@ -84,6 +85,8 @@ namespace Rule.DalEfCore
                               Sodium = r.Sodium,
                               VitaminA = r.VitaminA,
                               VitaminC = r.VitaminC,
+                              Calories = r.Calories,
+
                               Created_by = r.Created_by,
                               Created_dt = r.Created_dt,
                               Updated_by = r.Updated_by,
@@ -121,6 +124,8 @@ namespace Rule.DalEfCore
                              Sodium = r.Sodium,
                              VitaminA = r.VitaminA,
                              VitaminC = r.VitaminC,
+                             Calories = r.Calories,
+
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,
@@ -160,6 +165,7 @@ namespace Rule.DalEfCore
                 Sodium = item.Sodium,
                 VitaminA = item.VitaminA,
                 VitaminC = item.VitaminC,
+                Calories = item.Calories,
                 Created_by = item.Created_by,
                 Created_dt = item.Created_dt,
                 Updated_by = item.Updated_by,
@@ -199,6 +205,7 @@ namespace Rule.DalEfCore
             data.Sodium = item.Sodium;
             data.VitaminA = item.VitaminA;
             data.VitaminC = item.VitaminC;
+            data.Calories = item.Calories;
             data.Created_by = item.Created_by;
             data.Created_dt = item.Created_dt;
             data.Updated_by = item.Updated_by;
