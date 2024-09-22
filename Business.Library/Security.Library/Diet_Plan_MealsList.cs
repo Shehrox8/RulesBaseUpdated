@@ -17,7 +17,7 @@ namespace Rule.Library
             IsReadOnly = false;
             try
             {
-                var item = this.Where(r => r.Id == Id).FirstOrDefault();
+                var item = this.Where(r => r.Diet_Plan_id == Id).FirstOrDefault();
                 if (item != null)
                 {
                     var index = IndexOf(item);

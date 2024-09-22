@@ -89,7 +89,7 @@ else
     public int Id { get; set; }
     [Parameter]
 
-    public int ParentId { get; set; }
+    public int ParentId { get; set; } = 0;
 
     private string saveButtonTitle = "Insert";
     private bool hasError = false;
@@ -108,7 +108,7 @@ else
         try
         {
 
-            await vmCategory.RefreshAsync(() => RuleActionCategoryListPortal.FetchAsync("Rule",false));
+            await vmCategory.RefreshAsync(() => RuleActionCategoryListPortal.FetchAsync(false));
             if (Id == 0)
             {
                 await vm.RefreshAsync(() => RuleActionCategoryEditPortal.CreateAsync());

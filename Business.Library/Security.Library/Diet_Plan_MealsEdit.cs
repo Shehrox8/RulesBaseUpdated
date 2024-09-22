@@ -425,7 +425,6 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     dal.Update(item);
                     //  TimeStamp = item.LastChanged;
                 }
-                FieldManager.UpdateChildren(Id);
             }
             catch (Exception ex)
             {

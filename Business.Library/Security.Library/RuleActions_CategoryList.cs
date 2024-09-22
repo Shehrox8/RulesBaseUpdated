@@ -61,22 +61,15 @@ namespace Rule.Library
         }
 
         [Fetch]
-        private void Fetch(string type,bool child,[Inject] IRuleActions_CategoryDal dal, [Inject] IChildDataPortal<RuleActions_CategoryInfo> childDataPortal)
+        private void Fetch(bool child,[Inject] IRuleActions_CategoryDal dal, [Inject] IChildDataPortal<RuleActions_CategoryInfo> childDataPortal)
         {
             using (LoadListMode)
             {
-                List<RuleActions_CategoryDto> categories = null ;
+             
                 // Fetch all categories
-                if (type != null && child == false)
-                {
-                     categories = dal.FetchForType(type);
-
-                }
-                else if (child == false && type == null)
-                {
-                     categories = dal.Fetch();
-                }
-                 if (child && categories != null)
+               
+                 var    categories = dal.Fetch();
+                 if (child)
                 {
                 // Build the tree structure
                 var categoryTree = BuildCategoryTree(categories, childDataPortal);

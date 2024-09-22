@@ -94,7 +94,7 @@ else
                                                             }
                                                             else
                                                             {
-                                                                <a href="RuleActionsCategoryEdit/@data.Id">
+                                                                <a href="RuleActionsCategoryEdit/@data.Id/@(data.Parent_Cat ?? 0)">
                                                                     <button class="btn btn-outline-primary btn-sm action-btns me-2" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Edit">
                                                                         <i class="fa fa-edit"></i>
                                                                     </button>
@@ -146,7 +146,7 @@ else
 
         try
         {
-            await vm.RefreshAsync(() => RuleActionCategoryListPortal.FetchAsync(null,false));
+            await vm.RefreshAsync(() => RuleActionCategoryListPortal.FetchAsync(false));
         }
         catch (Dal.DataNotFoundException ex)
         {
