@@ -63,6 +63,7 @@ namespace Rule.DalEfCore.Configuration
         public DbSet<Patient_Diet_Plan> Patient_Diet_Plan { get; set; }
         public DbSet<Patient_Diet_Plan_Meals> Patient_Diet_Plan_Meals { get; set; }
         public DbSet<Patient_Diet_Plan_Notes> Patient_Diet_Plan_Notes { get; set; }
+        public DbSet<Severity> Severity { get; set; }
 
         /* public DbSet<Organization> Organization { get; set; }
          public DbSet<OrgAdminToken> OrgAdminToken { get; set; }
@@ -998,6 +999,18 @@ namespace Rule.DalEfCore.Configuration
 
     }
 
+    public class Severity : BaseEntity
+    {
+        [Key]
+        public int Id { get; set; }
+        public string? Code { get; set; }
+        public string? Name { get; set; }
+        public string? Description { get; set; }
+        public string? Created_by { get; set; }
+        public DateTime? Created_dt { get; set; }
+        public string? Updated_by { get; set; }
+        public DateTime? Updated_dt { get; set; }
+    }
     /*  public class Organization : BaseEntity
       {
           [Key]
