@@ -330,11 +330,11 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
         }
 
         [Fetch]
-        private void Fetch(int Diet_Plan_id, int Meal_id, int Time_id, int Day_id, [Inject] IDiet_Plan_MealsDal dal/*,[Inject] IChildDataPortal<Rule_Actions> childData*/)
+        private void Fetch(int diet_Plan_id, int meal_id, int time_id, int day_id, [Inject] IDiet_Plan_MealsDal dal/*,[Inject] IChildDataPortal<Rule_Actions> childData*/)
         {
             try
             {
-                var data = dal.Fetch(Diet_Plan_id, Meal_id, Time_id, Day_id);
+                var data = dal.Fetch(diet_Plan_id, meal_id, time_id, day_id);
                 using (BypassPropertyChecks)
                 {
                     Diet_Plan_id = data.Diet_Plan_id;

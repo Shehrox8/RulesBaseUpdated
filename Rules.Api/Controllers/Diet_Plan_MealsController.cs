@@ -73,14 +73,14 @@ namespace RuleAPI.Controllers
             return Ok(obj);
         }
 
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetDietPlanMeals(int Id)
+        [HttpGet("{DietPlanId}/{MealId}/{TimeId}/{DayId}")]
+        public async Task<IActionResult> GetDietPlanMeals(int DietPlanId, int MealId, int TimeId, int DayId)
         {
-            if (Id == 0)
+            if (DietPlanId == 0 || MealId == 0 || TimeId == 0 || DayId == 0)
             {
                 return BadRequest();
             }
-            var obj = await _dataPortaEdit.FetchAsync(Id);
+            var obj = await _dataPortaEdit.FetchAsync(DietPlanId, MealId, TimeId, DayId);
             if (obj == null)
             {
                 return NotFound();
@@ -107,10 +107,10 @@ namespace RuleAPI.Controllers
             return Ok(obj);
         }
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> ModifyOrInsert(int id, [FromBody] Diet_Plan_MealsDto item)
+        [HttpPut("{DietPlanId}/{MealId}/{TimeId}/{DayId}")]
+        public async Task<IActionResult> ModifyOrInsert(int DietPlanId, int MealId, int TimeId, int DayId, [FromBody] Diet_Plan_MealsDto item)
         {
-            if (item == null || id <= 0)
+            if (item == null || DietPlanId == 0 || MealId == 0 || TimeId == 0 || DayId == 0)
             {
                 return BadRequest();
             }
@@ -119,7 +119,7 @@ namespace RuleAPI.Controllers
                 Rule.Library.Diet_Plan_MealsEdit data;
                 try
                 {
-                    data = await _dataPortaEdit.FetchAsync(id);
+                    data = await _dataPortaEdit.FetchAsync(DietPlanId, MealId, TimeId, DayId);
                 }
                 catch (Exception ex)
                 {
@@ -158,6 +158,7 @@ namespace RuleAPI.Controllers
             data.Created_by = item.Created_by;
             data.Updated_by = item.Updated_by;
             data.Updated_dt = item.Updated_dt;
+            data.Sequence_no = item.Sequence_no;
             data.Calories = item.Calories;
             data.Meal_id = item.Meal_id;
             data.Day_id = item.Day_id;
@@ -165,20 +166,20 @@ namespace RuleAPI.Controllers
             data.Diet_Plan_id = item.Diet_Plan_id;
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(int id)
+        [HttpDelete("{DietPlanId}/{MealId}/{TimeId}/{DayId}")]
+        public async Task<IActionResult> Delete(int DietPlanId, int MealId, int TimeId, int DayId)
         {
-            if (id == 0)
+            if (DietPlanId == 0 || MealId == 0 || TimeId == 0 || DayId == 0)
             {
                 return BadRequest();
             }
-            var model = _dataPortaEdit.DeleteAsync(id);
+            var model = _dataPortaEdit.DeleteAsync(DietPlanId,MealId,TimeId,DayId);
 
             if (model == null)
             {
                 return NotFound();
             }
-            return Ok(id);
+            return Ok("Successfully deleted the diet plan meal.");
         }
 
 
