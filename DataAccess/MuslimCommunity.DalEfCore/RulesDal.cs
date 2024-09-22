@@ -52,6 +52,7 @@ namespace Rule.DalEfCore
                              Select_Clause = r.Select_Clause,
                              From_Clause = r.From_Clause,
                              Join_Clause = r.Join_Clause,
+                             Severity_Id = r.Severity_Id,
 
                          };
 
@@ -86,7 +87,7 @@ namespace Rule.DalEfCore
                               Select_Clause = r.Select_Clause,
                               From_Clause = r.From_Clause,
                               Join_Clause = r.Join_Clause,
-
+                              Severity_Id = r.Severity_Id,
 
                           }).FirstOrDefault();
             if (result == null)
@@ -157,6 +158,7 @@ namespace Rule.DalEfCore
                 Select_Clause = item.Select_Clause,
                 From_Clause = item.From_Clause,
                 Join_Clause = item.Join_Clause,
+                Severity_Id = item.Severity_Id,
             };
 
             db.Rules.Add(newItem);
@@ -195,6 +197,7 @@ namespace Rule.DalEfCore
             data.Select_Clause = item.Select_Clause;
             data.Join_Clause = item.Join_Clause;
             data.From_Clause = item.From_Clause;
+            data.Severity_Id = item.Severity_Id;
             var count = db.SaveChanges();
         }
 

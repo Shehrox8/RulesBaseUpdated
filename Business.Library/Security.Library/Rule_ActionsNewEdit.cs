@@ -113,6 +113,15 @@ RegisterProperty<string?>(nameof(Actions_Note));
             get { return GetProperty(Actions_NoteProperty); }
             set { SetProperty(Actions_NoteProperty, value); }
         }
+
+        public static readonly PropertyInfo<int?> Severity_IdProperty =
+RegisterProperty<int?>(nameof(Severity_Id));
+        [Display(Name = "Severity Id")]
+        public int? Severity_Id
+        {
+            get { return GetProperty(Severity_IdProperty); }
+            set { SetProperty(Severity_IdProperty, value); }
+        }
         //public override string ToString()
         //{
         //    return Id + ": " + Table_User_Friendly_Name;
@@ -339,6 +348,7 @@ RegisterProperty<string?>(nameof(Actions_Note));
                     Updated_dt = data.Updated_dt;
                     Severity = data.Severity;
                    Actions_Note = data.Actions_Note;
+                    Severity_Id = data.Severity_Id;
                 }
             }
             catch (Exception ex)
@@ -367,6 +377,7 @@ RegisterProperty<string?>(nameof(Actions_Note));
                         Updated_dt = Updated_dt,
                         Severity = Severity,
                         Actions_Note = Actions_Note,
+                        Severity_Id=Severity_Id,
                     };
                     dal.Insert(item);
                     Rule_id = item.Rule_id;
@@ -401,6 +412,7 @@ RegisterProperty<string?>(nameof(Actions_Note));
                         Updated_dt = Updated_dt,
                         Severity = Severity,
                         Actions_Note = Actions_Note,
+                        Severity_Id = Severity_Id,
 
                         // LastChanged = this.TimeStamp
                     };

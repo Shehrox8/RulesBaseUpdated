@@ -182,6 +182,14 @@ RegisterProperty<int>(c => c.Email);
             private set { LoadProperty(Updated_dtProperty, value); }
         }
 
+        public static readonly PropertyInfo<int?> Severity_IdProperty =
+RegisterProperty<int?>(nameof(Severity_Id));
+        [Display(Name = "Severity Id")]
+        public int? Severity_Id
+        {
+            get { return GetProperty(Severity_IdProperty); }
+            private set { LoadProperty(Severity_IdProperty, value); }
+        }
         //        public static readonly PropertyInfo<List<Rule_ActionsDto>> NotesProperty =
         //RegisterProperty<List<Rule_ActionsDto>>(nameof(Notes));
         //        public List<Rule_ActionsDto> Notes
@@ -229,6 +237,7 @@ RegisterProperty<string?>(nameof(Severity));
             Join_Clause = item.Join_Clause;
             Select_Clause = item.Select_Clause;
             From_Clause = item.From_Clause;
+            Severity_Id = item.Severity_Id;
         }
     }
 }

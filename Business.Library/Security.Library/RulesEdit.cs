@@ -76,7 +76,14 @@ RegisterProperty<string?>(nameof(Severity));
             get { return GetProperty(SeverityProperty); }
             set { SetProperty(SeverityProperty, value); }
         }
-
+        public static readonly PropertyInfo<int?> Severity_IdProperty =
+RegisterProperty<int?>(nameof(Severity_Id));
+        [Display(Name = "Severity Id")]
+        public int? Severity_Id
+        {
+            get { return GetProperty(Severity_IdProperty); }
+            set { SetProperty(Severity_IdProperty, value); }
+        }
         public static readonly PropertyInfo<string?> OperatorProperty =
           RegisterProperty<string?>(nameof(Operator));
         [Display(Name = "Operator")]
@@ -463,6 +470,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     Join_Clause = data.Join_Clause;
                     From_Clause = data.From_Clause;
                     Severity = data.Severity;
+                    Severity_Id = data.Severity_Id;
                     //  Notes = childData.FetchChild(Id);
                 }
             }
@@ -503,6 +511,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Join_Clause = Join_Clause,
                         From_Clause = From_Clause,
                         Severity = Severity,
+                        Severity_Id=Severity_Id,
                     };
                     dal.Insert(item);
                     Id = item.Id;
@@ -547,6 +556,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Join_Clause = Join_Clause,
                         From_Clause = From_Clause,
                         Severity = Severity,
+                        Severity_Id = Severity_Id,
                         // LastChanged = this.TimeStamp
                     };
                     dal.Update(item);

@@ -39,6 +39,7 @@ namespace Rule.DalEfCore
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
                              Severity = r.Severity,
+                             Severity_Id = r.Severity_Id,
 
                          };
             return result.ToList();
@@ -61,6 +62,7 @@ namespace Rule.DalEfCore
                               Updated_by = r.Updated_by,
                               Updated_dt = r.Updated_dt,
                               Severity = r.Severity,
+                              Severity_Id = r.Severity_Id,
 
                           }).FirstOrDefault();
             if (result == null)
@@ -84,6 +86,7 @@ namespace Rule.DalEfCore
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
                              Severity=r.Severity,
+                             Severity_Id = r.Severity_Id,
                          };
             return result.ToList();
         }
@@ -104,6 +107,7 @@ namespace Rule.DalEfCore
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
                              Severity = r.Severity,
+                             Severity_Id = r.Severity_Id,
                          };
             return result.ToList();
         }
@@ -122,7 +126,8 @@ namespace Rule.DalEfCore
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
-                             Severity = r.Severity
+                             Severity = r.Severity,
+                             Severity_Id = r.Severity_Id,
                          };
             return result.ToList();
         }
@@ -141,7 +146,8 @@ namespace Rule.DalEfCore
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
-                             Severity = r.Severity
+                             Severity = r.Severity,
+                             Severity_Id = r.Severity_Id,
                          };
             return result.ToList();
         }
@@ -160,7 +166,8 @@ namespace Rule.DalEfCore
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
-                             Severity = r.Severity
+                             Severity = r.Severity,
+                             Severity_Id = r.Severity_Id,
 
 
                          };
@@ -189,6 +196,7 @@ namespace Rule.DalEfCore
                 Updated_by = item.Updated_by,
                 Updated_dt = item.Updated_dt,
                 Severity = item.Severity,
+                Severity_Id = item.Severity_Id,
             };
 
             db.Rule_ActionsNew.Add(newItem);
@@ -216,6 +224,7 @@ namespace Rule.DalEfCore
             data.Updated_by = item.Updated_by;
             data.Updated_dt = item.Updated_dt;
             data.Severity = item.Severity;
+            data.Severity_Id = item.Severity_Id;
 
             var count = db.SaveChanges();
         }

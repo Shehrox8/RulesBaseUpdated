@@ -19,6 +19,9 @@
 @inject Csla.Blazor.ViewModel<Rule_ActionsNewList> vmRuleActionsList
 @inject Csla.IDataPortal<Rule_ActionsNewList> ruleActionsListPortal
 
+@inject Csla.Blazor.ViewModel<SeverityList> vmSeverity
+@inject Csla.IDataPortal<SeverityList> SeverityListPortal
+
 @if(vm.Model != null)
 {
     
@@ -64,10 +67,12 @@
                             <div class="d-flex align-items-end"> *@
 
                             <NumberInputWithLabel Col_Nos="col mb-3" ShowCount="true" Alert="false" Property="vmRuleActionsEdit.GetPropertyInfo(()=> vmRuleActionsEdit.Model.Sequence_no)" />
-                            <SelectWithLabel Alert="false" Col_Nos="col mb-3 " Placeholder="~ Select ~" Property="vmRuleActionsEdit.GetPropertyInfo(() => vmRuleActionsEdit.Model.Severity)">
-                                <option value="Emergency">Emergency</option>
-                                <option value="Medium Emergency">Medium Emergency</option>
-                                <option value="Normal">Normal</option>
+                            <SelectWithLabel Alert=true Col_Nos="mb-2" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vmRuleActionsEdit.Model.Severity_Id)">
+                                <option value="" disabled selected>~ Select ~</option>
+                                @foreach (var field in vmSeverity.Model)
+                                {
+                                    <option value="@field.Id">@field.Name</option>
+                                }
                             </SelectWithLabel>
                             <button type="submit" class="btn btn-radius-2 btn-sm btn-primary float-right mb-3" style="height:2.35rem;" @onclick="SubmitForm" disabled="@(!vmRuleActionsEdit.Model.IsSavable)">Insert</button>
                         </div>
@@ -92,7 +97,7 @@
                                 </Template>
                             </GridColumn>
                             <GridColumn Field=@nameof(Rule_ActionsNewInfo.Sequence_no) HeaderText="Seq. No" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
-                            <GridColumn Field=@nameof(Rule_ActionsNewInfo.Severity) HeaderText="Severity" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                            <GridColumn Field=@nameof(Rule_ActionsNewInfo.Severity_Id) HeaderText="Severity" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
 
                             <GridColumn HeaderText="Action" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
                                 <Template Context="fee">
@@ -154,8 +159,9 @@
     private int SelectedActionId = 0;
     protected override async Task OnParametersSetAsync()
     {
+        await vmSeverity.RefreshAsync(() => SeverityListPortal.FetchAsync());
         await vm.RefreshAsync(() => ActionTakersPortal.FetchAsync());
-        await vmActionsCatList.RefreshAsync(() => actionscatListPortal.FetchAsync("Rule",false));
+        await vmActionsCatList.RefreshAsync(() => actionscatListPortal.FetchAsync(false));
         await vmRuleActionsEdit.RefreshAsync(() => ruleActionsEditPortal.CreateAsync());
     }
     private async void ToggleExpand(int itemId,string name)

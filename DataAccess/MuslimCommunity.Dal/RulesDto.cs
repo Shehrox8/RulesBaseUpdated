@@ -23,6 +23,7 @@ namespace Rule.Dal
         public string? From_Clause { get; set; }
         public string? Join_Clause { get; set; }
         public string? Severity { get; set; }
+        public int? Severity_Id { get; set; }
         public int Sms { get; set; }
         public int Email { get; set; }
         public int Active { get; set; }

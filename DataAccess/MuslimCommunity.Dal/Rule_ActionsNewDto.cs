@@ -18,5 +18,6 @@ namespace Rule.Dal
         public string? Updated_by { get; set; }
         public DateTime? Updated_dt { get; set; }
         public string? Severity { get; set; }
+        public int? Severity_Id { get; set; }
     }
 }

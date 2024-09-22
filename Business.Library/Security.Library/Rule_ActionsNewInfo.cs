@@ -93,7 +93,14 @@ RegisterProperty<string?>(c => c.Severity);
             get { return GetProperty(SeverityProperty); }
             private set { LoadProperty(SeverityProperty, value); }
         }
-
+        public static readonly PropertyInfo<int?> Severity_IdProperty =
+RegisterProperty<int?>(nameof(Severity_Id));
+        [Display(Name = "Severity Id")]
+        public int? Severity_Id
+        {
+            get { return GetProperty(Severity_IdProperty); }
+            private set { LoadProperty(Severity_IdProperty, value); }
+        }
         public override string ToString()
         {
             return Rule_id + ", " + Actions_id + ", " + ActionTaker_id + ", ";
@@ -113,6 +120,7 @@ RegisterProperty<string?>(c => c.Severity);
             Updated_dt = item.Updated_dt;
             Severity = item.Severity;
             Action_Name = item.Actions_Note;
+            Severity_Id = item.Severity_Id;
         }
     }
 }

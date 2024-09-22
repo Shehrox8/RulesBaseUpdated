@@ -1980,6 +1980,9 @@
     <Content Update="Pages\DietPlan.razor">
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </Content>
+    <Content Update="Pages\SeverityEditF.razor">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
     <Content Update="Pages\RuleActionsList.razor">
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </Content>

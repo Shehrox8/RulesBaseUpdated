@@ -14,6 +14,8 @@
 @inject Csla.Blazor.ViewModel<OperatorsList> vmOperator
 @inject Csla.IDataPortal<OperatorsList> OperatorListPortal
 
+@inject Csla.Blazor.ViewModel<SeverityList> vmSeverity
+@inject Csla.IDataPortal<SeverityList> SeverityListPortal
 @inject NavigationManager NavigationManager
 
 <p class="text-danger">@vm.ViewModelErrorText</p>
@@ -121,10 +123,12 @@ else
                                             <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Active)" />
                                         }
                                     </div>
-                                    <SelectWithLabel Alert=true Col_Nos="mb-2" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Severity)">
-                                        <option value="Emergency">Emergency</option>
-                                        <option value="Medium Emergency">Medium Emergency</option>
-                                        <option value="Nomal Emergency">Nomal Emergency</option>
+                                    <SelectWithLabel Alert=true Col_Nos="mb-2" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Severity_Id)">
+                                        <option value="" disabled selected>~ Select ~</option>
+                                        @foreach (var field in vmSeverity.Model)
+                                        {
+                                            <option value="@field.Id">@field.Name</option>
+                                        }
                                     </SelectWithLabel>
                                 </div>
 
@@ -395,7 +399,9 @@ else
     {
         try
         {
+
             await vmModule.RefreshAsync(() => ModuleListPortal.FetchAsync());
+            await vmSeverity.RefreshAsync(() => SeverityListPortal.FetchAsync());
             if (vmModule.Model.Any())
             {
                 ModuleSelected = vmModule.Model.First().Table_Name;

@@ -628,6 +628,7 @@ namespace Rule.DalEfCore.Configuration
         public string? From_Clause { get; set; }
         public string? Join_Clause { get; set; }
         public string? Severity { get; set; }
+        public int? Severity_Id { get; set; }
         public int Sms { get; set; }
         public int Email { get; set; }
         public int Active { get; set; }
@@ -753,6 +754,7 @@ namespace Rule.DalEfCore.Configuration
         public string? Updated_by { get; set; }
         public DateTime? Updated_dt { get; set; }
         public string? Severity { get; set; }
+        public int? Severity_Id { get; set; }
     }
     public class RuleActions_Category
     {
@@ -999,7 +1001,7 @@ namespace Rule.DalEfCore.Configuration
 
     }
 
-    public class Severity : BaseEntity
+    public class Severity 
     {
         [Key]
         public int Id { get; set; }
