@@ -89,6 +89,26 @@ namespace Rule.DalEfCore
             return result.ToList();
         }
 
+        public List<Patient_Diet_Plan_NotesDto> FetchForPatientDietPlanIdByDate(int Patient_Diet_Plan_Id, DateTime? date)
+        {
+            var result = from r in db.Patient_Diet_Plan_Notes
+                         where r.Patient_Diet_Plan_Id == Patient_Diet_Plan_Id && r.Date == date
+                         select new Patient_Diet_Plan_NotesDto
+                         {
+                             Id = r.Id,
+                             Patient_Diet_Plan_Id = r.Patient_Diet_Plan_Id,
+                             Date = r.Date,
+                             Notes = r.Notes,
+                             Created_by = r.Created_by,
+                             Created_dt = r.Created_dt,
+                             Updated_by = r.Updated_by,
+                             Updated_dt = r.Updated_dt
+
+
+                         };
+            return result.ToList();
+        }
+
 
 
         public bool Exists(int Id)

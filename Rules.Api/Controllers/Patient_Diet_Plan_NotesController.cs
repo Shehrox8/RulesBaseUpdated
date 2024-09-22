@@ -88,6 +88,36 @@ namespace RuleAPI.Controllers
             return Ok(obj);
         }
 
+        [HttpGet("GetByPatientDietPlanId/{patientdietplan_id}")]
+        public async Task<IActionResult> GetByPatientDietPlanId(int patientdietplan_id)
+        {
+            if (patientdietplan_id == 0)
+            {
+                return BadRequest();
+            }
+            var obj = await _dataPortalList.FetchAsync(patientdietplan_id, null);
+            if (obj == null)
+            {
+                return NotFound();
+            }
+            return Ok(obj);
+        }
+
+        [HttpGet("GetByPatientDietPlanIdByDate/{patientdietplan_id}/{date}")]
+        public async Task<IActionResult> GetByPatientDietPlanIdByDate(int patientdietplan_id, DateTime? date)
+        {
+            if (patientdietplan_id == 0 && date != null)
+            {
+                return BadRequest();
+            }
+            var obj = await _dataPortalList.FetchAsync(patientdietplan_id, date);
+            if (obj == null)
+            {
+                return NotFound();
+            }
+            return Ok(obj);
+        }
+
         [HttpPut("{id}")]
         public async Task<IActionResult> ModifyOrInsert(int id, [FromBody] Patient_Diet_Plan_NotesDto item)
         {

@@ -55,19 +55,21 @@ namespace Rule.Library
         [Fetch]
         private void Fetch([Inject] IPatient_Diet_Plan_NotesDal dal, [Inject] IChildDataPortal<Patient_Diet_Plan_NotesInfo> childDataPortal)
         {
-            Fetch(0, dal, childDataPortal);
+            Fetch(0,null, dal, childDataPortal);
         }
 
         [Fetch]
-        private void Fetch(int PatientDietPlanId, [Inject] IPatient_Diet_Plan_NotesDal dal,
+        private void Fetch(int PatientDietPlanId,DateTime? date, [Inject] IPatient_Diet_Plan_NotesDal dal,
             [Inject] IChildDataPortal<Patient_Diet_Plan_NotesInfo> childDataPortal)
         {
             using (LoadListMode)
             {
                 List<Patient_Diet_Plan_NotesDto> list = null;
                 //    if (name == null)
-                if (PatientDietPlanId > 0)
+                if (PatientDietPlanId > 0 && date == null)
                     list = dal.FetchForPatientDietPlanId(PatientDietPlanId);
+                else if(PatientDietPlanId > 0 && date != null)
+                    list = dal.FetchForPatientDietPlanIdByDate(PatientDietPlanId,date);
                 else
                     list = dal.Fetch();
                 foreach (var item in list)
