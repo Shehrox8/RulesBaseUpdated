@@ -65,9 +65,18 @@ namespace Rule.Library
         {
             using (LoadListMode)
             {
+                List<RuleActions_CategoryDto> categories = null ;
                 // Fetch all categories
-                var categories = dal.FetchForType(type);
-                if (child)
+                if (type != null && child == false)
+                {
+                     categories = dal.FetchForType(type);
+
+                }
+                else if (child == false && type == null)
+                {
+                     categories = dal.Fetch();
+                }
+                 if (child && categories != null)
                 {
                 // Build the tree structure
                 var categoryTree = BuildCategoryTree(categories, childDataPortal);

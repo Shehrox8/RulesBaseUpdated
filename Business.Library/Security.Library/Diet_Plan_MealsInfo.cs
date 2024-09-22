@@ -9,14 +9,6 @@ namespace Rule.Library
     public class Diet_Plan_MealsInfo : ReadOnlyBase<Diet_Plan_MealsInfo>
     {
 
-        public static readonly PropertyInfo<int> IdProperty = RegisterProperty<int>(c => c.Id);
-        [Display(Name = "Id")]
-        public int Id
-        {
-            get { return GetProperty(IdProperty); }
-            private set { LoadProperty(IdProperty, value); }
-        }
-
         public static readonly PropertyInfo<int> Diet_Plan_idProperty = RegisterProperty<int>(c => c.Diet_Plan_id);
         [Display(Name = "Diet_Plan_id")]
         public int Diet_Plan_id

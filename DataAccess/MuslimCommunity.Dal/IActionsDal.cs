@@ -10,7 +10,7 @@ namespace Rule.Dal
         List<ActionsDto> Fetch();
         ActionsDto Fetch(int id);
 
-        List<ActionsDto> FetchForRule(int Category_id);
+        List<ActionsDto> FetchForCategory(int Category_id);
         List<ActionsDto> FetchForActionTaker(string ActionTakerName);
         List<ActionsDto> FetchForActionTakerAndCategory(string ActionTakerName,int categoryId);
 

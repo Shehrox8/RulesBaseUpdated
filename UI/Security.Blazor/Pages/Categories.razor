@@ -5,17 +5,17 @@
 <div class="row" style="min-height: 88svh;">
     <div class="col-md-3" style="max-height: 88svh; padding-top: 1rem; overflow-y: scroll;">
         <div class="d-flex justify-content-between">
-        <h4 class="topbar-title ps-3">Categories</h4>
-            <a href="/RuleActionsCategoryEdit" style="text-decoration: none; margin-left: 10px;">
+            <h4 class="topbar-title ps-3">Categories</h4>
+          @*   <a href="/RuleActionsCategoryEdit" style="text-decoration: none; margin-left: 10px;">
                 <button class="btn filterbtn-outline btn-sm" style="border-radius:8px" data-toggle="tooltip" data-placement="top"
                         title="Add New Category">
                     <i class="fa fa-plus"> </i>
                 </button>
-            </a>
+            </a> *@
         </div>
         <ul class="Category-List">
-            <li class="@(SelectedCategory == 0 ? "selected-category" : "")">
-                <span @onclick="() => SelectCategory(0)">
+            <li >
+                <span class="@(SelectedCategory == 0 ? "selected-category" : "")" @onclick="() => SelectCategory(0)">
                     <i class="fa fa-file"></i>
                     All Actions
                 </span>
@@ -44,3 +44,4 @@
         StateHasChanged();
     }
 }
+

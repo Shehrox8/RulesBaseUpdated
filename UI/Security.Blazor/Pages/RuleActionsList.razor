@@ -64,40 +64,41 @@ else
                                         <GridColumn Field=@nameof(Rule_ActionsNewInfo.Severity) HeaderText="Severity" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
                                     
                                         <GridColumn HeaderText="Action" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
-                                            <Template Context="fee">
-                                                @{
-                                                    var data = fee as Rule_ActionsNewInfo;
-                                                    if (data != null)
-                                                    {
-                                                        <div>
+                                        <Template Context="fee">
+                                            @{
+                                                var data = fee as Rule_ActionsNewInfo;
+                                                if (data != null)
+                                                {
+                                                    <div>
 
-                                                            @if (data.Rule_id == itemRuleIdSelectedForDeletion)
-                                                            {
-                                                                <a href="javascript: void(0);" @onclick="() => Delete(data.Rule_id,data.Actions_id,data.ActionTaker_id)">
-                                                                    <button class="btn btn-outline-warning btn-sm mr-1 action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Confirm Delete">
-                                                                        <i class="fa fa-check"></i>
-                                                                    </button>
-                                                                </a>
+                                                        @if (data.Rule_id == itemRuleIdSelectedForDeletion && data.Actions_id == SelectedActionId)
+                                                        {
+                                                            <!-- Show Confirm and Cancel buttons only for the selected item -->
+                                                            <a href="javascript: void(0);" @onclick="() => Delete(data.Rule_id, data.Actions_id, data.ActionTaker_id)">
+                                                                <button class="btn btn-outline-warning btn-sm mr-1 action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Confirm Delete">
+                                                                    <i class="fa fa-check"></i>
+                                                                </button>
+                                                            </a>
 
-                                                                <a href="javascript: void(0);" @onclick="() => itemRuleIdSelectedForDeletion = 0">
-                                                                    <button class="btn btn-outline-success btn-sm action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Cancel">
-                                                                        <i class="fa fa-times"></i>
-                                                                    </button>
-                                                                </a>
-                                                            }
-                                                            else
-                                                            {
-                                                                <a href="javascript: void(0);" @onclick="() => SelectForDelete(data.Rule_id)">
-                                                                    <button class="btn btn-outline-danger btn-sm action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Delete">
-                                                                        <i class="fa fa-trash"></i>
-                                                                    </button>
-                                                                </a>
-
-                                                            }
-                                                        </div>
-                                                    }
+                                                            <a href="javascript: void(0);" @onclick="() => CancelDelete()">
+                                                                <button class="btn btn-outline-success btn-sm action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Cancel">
+                                                                    <i class="fa fa-times"></i>
+                                                                </button>
+                                                            </a>
+                                                        }
+                                                        else
+                                                        {
+                                                            <!-- Show Delete button for all other items -->
+                                                            <a href="javascript: void(0);" @onclick="() => SelectForDelete(data.Rule_id,data.Actions_id)">
+                                                                <button class="btn btn-outline-danger btn-sm action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Delete">
+                                                                    <i class="fa fa-trash"></i>
+                                                                </button>
+                                                            </a>
+                                                        }
+                                                    </div>
                                                 }
-                                            </Template>
+                                            }
+                                        </Template>
                                         </GridColumn>
 
                                     </GridColumns>
@@ -134,6 +135,7 @@ else
     private bool hasError = false;
     private string errorType = "warning";
     private string errorMessage = "";
+    private int SelectedActionId = 0;
 
     protected override async Task OnParametersSetAsync()
     {
@@ -142,12 +144,24 @@ else
         {
             if (Rule_Id == 0 && Action_Taker_Id == 0)
             {
-            await vm.RefreshAsync(() => ruleActionsListPortal.FetchAsync());
+                await vm.RefreshAsync(() => ruleActionsListPortal.FetchAsync());
+            }
+            else if (Rule_Id != 0 && Action_Taker_Id == 0)
+            {
+                // Fetch only by Rule_Id
+                await vm.RefreshAsync(() => ruleActionsListPortal.FetchAsync(Rule_Id, 0, 0));
+            }
+            else if (Rule_Id == 0 && Action_Taker_Id != 0)
+            {
+                // Fetch only by Action_Taker_Id
+                await vm.RefreshAsync(() => ruleActionsListPortal.FetchAsync(0, 0, Action_Taker_Id));
             }
             else
             {
+                // Fetch by both Rule_Id and Action_Taker_Id
                 await vm.RefreshAsync(() => ruleActionsListPortal.FetchAsync(Rule_Id, 0, Action_Taker_Id));
             }
+
         }
         catch (Dal.DataNotFoundException ex)
         {
@@ -164,11 +178,17 @@ else
         }
     }
 
-    private void SelectForDelete(int p_Id)
+    private void SelectForDelete(int p_Id,int a_Id)
     {
         itemRuleIdSelectedForDeletion = p_Id;
+        SelectedActionId = a_Id;
     }
 
+    private void CancelDelete()
+    {
+        itemRuleIdSelectedForDeletion = 0;
+        SelectedActionId = 0;
+    }
     private async void Delete(int Rule_Id,int action_Id,int Action_Taker_Id)
     {
 

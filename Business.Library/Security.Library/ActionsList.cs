@@ -80,7 +80,7 @@ namespace Rule.Library
                 List<ActionsDto> list = null;
                 if (Category_id >= 1 && Action_Taker_name == null)
                 {
-                    list = dal.FetchForRule(Category_id);
+                    list = dal.FetchForCategory(Category_id);
                     l = list;
                 }
                 else if(Action_Taker_name != null && Category_id == 0)

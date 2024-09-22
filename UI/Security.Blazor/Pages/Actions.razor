@@ -34,6 +34,9 @@ else
     <option disabled value="" selected>~ Select ~</option>
     @if (vmActionTaker.Model != null)
     {
+                        <option value="All">
+                            Show All
+                        </option>
         @foreach (var action in vmActionTaker.Model)
         {
                             <option value="@action.Name">
@@ -215,13 +218,28 @@ else
     {
 
         actionTakerName = args.Value.ToString();
+
         if (Id == 0)
         {
-            await vm.RefreshAsync(() => ActionsListPortal.FetchAsync(0, actionTakerName));
+            if (actionTakerName == "All")
+            {
+                await vm.RefreshAsync(() => ActionsListPortal.FetchAsync(Id, null));
+            }
+            else
+            {
+                await vm.RefreshAsync(() => ActionsListPortal.FetchAsync(0, actionTakerName));
+            }
         }
         else
         {
-            await vm.RefreshAsync(() => ActionsListPortal.FetchAsync(Id, actionTakerName));
+            if (actionTakerName == "All")
+            {
+                await vm.RefreshAsync(() => ActionsListPortal.FetchAsync(Id, null));
+            }
+            else
+            {
+                await vm.RefreshAsync(() => ActionsListPortal.FetchAsync(Id, actionTakerName));
+            }
         }
         StateHasChanged();
 

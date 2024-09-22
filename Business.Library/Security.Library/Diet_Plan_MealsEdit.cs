@@ -30,14 +30,6 @@ namespace Rule.Library
             set { SetProperty(TimeStampProperty, value); }
         }
 
-        public static readonly PropertyInfo<int> IdProperty = RegisterProperty<int>(c => c.Id);
-        [Display(Name = " Id")]
-        public int Id
-        {
-            get { return GetProperty(IdProperty); }
-            private set { SetProperty(IdProperty, value); }
-        }
-
         public static readonly PropertyInfo<int> Diet_Plan_idProperty =
 RegisterProperty<int>(nameof(Diet_Plan_id));
         [Display(Name = "Diet_Plan_id")]

@@ -78,7 +78,7 @@ namespace Rule.DalEfCore
             return result;
         }
 
-        public List<ActionsDto> FetchForRule(int Category_id)
+        public List<ActionsDto> FetchForCategory(int Category_id)
         {
             var result = from r in db.Actions
                          join c in db.RuleActions_Category on r.Category_id equals c.Id
