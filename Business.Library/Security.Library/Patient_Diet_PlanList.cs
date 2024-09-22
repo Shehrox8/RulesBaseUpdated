@@ -88,9 +88,9 @@ namespace Rule.Library
 
                 foreach (var item in list)
                 {
-                    Patient_Diet_Plan_MealsList.Factory o = new Patient_Diet_Plan_MealsList.Factory(childDataPortalMealsList);
-                    List<Patient_Diet_Plan_MealsDto> list2 = o.GetPatient_Diet_Plan_MealsListForPatient(item.Id);
-                    item.Patient_Diet_Plan_Meals = list2;
+                    //Patient_Diet_Plan_MealsList.Factory o = new Patient_Diet_Plan_MealsList.Factory(childDataPortalMealsList);
+                    //List<Patient_Diet_Plan_MealsDto> list2 = o.GetPatient_Diet_Plan_MealsListForPatient(item.Id);
+                    //item.Patient_Diet_Plan_Meals = list2;
                     Add(childDataPortal.FetchChild(item));
                 }
                    
