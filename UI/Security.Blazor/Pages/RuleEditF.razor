@@ -123,13 +123,13 @@ else
                                             <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Active)" />
                                         }
                                     </div>
-                                    <SelectWithLabel Alert=true Col_Nos="mb-2" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Severity_Id)">
-                                        <option value="" disabled selected>~ Select ~</option>
+                                    <SelectIntWithLabel Alert=true Col_Nos="mb-2" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Severity_Id)">
+                                       
                                         @foreach (var field in vmSeverity.Model)
                                         {
                                             <option value="@field.Id">@field.Name</option>
                                         }
-                                    </SelectWithLabel>
+                                    </SelectIntWithLabel>
                                 </div>
 
                                 <div class="form-group row">
