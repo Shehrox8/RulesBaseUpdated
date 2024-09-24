@@ -54,65 +54,9 @@ namespace RuleAPI.Controllers
             }
         }
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> ModifyOrInsert(int id, [FromBody] Patient_Diet_PlanDto item)
-        {
-            if (item == null || id <= 0)
-            {
-                return BadRequest();
-            }
-            else
-            {
-                Rule.Library.Patient_Diet_PlanEdit data;
-                try
-                {
-                    data = await _dataPortalEdit.FetchAsync(id);
-                }
-                catch (Exception ex)
-                {
-                    // Console.WriteLine(ex.Message);
-                    data = null;
-                }
-                if (data != null)
-                {
-                    AssignValues(item, data);
-                    var obj = await data.SaveAsync();
+       
 
-                    if (obj == null)
-                    {
-                        return NotFound();
-                    }
-                    else
-                        return Ok(obj);
-                }
-                else
-                {
-                    var dataNew = await _dataPortalEdit.CreateAsync();
-                    AssignValues(item, dataNew);
-                    var obj = await dataNew.SaveAsync();
-
-                    if (obj == null)
-                    {
-                        return NotFound();
-                    }
-                    else
-                        return Ok(obj);
-                }
-            }
-        }
-
-        private static void AssignValues(Patient_Diet_PlanDto item, Patient_Diet_PlanEdit data)
-        {
-            data.Patient_id = item.Patient_id;
-            data.Provider_id = item.Provider_id;
-            data.Diet_Plan_id = item.Diet_Plan_id;
-            data.Start_Date = item.Start_Date;
-            data.End_Date = item.End_Date;
-            data.Updated_by = item.Updated_by;
-            data.Updated_dt = item.Updated_dt;
-            data.Active = item.Active;
-            data.Deleted = item.Deleted;
-        }
+       
 
         [HttpGet("{Id}")]
         public async Task<IActionResult> GetDietPlan(int Id)
