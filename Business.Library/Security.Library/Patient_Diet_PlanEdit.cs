@@ -85,12 +85,12 @@ RegisterProperty<DateTime?>(nameof(End_Date));
             get { return GetProperty(DeletedProperty); }
             set { SetProperty(DeletedProperty, value); }
         }
-        public static readonly PropertyInfo<bool> AciveProperty = RegisterProperty<bool>(c => c.Acive);
-        [Display(Name = "Acive")]
-        public bool Acive
+        public static readonly PropertyInfo<bool> ActiveProperty = RegisterProperty<bool>(c => c.Active);
+        [Display(Name = "Active")]
+        public bool Active
         {
-            get { return GetProperty(AciveProperty); }
-            set { SetProperty(AciveProperty, value); }
+            get { return GetProperty(ActiveProperty); }
+            set { SetProperty(ActiveProperty, value); }
         }
 
         public static readonly PropertyInfo<string?> Diet_NameProperty =
@@ -146,13 +146,13 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             set { SetProperty(Updated_dtProperty, value); }
         }
 
-        public static readonly PropertyInfo<Patient_Diet_PlanMeals> Patient_Diet_PlanMealsProperty =
-RegisterProperty<Patient_Diet_PlanMeals>(nameof(Patient_Diet_PlanMeals));
-        [Display(Name = "Patient_Diet_PlanMeals")]
-        public Patient_Diet_PlanMeals Patient_Diet_PlanMeals
+        public static readonly PropertyInfo<Patient_Diet_PlanMeals> Patient_Diet_Plan_MealsProperty =
+RegisterProperty<Patient_Diet_PlanMeals>(nameof(Patient_Diet_Plan_Meals));
+        [Display(Name = "Patient_Diet_Plan_Meals")]
+        public Patient_Diet_PlanMeals Patient_Diet_Plan_Meals
         {
-            get { return GetProperty(Patient_Diet_PlanMealsProperty); }
-            set { SetProperty(Patient_Diet_PlanMealsProperty, value); }
+            get { return GetProperty(Patient_Diet_Plan_MealsProperty); }
+            set { SetProperty(Patient_Diet_Plan_MealsProperty, value); }
         }
 
 
@@ -383,12 +383,12 @@ RegisterProperty<Patient_Diet_PlanMeals>(nameof(Patient_Diet_PlanMeals));
                         Start_Date = data.Start_Date;
                         End_Date = data.End_Date;
                         Deleted = data.Deleted;
-                        Acive = data.Active;
+                        Active = data.Active;
                         Created_by = data.Created_by;
                         Created_dt = data.Created_dt;
                         Updated_by = data.Updated_by;
                         Updated_dt = data.Updated_dt;
-                        Patient_Diet_PlanMeals = childdatapatient.FetchChild(id);
+                        Patient_Diet_Plan_Meals = childdatapatient.FetchChild(id);
 
                     }
                 }
@@ -408,14 +408,14 @@ RegisterProperty<Patient_Diet_PlanMeals>(nameof(Patient_Diet_PlanMeals));
                             Start_Date = data.Start_Date;
                             End_Date = data.End_Date;
                             Deleted = data.Deleted;
-                            Acive = data.Active;
+                            Active = data.Active;
                             Diet_Name = data.Diet_Name;
                             Diet_Description = data.Diet_Description;
                             Created_by = data.Created_by;
                             Created_dt = data.Created_dt;
                             Updated_by = data.Updated_by;
                             Updated_dt = data.Updated_dt;
-                            Patient_Diet_PlanMeals = childdatapatient.FetchChild(Id);
+                            Patient_Diet_Plan_Meals = childdatapatient.FetchChild(Id);
 
                         }
 
@@ -451,7 +451,7 @@ RegisterProperty<Patient_Diet_PlanMeals>(nameof(Patient_Diet_PlanMeals));
                         Start_Date = Start_Date,
                         End_Date = End_Date,
                         Deleted = Deleted,
-                        Active = Acive,
+                        Active = Active,
                         Created_by = Created_by,
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,
@@ -487,7 +487,7 @@ RegisterProperty<Patient_Diet_PlanMeals>(nameof(Patient_Diet_PlanMeals));
                         Start_Date = Start_Date,
                         End_Date = End_Date,
                         Deleted = Deleted,
-                        Active = Acive,
+                        Active = Active,
                         Created_by = Created_by,
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,
