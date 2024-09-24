@@ -72,16 +72,13 @@ namespace Rule.Library
                 //    if (Name == null)
                 if (Patient_id != 0 &&  Provider_id == 0 && Diet_Plan_id == 0) 
                     list = dal.FetchForPatient(Patient_id);
-
                 else if (Patient_id == 0 && Provider_id != 0 && Diet_Plan_id == 0)
                     list = dal.FetchForProvider(Provider_id);
-
                 else if (Patient_id == 0 && Provider_id == 0 && Diet_Plan_id != 0)
                     list = dal.FetchForDietPlan(Diet_Plan_id);
-
-
                 else if (Patient_id != 0 && Diet_Plan_id != 0)
                     list = dal.FetchForPatientDietPlan(Patient_id, Diet_Plan_id);
+              
 
                 else
                     list = dal.Fetch();
@@ -97,5 +94,32 @@ namespace Rule.Library
             }
         }
 
+        [Fetch]
+        private void Fetch(int Patient_id, bool history, [Inject] IPatient_Diet_PlanDal dal,
+           [Inject] IChildDataPortal<Patient_Diet_PlanInfo> childDataPortal,
+           [Inject] IDataPortal<Patient_Diet_Plan_MealsList> childDataPortalMealsList)
+        {
+
+            using (LoadListMode)
+            {
+                List<Patient_Diet_PlanDto> list = null;
+                //    if (Name == null)
+              
+                 if (Patient_id != 0 && history)
+                    list = dal.FetchForPatientHistoricEdit(Patient_id);
+
+                else
+                    list = dal.Fetch();
+
+                foreach (var item in list)
+                {
+                    Patient_Diet_Plan_MealsList.Factory o = new Patient_Diet_Plan_MealsList.Factory(childDataPortalMealsList);
+                    List<Patient_Diet_Plan_MealsDto> list2 = o.GetPatient_Diet_Plan_MealsListForPatient(item.Id);
+                    item.Patient_Diet_Plan_Meals = list2;
+                    Add(childDataPortal.FetchChild(item));
+                }
+
+            }
+        }
     }
 }

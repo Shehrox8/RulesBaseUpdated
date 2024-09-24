@@ -370,7 +370,7 @@ RegisterProperty<Patient_Diet_PlanMeals>(nameof(Patient_Diet_PlanMeals));
         {
             try
             {
-                Patient_Diet_PlanDto data = null;
+                 Patient_Diet_PlanDto data = null;
                 if (id != 0)
                 {
                     data = dal.Fetch(id);
@@ -388,7 +388,7 @@ RegisterProperty<Patient_Diet_PlanMeals>(nameof(Patient_Diet_PlanMeals));
                         Created_dt = data.Created_dt;
                         Updated_by = data.Updated_by;
                         Updated_dt = data.Updated_dt;
-                        //Patient_Diet_PlanMeals = childdatapatient.FetchChild(id);
+                        Patient_Diet_PlanMeals = childdatapatient.FetchChild(id);
 
                     }
                 }
@@ -421,36 +421,8 @@ RegisterProperty<Patient_Diet_PlanMeals>(nameof(Patient_Diet_PlanMeals));
 
                     }
                 }
-                else if (patient_Id > 0 && isCurrent == false)
-                {
-                    data = dal.FetchForPatientHistoricEdit(patient_Id);
-                    if (data != null)
-                    {
-
-
-                        using (BypassPropertyChecks)
-                        {
-                            Id = data.Id;
-                            Patient_id = data.Patient_id;
-                            Provider_id = data.Provider_id;
-                            Diet_Plan_id = data.Diet_Plan_id;
-                            Start_Date = data.Start_Date;
-                            End_Date = data.End_Date;
-                            Deleted = data.Deleted;
-                            Acive = data.Active;
-                            Diet_Name = data.Diet_Name;
-                            Diet_Description = data.Diet_Description;
-                            Created_by = data.Created_by;
-                            Created_dt = data.Created_dt;
-                            Updated_by = data.Updated_by;
-                            Updated_dt = data.Updated_dt;
-                            Patient_Diet_PlanMeals = childdatapatient.FetchChild(Id);
-
-                        }
-
-                    }
-                }
-
+               
+                
                 
                 }
             catch (Exception ex)

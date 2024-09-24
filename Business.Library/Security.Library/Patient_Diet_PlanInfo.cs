@@ -138,10 +138,10 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 //        }
 
 
-        public static readonly PropertyInfo<List<Patient_Diet_Plan_MealsDto>> Patient_Diet_Plan_MealsProperty =
-RegisterProperty<List<Patient_Diet_Plan_MealsDto>>(nameof(Patient_Diet_Plan_Meals));
+        public static readonly PropertyInfo<List<Patient_Diet_Plan_MealsDto>?> Patient_Diet_Plan_MealsProperty =
+RegisterProperty<List<Patient_Diet_Plan_MealsDto>?>(nameof(Patient_Diet_Plan_Meals));
         [Display(Name = "Patient Diet Plan Meals")]
-        public List<Patient_Diet_Plan_MealsDto> Patient_Diet_Plan_Meals
+        public List<Patient_Diet_Plan_MealsDto>? Patient_Diet_Plan_Meals
         {
             get { return GetProperty(Patient_Diet_Plan_MealsProperty); }
             set { LoadProperty(Patient_Diet_Plan_MealsProperty, value); }
@@ -169,7 +169,7 @@ RegisterProperty<List<Patient_Diet_Plan_MealsDto>>(nameof(Patient_Diet_Plan_Meal
             Diet_Description = item.Diet_Description;
             Diet_Name = item.Diet_Name;
             //Diet_Plan_Meals = item.Diet_Plan_Meals;
-           // Patient_Diet_Plan_Meals = item.Patient_Diet_Plan_Meals;
+            Patient_Diet_Plan_Meals = item.Patient_Diet_Plan_Meals;
         }
     }
 }

@@ -126,7 +126,7 @@ namespace Rule.DalEfCore
             return result;
         }
 
-        public Patient_Diet_PlanDto FetchForPatientHistoricEdit(int patient_id)
+        public List<Patient_Diet_PlanDto> FetchForPatientHistoricEdit(int patient_id)
         {
             var result = (from r in db.Patient_Diet_Plan
                           join d in db.Diet_Plan on r.Diet_Plan_id equals d.Id
@@ -149,7 +149,7 @@ namespace Rule.DalEfCore
                               Updated_dt = r.Updated_dt,
 
 
-                          }).FirstOrDefault();
+                          }).ToList();
             //if (result == null)
             //    throw new DataNotFoundException("Patient_Diet_Plan");
             return result;
