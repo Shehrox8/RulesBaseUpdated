@@ -416,6 +416,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     };
                     var fooditems = fooditemdal.FetchCalories(FoodItem_id);
                     Calories = (Convert.ToDouble (fooditems.Calories)/fooditems.Standard_Quantity)* Serving_Size;
+                    Serving_Unit =  fooditems.Standard_Unit;
                     dal.Insert(item);
                     Id = item.Id;
                     //TimeStamp = item.LastChanged;
