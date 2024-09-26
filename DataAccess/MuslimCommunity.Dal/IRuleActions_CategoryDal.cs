@@ -8,6 +8,7 @@ namespace Rule.Dal
     public interface IRuleActions_CategoryDal
     {
         List<RuleActions_CategoryDto> Fetch();
+        List<RuleActions_CategoryDto> FetchForMenu();
         List<RuleActions_CategoryDto> FetchForType(string type);
         RuleActions_CategoryDto Fetch(int id);
 

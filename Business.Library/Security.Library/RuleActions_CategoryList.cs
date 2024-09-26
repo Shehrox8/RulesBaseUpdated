@@ -66,13 +66,12 @@ namespace Rule.Library
             using (LoadListMode)
             {
              
-                // Fetch all categories
-               
-                 var    categories = dal.Fetch();
+                 
                  if (child)
                 {
-                // Build the tree structure
-                var categoryTree = BuildCategoryTree(categories, childDataPortal);
+                    var categoriess = dal.FetchForMenu();
+                    // Build the tree structure
+                    var categoryTree = BuildCategoryTree(categoriess, childDataPortal);
 
                 // Add each category to the list
                 foreach (var item in categoryTree)
@@ -82,6 +81,7 @@ namespace Rule.Library
                 }
                 else
                 {
+                    var categories = dal.Fetch();
                     foreach (var item in categories)
                     {
                         Add(childDataPortal.FetchChild(item));

@@ -67,7 +67,27 @@ else
                                         <GridColumn Field=@nameof(RuleActions_CategoryInfo.Id) HeaderText="ID" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
                                         <GridColumn Field=@nameof(RuleActions_CategoryInfo.Code) HeaderText="Code" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
                                         <GridColumn Field=@nameof(RuleActions_CategoryInfo.Description) HeaderText="Description" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
-                                        <GridColumn Field=@nameof(RuleActions_CategoryInfo.Type) HeaderText="Type" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                                         <GridColumn Field=@nameof(RuleActions_CategoryInfo.Show_In_Menu) HeaderText="Show In Menu" TextAlign="TextAlign.Center" Width="auto">
+                                            <Template Context="Show_In_Menu">
+                                                @{
+                                                    var data = Show_In_Menu as RuleActions_CategoryInfo;
+                                                    if (data != null)
+                                                    {
+                                                        <div>
+                                                            @if (data.Show_In_Menu == 1)
+                                                            {
+                                                                <label class="badge" style="font-size: 1em; background-color: #22BB33"> Active </label>
+                                                            }
+                                                            else
+                                                            {
+                                                                <label class="badge" style="font-size: 1em; background-color: #BB2124"> In Active </label>
+                                                            }
+
+                                                        </div>
+                                                    }
+                                                }
+                                            </Template>
+                                         </GridColumn>
                                         <GridColumn Field=@nameof(RuleActions_CategoryInfo.Parent_Cat) HeaderText="Parent ID" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
                                        
                                         <GridColumn HeaderText="Action" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
@@ -174,7 +194,7 @@ else
         try
         {
             await RuleActionCategoryEditPortal.DeleteAsync(p_Id);
-            await vm.RefreshAsync(() => RuleActionCategoryListPortal.FetchAsync());
+            await vm.RefreshAsync(() => RuleActionCategoryListPortal.FetchAsync(false));
             StateHasChanged();
         }
         catch (Dal.DataNotFoundException ex)

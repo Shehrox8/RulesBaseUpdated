@@ -2332,3 +2332,7 @@ card-detail-title {
     padding: 2px 5px; /* Some padding around the text */
     color: #ffffff;
 }
+.e-grid th.e-headercell[aria-sort=ascending] .e-headertext, .e-grid th.e-headercell[aria-sort=descending] .e-headertext, .e-grid th.e-headercell[aria-sort=ascending] .e-sortfilterdiv, .e-grid th.e-headercell[aria-sort=descending] .e-sortfilterdiv {
+    color: #fff !important;
+    opacity: 1;
+}

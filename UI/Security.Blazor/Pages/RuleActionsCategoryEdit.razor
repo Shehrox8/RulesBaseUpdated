@@ -51,10 +51,14 @@ else
 
                                 <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Code)" />
                                 <TextAreaRowWithLabelA Col_Nos="mb-2" ShowCount=true Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Description)" />
-                              @*   <SelectWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Type)">
-                                    <option value="Rule">Rule</option>
-                                    <option value="Food">Food</option>
-                                </SelectWithLabel> *@
+                                @if (vm.Model.Show_In_Menu == 1)
+                                {
+                                    <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Show_In_Menu)" Checked="checked" />
+                                }
+                                else
+                                {
+                                    <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Show_In_Menu)" />
+                                }
                                 <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Parent_Cat)">
                                     @foreach (var parent in vmCategory.Model)
                                     {
@@ -140,13 +144,13 @@ else
     {
         try
         {
-            if (vm.Model.Parent_Cat == null || vm.Model.Parent_Cat == 0)
+            if (vm.Model.Parent_Cat == null  && ParentId != 0 )
             {
                 vm.Model.Parent_Cat = ParentId;
             }
             await vm.SaveAsync();
 
-            NavigationManager.NavigateTo("/category");
+            NavigationManager.NavigateTo("/RuleActionsCategory");
         }
         catch (Dal.DataNotFoundException ex)
         {

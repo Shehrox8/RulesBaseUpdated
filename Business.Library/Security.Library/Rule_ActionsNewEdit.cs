@@ -116,7 +116,7 @@ RegisterProperty<string?>(nameof(Actions_Note));
 
         public static readonly PropertyInfo<int?> Severity_IdProperty =
 RegisterProperty<int?>(nameof(Severity_Id));
-        [Display(Name = "Severity Id")]
+        [Display(Name = "Severity")]
         public int? Severity_Id
         {
             get { return GetProperty(Severity_IdProperty); }

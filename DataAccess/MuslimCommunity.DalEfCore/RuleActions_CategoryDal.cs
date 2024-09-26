@@ -38,11 +38,31 @@ namespace Rule.DalEfCore
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
                              Type = r.Type,
+                             Show_In_Menu = r.Show_In_Menu,
 
                          };
             return result.ToList();
         }
+        public List<RuleActions_CategoryDto> FetchForMenu()
+        {
+            var result = from r in db.RuleActions_Category
+                         where r.Show_In_Menu == 1
+                         select new RuleActions_CategoryDto
+                         {
+                             Id = r.Id,
+                             Code = r.Code,
+                             Description = r.Description,
+                             Parent_Cat = r.Parent_Cat,
+                             Created_by = r.Created_by,
+                             Created_dt = r.Created_dt,
+                             Updated_by = r.Updated_by,
+                             Updated_dt = r.Updated_dt,
+                             Type = r.Type,
+                             Show_In_Menu = r.Show_In_Menu,
 
+                         };
+            return result.ToList();
+        }
         public List<RuleActions_CategoryDto> FetchForType(string type)
         {
             var result = from r in db.RuleActions_Category
@@ -58,6 +78,7 @@ namespace Rule.DalEfCore
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
                              Type = r.Type,
+                             Show_In_Menu = r.Show_In_Menu,
 
                          };
             return result.ToList();
@@ -80,6 +101,7 @@ namespace Rule.DalEfCore
                         Updated_by = c.Updated_by,
                         Updated_dt = c.Updated_dt,
                         Type= c.Type,
+                        Show_In_Menu = c.Show_In_Menu,
                         Childeran = BuildTree(c.Id)
                     }).ToList();
             }
@@ -102,6 +124,7 @@ namespace Rule.DalEfCore
                               Updated_by = r.Updated_by,
                               Updated_dt = r.Updated_dt,
                               Type = r.Type,
+                              Show_In_Menu = r.Show_In_Menu,
 
 
                           }).FirstOrDefault();
@@ -125,7 +148,7 @@ namespace Rule.DalEfCore
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
                              Type = r.Type,
-
+                             Show_In_Menu = r.Show_In_Menu,
 
                          };
             return result.ToList();
@@ -145,7 +168,7 @@ namespace Rule.DalEfCore
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
                              Type = r.Type,
-
+                             Show_In_Menu = r.Show_In_Menu,
 
                          };
             return result.ToList();
@@ -164,7 +187,7 @@ namespace Rule.DalEfCore
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
                              Type = r.Type,
-
+                             Show_In_Menu = r.Show_In_Menu,
 
                          };
             return result.ToList();
@@ -189,6 +212,7 @@ namespace Rule.DalEfCore
                 Updated_by = item.Updated_by,
                 Updated_dt = item.Updated_dt,
                 Type = item.Type,
+                Show_In_Menu = item.Show_In_Menu,
             };
 
             db.RuleActions_Category.Add(newItem);
@@ -215,6 +239,7 @@ namespace Rule.DalEfCore
             data.Updated_by = item.Updated_by;
             data.Updated_dt = item.Updated_dt;
             data.Type = item.Type;
+            data.Show_In_Menu = item.Show_In_Menu;
 
             var count = db.SaveChanges();
         }

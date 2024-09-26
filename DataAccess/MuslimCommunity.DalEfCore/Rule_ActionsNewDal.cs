@@ -134,6 +134,7 @@ namespace Rule.DalEfCore
         public List<Rule_ActionsNewDto> FetchForRuleActionTaker(int Rule_id, int Actions_id, int ActionTaker_id)
         {
             var result = from r in db.Rule_ActionsNew
+                         join s in db.Severity on r.Severity_Id equals s.Id
                          where r.Rule_id == Rule_id && r.Actions_id == Actions_id && r.ActionTaker_id == ActionTaker_id
                          select new Rule_ActionsNewDto
                          {
@@ -148,12 +149,14 @@ namespace Rule.DalEfCore
                              Updated_dt = r.Updated_dt,
                              Severity = r.Severity,
                              Severity_Id = r.Severity_Id,
+                             Severity_Name = s.Name,
                          };
             return result.ToList();
         }
         public List<Rule_ActionsNewDto> FetchForRuleandActionTaker(int Rule_id, int ActionTaker_id)
         {
             var result = from r in db.Rule_ActionsNew
+                         join s in db.Severity on r.Severity_Id equals s.Id
                          where r.Rule_id == Rule_id && r.ActionTaker_id == ActionTaker_id
                          select new Rule_ActionsNewDto
                          {
@@ -168,6 +171,7 @@ namespace Rule.DalEfCore
                              Updated_dt = r.Updated_dt,
                              Severity = r.Severity,
                              Severity_Id = r.Severity_Id,
+                             Severity_Name= s.Name,
 
 
                          };

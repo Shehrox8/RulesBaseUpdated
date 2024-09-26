@@ -12,4 +12,11 @@ namespace Rule.Blazor.Models
         Work = 1,
         Diet = 2
     }
+    public enum SubViewRuleEngin
+    {
+        Rule = 0,
+        ActionTacker = 1,
+        Category = 2,
+        Setup = 3
+    }
 }

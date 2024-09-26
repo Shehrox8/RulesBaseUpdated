@@ -108,6 +108,14 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             get { return GetProperty(Updated_dtProperty); }
             set { SetProperty(Updated_dtProperty, value); }
         }
+        public static readonly PropertyInfo<int> Show_In_MenuProperty =
+RegisterProperty<int>(nameof(Show_In_Menu));
+        [Display(Name = "Show In Menu")]
+        public int Show_In_Menu
+        {
+            get { return GetProperty(Show_In_MenuProperty); }
+            set { SetProperty(Show_In_MenuProperty, value); }
+        }
 
         //public override string ToString()
         //{
@@ -334,6 +342,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     Updated_by = data.Updated_by;
                     Updated_dt = data.Updated_dt;
                     Type = data.Type;
+                    Show_In_Menu = data.Show_In_Menu;
                 }
             }
             catch (Exception ex)
@@ -361,6 +370,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Updated_by = Updated_by,
                         Updated_dt = Updated_dt,
                         Type = Type,
+                        Show_In_Menu= Show_In_Menu,
                     };
                     dal.Insert(item);
                     Id = item.Id;
@@ -392,6 +402,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Updated_by = Updated_by,
                         Updated_dt = Updated_dt,
                         Type = Type,
+                        Show_In_Menu = Show_In_Menu,
 
                         // LastChanged = this.TimeStamp
                     };

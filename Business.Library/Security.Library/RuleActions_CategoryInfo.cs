@@ -104,7 +104,14 @@ namespace Rule.Library
             get { return GetProperty(IsExpandedProperty); }
             set { LoadProperty(IsExpandedProperty, value); } // Use LoadProperty
         }
-
+        public static readonly PropertyInfo<int> Show_In_MenuProperty =
+RegisterProperty<int>(nameof(Show_In_Menu));
+        [Display(Name = "Show In Menu")]
+        public int Show_In_Menu
+        {
+            get { return GetProperty(Show_In_MenuProperty); }
+            set { LoadProperty(Show_In_MenuProperty, value); }
+        }
         // Constructor
         public RuleActions_CategoryInfo()
         {
@@ -125,6 +132,7 @@ namespace Rule.Library
             Updated_dt = item.Updated_dt;
             IsExpanded = item.IsExpanded;
             Type = item.Type;
+            Show_In_Menu = item.Show_In_Menu;
 
             // If this object has children, add them using ChildDataPortal
             if (item.Childeran != null)

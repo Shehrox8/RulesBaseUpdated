@@ -19,6 +19,7 @@ namespace Rule.Dal
         public DateTime? Updated_dt { get; set; }
         public List<RuleActions_CategoryDto>? Childeran { get; set; }
         public bool IsExpanded { get; set; } = false;
+        public int Show_In_Menu { get; set; }
 
     }
 }

@@ -85,17 +85,17 @@ namespace Rule.Library
             private set { LoadProperty(Updated_dtProperty, value); }
         }
 
-        public static readonly PropertyInfo<string?> SeverityProperty =
-RegisterProperty<string?>(c => c.Severity);
-        [Display(Name = "Severity")]
-        public string? Severity
+        public static readonly PropertyInfo<string?> Severity_NameeProperty =
+RegisterProperty<string?>(c => c.Severity_Name);
+        [Display(Name = "Severity Name")]
+        public string? Severity_Name
         {
-            get { return GetProperty(SeverityProperty); }
-            private set { LoadProperty(SeverityProperty, value); }
+            get { return GetProperty(Severity_NameeProperty); }
+            private set { LoadProperty(Severity_NameeProperty, value); }
         }
         public static readonly PropertyInfo<int?> Severity_IdProperty =
 RegisterProperty<int?>(nameof(Severity_Id));
-        [Display(Name = "Severity Id")]
+        [Display(Name = "Severity")]
         public int? Severity_Id
         {
             get { return GetProperty(Severity_IdProperty); }
@@ -118,7 +118,7 @@ RegisterProperty<int?>(nameof(Severity_Id));
             Created_dt = item.Created_dt;
             Updated_by = item.Updated_by;
             Updated_dt = item.Updated_dt;
-            Severity = item.Severity;
+            Severity_Name = item.Severity_Name;
             Action_Name = item.Actions_Note;
             Severity_Id = item.Severity_Id;
         }

@@ -49,33 +49,37 @@
                                     @foreach (var cat in vmActionsCatList.Model)
                                     {
 
-                                        <option value="@cat.Id">@cat.Description</option>
+                                            <option value="@cat.Id">@cat.Description</option>
                                     }
                                 }
                             </select>
                            </div>
                             <SelectIntWithLabel Alert="false" Col_Nos="col mb-3" Placeholder="~ Select ~" Property="vmRuleActionsEdit.GetPropertyInfo(() => vmRuleActionsEdit.Model.Actions_id)">
-                                @if(vmActionsList.Model != null)
-                                {
+                              
                                     @foreach(var cat in vmActionsList.Model){
 
-                                        <option value="@cat.Id">@cat.Note</option>
+                                        <option value="@cat.Id" >@cat.Note</option>
                                     }
-                                }
                             </SelectIntWithLabel>
-                            @* </div>
-                            <div class="d-flex align-items-end"> *@
+                          
 
                             <NumberInputWithLabel Col_Nos="col mb-3" ShowCount="true" Alert="false" Property="vmRuleActionsEdit.GetPropertyInfo(()=> vmRuleActionsEdit.Model.Sequence_no)" />
-                            <SelectIntWithLabel Alert=true Col_Nos="mb-2" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vmRuleActionsEdit.Model.Severity_Id)">
-                                <option value="" disabled selected>~ Select ~</option>
+                            
+                                <SelectIntWithLabel Alert="false" Col_Nos="col mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vmRuleActionsEdit.Model.Severity_Id)">
                                 @foreach (var field in vmSeverity.Model)
                                 {
                                     <option value="@field.Id">@field.Name</option>
                                 }
                             </SelectIntWithLabel>
-                            <button type="submit" class="btn btn-radius-2 btn-sm btn-primary float-right mb-3" style="height:2.35rem;" @onclick="SubmitForm" disabled="@(!vmRuleActionsEdit.Model.IsSavable)">Insert</button>
-                        </div>
+                            @if(SelectedActionIdForEdit == 0)
+                            {
+                                <button type="submit" class="btn btn-radius-2 btn-sm btn-primary float-right mb-3" style="height:2.35rem;" @onclick="SubmitForm" disabled="@(!vmRuleActionsEdit.Model.IsSavable)">Insert</button>
+                            }
+                            else
+                            {
+                                <button type="submit" class="btn btn-radius-2 btn-sm btn-primary float-right mb-3" style="height:2.35rem;" @onclick="SubmitForm" >Update</button>
+                    }
+                </div>
                 </div>
                     @if (vmRuleActionsList.Model != null){
                     @* <RuleActionsList Rule_Name="@Rule_Name" Action_Taker_Name="@expandedItemname" Rule_Id="@Id" Action_Taker_Id="@expandedItemId" /> *@
@@ -96,8 +100,52 @@
                                         @expandedItemname
                                 </Template>
                             </GridColumn>
-                            <GridColumn Field=@nameof(Rule_ActionsNewInfo.Sequence_no) HeaderText="Seq. No" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
-                            <GridColumn Field=@nameof(Rule_ActionsNewInfo.Severity_Id) HeaderText="Severity" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                                <GridColumn Field=@nameof(Rule_ActionsNewInfo.Sequence_no) HeaderText="Seq. No" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
+                                    <Template Context="fee">
+                                        @{
+                                            var data = fee as Rule_ActionsNewInfo;
+                                            if (data != null)
+                                            {
+                                                <div>
+                                                    @if (data.Actions_id == SelectedActionIdForEdit && data.Rule_id == Id && data.ActionTaker_id == expandedItemId)
+                                                    {
+                                                        <NumberInputWithLabel Label="false" Col_Nos="col mb-2 mt-2" ShowCount="true" Alert="false" Property="vmRuleActionsEdit.GetPropertyInfo(()=> vmRuleActionsEdit.Model.Sequence_no)" />
+                                                    }
+                                                    else
+                                                    {
+                                                   <span>@data.Sequence_no </span>
+                                                    }
+                                                </div>
+                                            }
+                                        }
+                                    </Template>
+                                </GridColumn>
+                                <GridColumn Field=@nameof(Rule_ActionsNewInfo.Severity_Name) HeaderText="Severity" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
+                                    <Template Context="fee">
+                                        @{
+                                            var data = fee as Rule_ActionsNewInfo;
+                                            if (data != null)
+                                            {
+                                                <div>
+                                                    @if (data.Actions_id == SelectedActionIdForEdit && data.Rule_id == Id && data.ActionTaker_id == expandedItemId)
+                                                    {
+                                                        <SelectIntWithLabel Label="false" Alert="false" Col_Nos="col mb-2 mt-2" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vmRuleActionsEdit.Model.Severity_Id)">
+                                                            @foreach (var field in vmSeverity.Model)
+                                                            {
+                                                                <option value="@field.Id" selected="@(vmRuleActionsEdit.Model.Severity_Id == field.Id)">@field.Name</option>
+                                                            }
+                                                        </SelectIntWithLabel>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span>@data.Severity_Name </span>
+                                                    }
+                                                </div>
+                                            }
+                                        }
+                                    </Template>
+                                </GridColumn>
+                          
 
                             <GridColumn HeaderText="Action" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
                                 <Template Context="fee">
@@ -122,8 +170,26 @@
                                                         </button>
                                                     </a>
                                                 }
+                                                    else if (data.Actions_id == SelectedActionIdForEdit && data.Rule_id == Id && data.ActionTaker_id == expandedItemId)
+                                                    {
+                                                        <!-- Show Confirm and Cancel buttons only for the selected item -->
+                                                        <a href="javascript: void(0);" @onclick="() => UpdateForm()">
+                                                            <button class="btn btn-outline-warning btn-sm mr-1 action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Confirm Update">
+                                                                <i class="fa fa-check"></i>
+                                                            </button>
+                                                        </a>
+
+                                                        <a href="javascript: void(0);" @onclick="() => CancelEdit()">
+                                                            <button class="btn btn-outline-success btn-sm action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Cancel">
+                                                                <i class="fa fa-times"></i>
+                                                            </button>
+                                                        </a>
+                                                    }
                                                 else
                                                 {
+                                                        <button class="btn btn-outline-primary btn-sm action-btns me-2" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Edit" @onclick="() =>selectforEdit(data.Actions_id)">
+                                                                <i class="fa fa-edit"></i>
+                                                            </button>
                                                     <!-- Show Delete button for all other items -->
                                                     <a href="javascript: void(0);" @onclick="() => SelectForDelete(data.Rule_id,data.Actions_id)">
                                                         <button class="btn btn-outline-danger btn-sm action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Delete">
@@ -157,11 +223,13 @@
     private string errorType = "warning";
     private string errorMessage = "";
     private int SelectedActionId = 0;
+    private int SelectedActionIdForEdit = 0;
     protected override async Task OnParametersSetAsync()
     {
         await vmSeverity.RefreshAsync(() => SeverityListPortal.FetchAsync());
         await vm.RefreshAsync(() => ActionTakersPortal.FetchAsync());
         await vmActionsCatList.RefreshAsync(() => actionscatListPortal.FetchAsync(false));
+        await vmActionsList.RefreshAsync(() => actionsListPortal.FetchAsync());
         await vmRuleActionsEdit.RefreshAsync(() => ruleActionsEditPortal.CreateAsync());
     }
     private async void ToggleExpand(int itemId,string name)
@@ -191,11 +259,20 @@
         itemRuleIdSelectedForDeletion = p_Id;
         SelectedActionId = a_Id;
     }
-
+    public async void selectforEdit(int actionId)
+    {
+        await vmRuleActionsEdit.RefreshAsync(() => ruleActionsEditPortal.FetchAsync(Id, actionId, expandedItemId));
+        SelectedActionIdForEdit = actionId;
+        StateHasChanged();
+    }
     private void CancelDelete()
     {
         itemRuleIdSelectedForDeletion = 0;
         SelectedActionId = 0;
+    }
+    private void CancelEdit()
+    {
+        SelectedActionIdForEdit = 0;
     }
     private async void Delete(int Rule_Id, int action_Id, int Action_Taker_Id)
     {
@@ -221,6 +298,19 @@
             errorMessage = ex.Message;
         }
     }
+    private async Task UpdateForm()
+    {
+        vmRuleActionsEdit.Model.Rule_id = Id;
+        vmRuleActionsEdit.Model.Actions_id = SelectedActionIdForEdit;
+        vmRuleActionsEdit.Model.ActionTaker_id = expandedItemId;
+        await vmRuleActionsEdit.SaveAsync();
+        SelectedActionIdForEdit = 0;
+        await vm.RefreshAsync(() => ActionTakersPortal.FetchAsync());
+        await vmRuleActionsList.RefreshAsync(() => ruleActionsListPortal.FetchAsync(Id, 0, expandedItemId));
+        await vmRuleActionsEdit.RefreshAsync(() => ruleActionsEditPortal.CreateAsync());
+        StateHasChanged();
+    }
+
     private async Task getNotes()
     {
         await vmActionsEdit.RefreshAsync(() => actionsEditPortal.FetchAsync(vmRuleActionsEdit.Model.Actions_id));
