@@ -54,6 +54,25 @@ namespace RuleAPI.Controllers
             }
         }
 
+       
+
+       
+
+        [HttpGet("{Id}")]
+        public async Task<IActionResult> GetDietPlan(int Id)
+        {
+            if (Id == 0)
+            {
+                return BadRequest();
+            }
+            var obj = await _dataPortalEdit.FetchAsync(Id, 0, false);
+            if (obj == null)
+            {
+                return NotFound();
+            }
+            return Ok(obj);
+        }
+
         [HttpGet("[action]/{patientid}")]
         public async Task<IActionResult> GetCurrentDietPlanForPatient(int patientId)
         {
@@ -76,12 +95,12 @@ namespace RuleAPI.Controllers
             {
                 return BadRequest();
             }
-            var obj = await _dataPortalEdit.FetchAsync(0, patientId, false);
+            var obj = await _dataPortalList.FetchAsync(patientId, true);
             if (obj == null)
             {
                 return NotFound();
             }
-            return Ok(obj);
+             return Ok(obj);
         }
     }
 }

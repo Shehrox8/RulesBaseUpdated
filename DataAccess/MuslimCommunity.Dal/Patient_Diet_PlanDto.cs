@@ -23,7 +23,7 @@ namespace Rule.Dal
         public string? Diet_Name { get; set; }
         public string? Diet_Description { get; set; }
         //public List<Diet_Plan_MealsDto> Diet_Plan_Meals { get; set; }
-        //public List<Patient_Diet_Plan_MealsDto> Patient_Diet_Plan_Meals { get; set; }
+        public List<Patient_Diet_Plan_MealsDto>? Patient_Diet_Plan_Meals { get; set; }
 
     }
 }
