@@ -383,6 +383,7 @@ RegisterProperty<Meal_FoodItem>(nameof(Food_Item));
 
                 using (BypassPropertyChecks)
                 {
+
                     var item = new MealsDto
                     {
                         Id = Id,

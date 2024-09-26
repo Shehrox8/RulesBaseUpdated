@@ -363,6 +363,13 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
                 using (BypassPropertyChecks)
                 {
+                    var Meal_foodItems = meal_FoodItemsDal.FetchForMeal(Meal_id);
+                    double tempCalories = 0.0;
+                    foreach (var meal in Meal_foodItems)
+                    {
+                        tempCalories += Convert.ToDouble(meal.Calories);
+                    }
+                    Calories = tempCalories;
                     var item = new Diet_Plan_MealsDto
                     {
                         Diet_Plan_id = Diet_Plan_id,
@@ -376,12 +383,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Updated_by = Updated_by,
                         Updated_dt = Updated_dt,
                     };
-                    var Meal_foodItems = meal_FoodItemsDal.FetchForMeal(Meal_id);
-                    double tempCalories = 0.0;
-                    foreach (var meal in Meal_foodItems) {
-                        tempCalories += Convert.ToDouble(meal.Calories);
-                            }
-                    Calories = tempCalories;
+                   
                     dal.Insert(item);
                     //TimeStamp = item.LastChanged;
                 }
@@ -400,6 +402,13 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             {
                 using (BypassPropertyChecks)
                 {
+                    var Meal_foodItems = meal_FoodItemsDal.FetchForMeal(Meal_id);
+                    double tempCalories = 0.0;
+                    foreach (var meal in Meal_foodItems)
+                    {
+                        tempCalories += Convert.ToDouble(meal.Calories);
+                    }
+                    Calories = tempCalories;
                     var item = new Diet_Plan_MealsDto
                     {
                         Diet_Plan_id = Diet_Plan_id,
@@ -415,13 +424,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
                         // LastChanged = this.TimeStamp
                     };
-                    var Meal_foodItems = meal_FoodItemsDal.FetchForMeal(Meal_id);
-                    double tempCalories = 0.0;
-                    foreach (var meal in Meal_foodItems)
-                    {
-                        tempCalories += Convert.ToDouble(meal.Calories);
-                    }
-                    Calories = tempCalories;
+                   
                     dal.Update(item);
                     //  TimeStamp = item.LastChanged;
                 }

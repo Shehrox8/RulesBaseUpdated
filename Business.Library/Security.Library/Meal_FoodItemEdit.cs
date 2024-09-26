@@ -393,13 +393,17 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
 
         [Insert]
-        private void Insert([Inject] IMeal_FoodItemsDal dal, [Inject] IFood_ItemDal fooditemdal)
+        private void Insert([Inject] IMeal_FoodItemsDal dal, [Inject] IFood_ItemDal fooditemdal, [Inject] IMealsDal mealsdal,
+            [Inject] IDataPortal<MealsEdit> mealsEdit)
         {
             try
             {
 
                 using (BypassPropertyChecks)
                 {
+                    var fooditems = fooditemdal.FetchCalories(FoodItem_id);
+                    Calories = (Convert.ToDouble (fooditems.Calories)/fooditems.Standard_Quantity)* Serving_Size;
+                    Serving_Unit =  fooditems.Standard_Unit;
                     var item = new Meal_FoodItemsDto
                     {
                         Id = Id,
@@ -414,11 +418,32 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Updated_by = Updated_by,
                         Updated_dt = Updated_dt,
                     };
-                    var fooditems = fooditemdal.FetchCalories(FoodItem_id);
-                    Calories = (Convert.ToDouble (fooditems.Calories)/fooditems.Standard_Quantity)* Serving_Size;
-                    Serving_Unit =  fooditems.Standard_Unit;
                     dal.Insert(item);
+
                     Id = item.Id;
+                    var Meal_foodItems = dal.FetchForMeal(Meal_id);
+                    double tempCalories = 0.0;
+                    foreach (var meal in Meal_foodItems)
+                    {
+                        tempCalories += Convert.ToDouble(meal.Calories);
+                    }
+                    var meals = mealsEdit.Fetch(Meal_id);
+                    MealsDto mealsdto = new MealsDto
+                    { 
+                        Active= meals.Active,
+                        Name = meals.Name,
+                        Description = meals.Description,
+                        Calories= tempCalories,
+                        Deleted = meals.Deleted,
+                        Catagory_id = meals.Catagory_id,
+                        Updated_by = meals.Updated_by,
+                        Created_by = meals.Created_by,
+                        Updated_dt = meals.Updated_dt,
+                        Created_dt = meals.Created_dt,
+                    };
+                    mealsdal.Update(mealsdto);
+                    //Calories = tempCalories;
+
                     //TimeStamp = item.LastChanged;
                 }
                 FieldManager.UpdateChildren(this);
@@ -430,12 +455,15 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
         }
 
         [Update]
-        private void Update([Inject] IMeal_FoodItemsDal dal, [Inject] IFood_ItemDal foodItemDal)
+        private void Update([Inject] IMeal_FoodItemsDal dal, [Inject] IFood_ItemDal foodItemDal,
+             [Inject] IDataPortal<MealsEdit> mealsEdit, [Inject] IMealsDal mealsdal)
         {
             try
             {
                 using (BypassPropertyChecks)
                 {
+                    var fooditems = foodItemDal.FetchCalories(FoodItem_id);
+                    Calories = (Convert.ToDouble(fooditems.Calories) / fooditems.Standard_Quantity) * Serving_Size;
                     var item = new Meal_FoodItemsDto
                     {
                         Id = Id,
@@ -452,9 +480,28 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
                         // LastChanged = this.TimeStamp
                     };
-                    var fooditems = foodItemDal.FetchCalories(FoodItem_id);
-                    Calories = (Convert.ToDouble(fooditems.Calories) / fooditems.Standard_Quantity) * Serving_Size;
                     dal.Update(item);
+                    var Meal_foodItems = dal.FetchForMeal(Meal_id);
+                    double tempCalories = 0.0;
+                    foreach (var meal in Meal_foodItems)
+                    {
+                        tempCalories += Convert.ToDouble(meal.Calories);
+                    }
+                    var meals = mealsEdit.Fetch(Meal_id);
+                    MealsDto mealsdto = new MealsDto
+                    {
+                        Active = meals.Active,
+                        Name = meals.Name,
+                        Description = meals.Description,
+                        Calories = tempCalories,
+                        Deleted = meals.Deleted,
+                        Catagory_id = meals.Catagory_id,
+                        Updated_by = meals.Updated_by,
+                        Created_by = meals.Created_by,
+                        Updated_dt = meals.Updated_dt,
+                        Created_dt = meals.Created_dt,
+                    };
+                    mealsdal.Update(mealsdto);
                     //  TimeStamp = item.LastChanged;
                 }
                 FieldManager.UpdateChildren(Id);
