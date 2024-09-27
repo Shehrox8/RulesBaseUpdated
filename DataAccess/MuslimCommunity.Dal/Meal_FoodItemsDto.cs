@@ -22,48 +22,48 @@ namespace Rule.Dal
         public string? Updated_by { get; set; }
         public DateTime? Updated_dt { get; set; }
         public double? Carbs { get; set; }
-        public int? CarbUnitId { get; set; }
+        public int? Carb_Unit_Id { get; set; }
         public double? Calcium { get; set; }
-        public int? CalciumUnitId { get; set; }
+        public int? Calcium_Unit_Id { get; set; }
         public double? Cholesterol { get; set; }
-        public int? CholesterolUnitId { get; set; }
+        public int? Cholesterol_Unit_Id { get; set; }
         public double? DietaryFiber { get; set; }
-        public int? DietaryFiberUnitId { get; set; }
-        public double? SaturatedFat { get; set; }
-        public int? SaturatedFatUnitId { get; set; }
-        public double? PolyunsaturatedFat { get; set; }
-        public int? PolyunsaturatedFatUnitId { get; set; }
-        public double? MonounsaturatedFat { get; set; }
-        public int? MonounsaturatedFatUnitId { get; set; }
-        public double? TransFat { get; set; }
-        public int? TransFatUnitId { get; set; }
+        public int? DietaryFiber_Unit_Id { get; set; }
+        public double? Saturated_Fat { get; set; }
+        public int? Saturated_Fat_Unit_Id { get; set; }
+        public double? Polyunsaturated_Fat { get; set; }
+        public int? Polyunsaturated_Fat_Unit_Id { get; set; }
+        public double? Monounsaturated_Fat { get; set; }
+        public int? Monounsaturated_Fat_Unit_Id { get; set; }
+        public double? Trans_Fat { get; set; }
+        public int? Trans_Fat_Unit_Id { get; set; }
 
-        public double? TotalFat { get; set; }
-        public int? TotalFatUnitId { get; set; }
+        public double? Total_Fat { get; set; }
+        public int? Total_Fat_Unit_Id { get; set; }
 
         public double? Iron { get; set; }
-        public int? IronUnitId { get; set; }
+        public int? Iron_Unit_Id { get; set; }
 
         public double? Potassium { get; set; }
-        public int? PotassiumUnitId { get; set; }
+        public int? Potassium_Unit_Id { get; set; }
 
         public double? Protein { get; set; }
-        public int? ProteinUnitId { get; set; }
+        public int? Protein_Unit_Id { get; set; }
 
         public double? Sugars { get; set; }
-        public int? SugarsUnitId { get; set; }
+        public int? Sugars_Unit_Id { get; set; }
 
         public double? Sodium { get; set; }
-        public int? SodiumUnitId { get; set; }
+        public int? Sodium_Unit_Id { get; set; }
 
         public double? VitaminA { get; set; }
-        public int? VitaminAUnitId { get; set; }
+        public int? VitaminA_Unit_Id { get; set; }
 
         public double? VitaminC { get; set; }
-        public int? VitaminCUnitId { get; set; }
+        public int? VitaminC_Unit_Id { get; set; }
 
         public double? Calories { get; set; }
-        public int? CaloriesUnitId { get; set; }
+        public int? Calories_Unit_Id { get; set; }
 
     }
 }
