@@ -36,12 +36,45 @@ namespace Rule.DalEfCore
                              Serving_Size = r.Serving_Size,
                              Serving_Unit = r.Serving_Unit,
                              Sequence_no = r.Sequence_no,
-                             Calories = r.Calories,
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,
-                             Updated_dt = r.Updated_dt
-
+                             Updated_dt = r.Updated_dt,
+                             Serving_Unit_Id = r.Serving_Unit_Id,
+                             Calcium = r.Calcium,
+                             CalciumUnitId = r.CalciumUnitId,
+                             Calories = r.Calories,
+                             CaloriesUnitId = r.CaloriesUnitId,
+                             Carbs = r.Carbs,
+                             CarbUnitId = r.CarbUnitId,
+                             Cholesterol = r.Cholesterol,
+                             CholesterolUnitId = r.CholesterolUnitId,
+                             VitaminC = r.VitaminC,
+                             VitaminA = r.VitaminA,
+                             VitaminAUnitId = r.VitaminAUnitId,
+                             DietaryFiber = r.DietaryFiber,
+                             DietaryFiberUnitId = r.DietaryFiberUnitId,
+                             Iron = r.Iron,
+                             IronUnitId = r.IronUnitId,
+                             MonounsaturatedFatUnitId = r.MonounsaturatedFatUnitId,
+                             MonounsaturatedFat = r.MonounsaturatedFat,
+                             PolyunsaturatedFat = r.PolyunsaturatedFat,
+                             PolyunsaturatedFatUnitId = r.PolyunsaturatedFatUnitId,
+                             Potassium = r.Potassium,
+                             PotassiumUnitId = r.PotassiumUnitId,
+                             Protein = r.Protein,
+                             ProteinUnitId = r.ProteinUnitId,
+                             SaturatedFat = r.SaturatedFat,
+                             SaturatedFatUnitId = r.SaturatedFatUnitId,
+                             Sodium = r.Sodium,
+                             SodiumUnitId = r.SodiumUnitId,
+                             Sugars = r.Sugars,
+                             SugarsUnitId = r.SugarsUnitId,
+                             TotalFat = r.TotalFat,
+                             TotalFatUnitId = r.TotalFatUnitId,
+                             TransFat = r.TransFat,
+                             TransFatUnitId = r.TransFatUnitId,
+                             VitaminCUnitId = r.VitaminCUnitId,
                          };
             
             return result.ToList();
@@ -55,19 +88,50 @@ namespace Rule.DalEfCore
                           select new Meal_FoodItemsDto
                           {
                               Id = r.Id,
-                              Meal_id=r.Meal_id,
-                              FoodItem_id=r.FoodItem_id,
-                              Serving_Size=r.Serving_Size,
-                              Serving_Unit=r.Serving_Unit,
+                              Meal_id = r.Meal_id,
+                              FoodItem_id = r.FoodItem_id,
+                              Serving_Size = r.Serving_Size,
+                              Serving_Unit = r.Serving_Unit,
                               Sequence_no = r.Sequence_no,
-                              Calories = r.Calories,
                               Created_by = r.Created_by,
                               Created_dt = r.Created_dt,
                               Updated_by = r.Updated_by,
-                              Updated_dt = r.Updated_dt
-
-
-
+                              Updated_dt = r.Updated_dt,
+                              Serving_Unit_Id = r.Serving_Unit_Id,
+                              Calcium = r.Calcium,
+                              CalciumUnitId = r.CalciumUnitId,
+                              Calories = r.Calories,
+                              CaloriesUnitId = r.CaloriesUnitId,
+                              Carbs = r.Carbs,
+                              CarbUnitId = r.CarbUnitId,
+                              Cholesterol = r.Cholesterol,
+                              CholesterolUnitId = r.CholesterolUnitId,
+                              VitaminC = r.VitaminC,
+                              VitaminA = r.VitaminA,
+                              VitaminAUnitId = r.VitaminAUnitId,
+                              DietaryFiber = r.DietaryFiber,
+                              DietaryFiberUnitId = r.DietaryFiberUnitId,
+                              Iron = r.Iron,
+                              IronUnitId = r.IronUnitId,
+                              MonounsaturatedFatUnitId = r.MonounsaturatedFatUnitId,
+                              MonounsaturatedFat = r.MonounsaturatedFat,
+                              PolyunsaturatedFat = r.PolyunsaturatedFat,
+                              PolyunsaturatedFatUnitId = r.PolyunsaturatedFatUnitId,
+                              Potassium = r.Potassium,
+                              PotassiumUnitId = r.PotassiumUnitId,
+                              Protein = r.Protein,
+                              ProteinUnitId = r.ProteinUnitId,
+                              SaturatedFat = r.SaturatedFat,
+                              SaturatedFatUnitId = r.SaturatedFatUnitId,
+                              Sodium = r.Sodium,
+                              SodiumUnitId = r.SodiumUnitId,
+                              Sugars = r.Sugars,
+                              SugarsUnitId = r.SugarsUnitId,
+                              TotalFat = r.TotalFat,
+                              TotalFatUnitId = r.TotalFatUnitId,
+                              TransFat = r.TransFat,
+                              TransFatUnitId = r.TransFatUnitId,
+                              VitaminCUnitId = r.VitaminCUnitId,
                           }).FirstOrDefault();
             if (result == null)
                 throw new DataNotFoundException("Meal_FoodItems");
@@ -88,14 +152,45 @@ namespace Rule.DalEfCore
                              Serving_Size = r.Serving_Size,
                              Serving_Unit = r.Serving_Unit,
                              Sequence_no = r.Sequence_no,
-                             Calories = r.Calories,
-                             Food_item_Name = f.Name,
-                             Food_item_Description = f.Description,
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,
-                             Updated_dt = r.Updated_dt
-
+                             Updated_dt = r.Updated_dt,
+                             Serving_Unit_Id = r.Serving_Unit_Id,
+                             Calcium = r.Calcium,
+                             CalciumUnitId = r.CalciumUnitId,
+                             Calories = r.Calories,
+                             CaloriesUnitId = r.CaloriesUnitId,
+                             Carbs = r.Carbs,
+                             CarbUnitId = r.CarbUnitId,
+                             Cholesterol = r.Cholesterol,
+                             CholesterolUnitId = r.CholesterolUnitId,
+                             VitaminC = r.VitaminC,
+                             VitaminA = r.VitaminA,
+                             VitaminAUnitId = r.VitaminAUnitId,
+                             DietaryFiber = r.DietaryFiber,
+                             DietaryFiberUnitId = r.DietaryFiberUnitId,
+                             Iron = r.Iron,
+                             IronUnitId = r.IronUnitId,
+                             MonounsaturatedFatUnitId = r.MonounsaturatedFatUnitId,
+                             MonounsaturatedFat = r.MonounsaturatedFat,
+                             PolyunsaturatedFat = r.PolyunsaturatedFat,
+                             PolyunsaturatedFatUnitId = r.PolyunsaturatedFatUnitId,
+                             Potassium = r.Potassium,
+                             PotassiumUnitId = r.PotassiumUnitId,
+                             Protein = r.Protein,
+                             ProteinUnitId = r.ProteinUnitId,
+                             SaturatedFat = r.SaturatedFat,
+                             SaturatedFatUnitId = r.SaturatedFatUnitId,
+                             Sodium = r.Sodium,
+                             SodiumUnitId = r.SodiumUnitId,
+                             Sugars = r.Sugars,
+                             SugarsUnitId = r.SugarsUnitId,
+                             TotalFat = r.TotalFat,
+                             TotalFatUnitId = r.TotalFatUnitId,
+                             TransFat = r.TransFat,
+                             TransFatUnitId = r.TransFatUnitId,
+                             VitaminCUnitId = r.VitaminCUnitId,
                          };
 
             return result.ToList();
@@ -114,12 +209,45 @@ namespace Rule.DalEfCore
                              Serving_Size = r.Serving_Size,
                              Serving_Unit = r.Serving_Unit,
                              Sequence_no = r.Sequence_no,
-                             Calories = r.Calories,
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,
-                             Updated_dt = r.Updated_dt
-
+                             Updated_dt = r.Updated_dt,
+                             Serving_Unit_Id = r.Serving_Unit_Id,
+                             Calcium = r.Calcium,
+                             CalciumUnitId = r.CalciumUnitId,
+                             Calories = r.Calories,
+                             CaloriesUnitId = r.CaloriesUnitId,
+                             Carbs = r.Carbs,
+                             CarbUnitId = r.CarbUnitId,
+                             Cholesterol = r.Cholesterol,
+                             CholesterolUnitId = r.CholesterolUnitId,
+                             VitaminC = r.VitaminC,
+                             VitaminA = r.VitaminA,
+                             VitaminAUnitId = r.VitaminAUnitId,
+                             DietaryFiber = r.DietaryFiber,
+                             DietaryFiberUnitId = r.DietaryFiberUnitId,
+                             Iron = r.Iron,
+                             IronUnitId = r.IronUnitId,
+                             MonounsaturatedFatUnitId = r.MonounsaturatedFatUnitId,
+                             MonounsaturatedFat = r.MonounsaturatedFat,
+                             PolyunsaturatedFat = r.PolyunsaturatedFat,
+                             PolyunsaturatedFatUnitId = r.PolyunsaturatedFatUnitId,
+                             Potassium = r.Potassium,
+                             PotassiumUnitId = r.PotassiumUnitId,
+                             Protein = r.Protein,
+                             ProteinUnitId = r.ProteinUnitId,
+                             SaturatedFat = r.SaturatedFat,
+                             SaturatedFatUnitId = r.SaturatedFatUnitId,
+                             Sodium = r.Sodium,
+                             SodiumUnitId = r.SodiumUnitId,
+                             Sugars = r.Sugars,
+                             SugarsUnitId = r.SugarsUnitId,
+                             TotalFat = r.TotalFat,
+                             TotalFatUnitId = r.TotalFatUnitId,
+                             TransFat = r.TransFat,
+                             TransFatUnitId = r.TransFatUnitId,
+                             VitaminCUnitId = r.VitaminCUnitId,
                          };
 
             return result.ToList();
@@ -142,11 +270,45 @@ namespace Rule.DalEfCore
                 Serving_Size = item.Serving_Size,
                 Serving_Unit = item.Serving_Unit,
                 Sequence_no = item.Sequence_no,
-                Calories = item.Calories,
                 Created_by = item.Created_by,
                 Created_dt = item.Created_dt,
                 Updated_by = item.Updated_by,
                 Updated_dt = item.Updated_dt,
+                Serving_Unit_Id=item.Serving_Unit_Id,
+                Calcium = item.Calcium,
+                CalciumUnitId = item.CalciumUnitId,
+                Calories = item.Calories,
+                CaloriesUnitId = item.CaloriesUnitId,
+                Carbs = item.Carbs,
+                CarbUnitId = item.CarbUnitId,
+                Cholesterol = item.Cholesterol,
+                CholesterolUnitId = item.CholesterolUnitId,
+                VitaminC = item.VitaminC,
+                VitaminA = item.VitaminA,
+                VitaminAUnitId = item.VitaminAUnitId,
+                DietaryFiber = item.DietaryFiber,
+                DietaryFiberUnitId = item.DietaryFiberUnitId,
+                Iron = item.Iron,
+                IronUnitId = item.IronUnitId,
+                MonounsaturatedFatUnitId = item.MonounsaturatedFatUnitId,
+                MonounsaturatedFat = item.MonounsaturatedFat,
+                PolyunsaturatedFat = item.PolyunsaturatedFat,
+                PolyunsaturatedFatUnitId = item.PolyunsaturatedFatUnitId,
+                Potassium = item.Potassium,
+                PotassiumUnitId = item.PotassiumUnitId,
+                Protein = item.Protein,
+                ProteinUnitId = item.ProteinUnitId,
+                SaturatedFat = item.SaturatedFat,
+                SaturatedFatUnitId = item.SaturatedFatUnitId,
+                Sodium = item.Sodium,
+                SodiumUnitId = item.SodiumUnitId,
+                Sugars = item.Sugars,
+                SugarsUnitId = item.SugarsUnitId,
+                TotalFat = item.TotalFat,
+                TotalFatUnitId = item.TotalFatUnitId,
+                TransFat = item.TransFat,
+                TransFatUnitId = item.TransFatUnitId,
+                VitaminCUnitId = item.VitaminCUnitId,
             };
 
             db.Meal_FoodItems.Add(newItem);
@@ -175,7 +337,41 @@ namespace Rule.DalEfCore
             data.Created_dt = item.Created_dt;
             data.Updated_by = item.Updated_by;
             data.Updated_dt = item.Updated_dt;
-
+            data.Serving_Unit_Id = item.Serving_Unit_Id;
+            data.Calcium = item.Calcium;
+            data.CalciumUnitId = item.CalciumUnitId;
+            data.Calories = item.Calories;
+            data.CaloriesUnitId = item.CaloriesUnitId;
+            data.Carbs = item.Carbs;
+            data.CarbUnitId = item.CarbUnitId;
+            data.Cholesterol = item.Cholesterol;
+            data.CholesterolUnitId = item.CholesterolUnitId;
+            data.VitaminC = item.VitaminC;
+            data.VitaminA = item.VitaminA;
+            data.VitaminAUnitId = item.VitaminAUnitId;
+            data.DietaryFiber = item.DietaryFiber;
+            data.DietaryFiberUnitId = item.DietaryFiberUnitId;
+            data.Iron = item.Iron;
+            data.IronUnitId = item.IronUnitId;
+            data.MonounsaturatedFatUnitId = item.MonounsaturatedFatUnitId;
+            data.MonounsaturatedFat = item.MonounsaturatedFat;
+            data.PolyunsaturatedFat = item.PolyunsaturatedFat;
+            data.PolyunsaturatedFatUnitId = item.PolyunsaturatedFatUnitId;
+            data.Potassium = item.Potassium;
+            data.PotassiumUnitId = item.PotassiumUnitId;
+            data.Protein = item.Protein;
+            data.ProteinUnitId = item.ProteinUnitId;
+            data.SaturatedFat = item.SaturatedFat;
+            data.SaturatedFatUnitId = item.SaturatedFatUnitId;
+            data.Sodium = item.Sodium;
+            data.SodiumUnitId = item.SodiumUnitId;
+            data.Sugars = item.Sugars;
+            data.SugarsUnitId = item.SugarsUnitId;
+            data.TotalFat = item.TotalFat;
+            data.TotalFatUnitId = item.TotalFatUnitId;
+            data.TransFat = item.TransFat;
+            data.TransFatUnitId = item.TransFatUnitId;
+            data.VitaminCUnitId = item.VitaminCUnitId;
             var count = db.SaveChanges();
         }
 
@@ -190,50 +386,5 @@ namespace Rule.DalEfCore
                 db.SaveChanges();
             }
         }
-    }
-
-    public class Meal_FoodItemsData
-    {
-        public int Id { get; set; }
-        public string Meal_FoodItemsname { get; set; }
-        public string Email { get; set; }
-        public string Password { get; set; }
-        public string? FullName { get; set; }
-        public string? PublicEmail { get; set; }
-        public string? Bio { get; set; }
-        public string? LinkdInProfileURL { get; set; }
-        public string? TwitterMeal_FoodItemsName { get; set; }
-        public string? Company { get; set; }
-        public string? Location { get; set; }
-
-        public string? Entered_By { get; set; }
-        public string? Modified_By { get; set; }
-        public int? Default_Role_Id { get; set; }
-        public string Invitation_Code { get; set; }
-        //public int? org_id { get; set; }
-        //public int? masjid_id { get; set; }
-        public string? First_Name { get; set; }
-        public string? Middle_Name { get; set; }
-        public string? Last_Name { get; set; }
-        public string? Phone { get; set; }
-        public string? Street_No { get; set; }
-        public string? StreetName { get; set; }
-        public string? City { get; set; }
-        public string? State { get; set; }
-        public string? Country { get; set; }
-        public string? ZipCode { get; set; }
-        public string? DOB { get; set; }
-        public string? HomePhone { get; set; }
-        public string? WorkPhone { get; set; }
-        public string? StreetAddress { get; set; }
-        public string? AptNo { get; set; }
-        public string? FacebookProfile { get; set; }
-        public string? About { get; set; }
-        public int IsForwardAllowed { get; set; }
-        public int GroupRequest { get; set; }
-        public int AllowGroupJoin { get; set; }
-        public string? Meal_FoodItemsToken { get; set; }
-        public string? ImageLink { get; set; }
-        public string[]? Roles { get; set; }
     }
 }

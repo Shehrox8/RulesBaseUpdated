@@ -79,7 +79,14 @@ namespace Rule.Library
             get { return GetProperty(Updated_dtProperty); }
             private set { LoadProperty(Updated_dtProperty, value); }
         }
-
+        public static readonly PropertyInfo<int> ActiveProperty =
+RegisterProperty<int>(nameof(Active));
+        [Display(Name = "Active")]
+        public int Active
+        {
+            get { return GetProperty(ActiveProperty); }
+            private set { LoadProperty(ActiveProperty, value); }
+        }
         public override string ToString()
         {
             return Id + ", " + Name;
@@ -97,6 +104,7 @@ namespace Rule.Library
             Created_dt = item.Created_dt;
             Updated_by = item.Updated_by;
             Updated_dt = item.Updated_dt;
+            Active = item.Active;
         }
     }
 }

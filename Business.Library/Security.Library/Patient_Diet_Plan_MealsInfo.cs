@@ -66,7 +66,14 @@ namespace Rule.Library
             get { return GetProperty(Serving_UnitProperty); }
             private set { LoadProperty(Serving_UnitProperty, value); }
         }
-
+        public static readonly PropertyInfo<int?> Serving_Unit_IdProperty =
+RegisterProperty<int?>(nameof(Serving_Unit_Id));
+        [Display(Name = "Serving_Unit_Id")]
+        public int? Serving_Unit_Id
+        {
+            get { return GetProperty(Serving_Unit_IdProperty); }
+            private set { LoadProperty(Serving_Unit_IdProperty, value); }
+        }
         public static readonly PropertyInfo<int?> Time_IdProperty = RegisterProperty<int?>(c => c.Time_Id);
         [Display(Name = "Time_Id")]
         public int? Time_Id
@@ -201,6 +208,7 @@ RegisterProperty<List<Meal_FoodItemsDto>>(c => c.Food_Item);
            Time_Name = item.Time_Name;
             //Food_Item = item.Food_Items;
             Sequence_No = item.Sequence_No;
+            Serving_Unit_Id = item.Serving_Unit_Id;
         }
     }
 }

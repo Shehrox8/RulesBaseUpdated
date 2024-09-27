@@ -75,6 +75,14 @@ RegisterProperty<string?>(nameof(Standard_Unit));
             set { SetProperty(Standard_UnitProperty, value); }
         }
 
+        public static readonly PropertyInfo<int?> Standard_Unit_IdProperty =
+RegisterProperty<int?>(nameof(Standard_Unit_Id));
+        [Display(Name = "Standard_Unit_Id")]
+        public int? Standard_Unit_Id
+        {
+            get { return GetProperty(Standard_Unit_IdProperty); }
+            set { SetProperty(Standard_Unit_IdProperty, value); }
+        }
         public static readonly PropertyInfo<int?> User_Friendly_QuantityProperty =
 RegisterProperty<int?>(nameof(User_Friendly_Quantity));
         [Display(Name = "User_Friendly_Quantity")]
@@ -146,10 +154,6 @@ RegisterProperty<NutritionFacts>(nameof(NutritionFacts));
         }
 
 
-        //public override string ToString()
-        //{
-        //    return Id + ": " + Description;
-        //}
 
         public class Factory
         {
@@ -375,6 +379,7 @@ RegisterProperty<NutritionFacts>(nameof(NutritionFacts));
                     Created_dt = data.Created_dt;
                     Updated_by = data.Updated_by;
                     Updated_dt = data.Updated_dt;
+                    Standard_Unit_Id = data.Standard_Unit_Id;
                     NutritionFacts = childDataPortal.FetchChild(Id);
                     
                 }
@@ -407,6 +412,7 @@ RegisterProperty<NutritionFacts>(nameof(NutritionFacts));
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,
                         Updated_dt = Updated_dt,
+                        Standard_Unit_Id= Standard_Unit_Id,
                     };
                     dal.Insert(item);
                     Id = item.Id;
@@ -441,7 +447,7 @@ RegisterProperty<NutritionFacts>(nameof(NutritionFacts));
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,
                         Updated_dt = Updated_dt,
-
+                        Standard_Unit_Id = Standard_Unit_Id,
                         // LastChanged = this.TimeStamp
                     };
                     dal.Update(item);

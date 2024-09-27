@@ -7,6 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="DbScripts\**" />
+    <EmbeddedResource Remove="DbScripts\**" />
+    <None Remove="DbScripts\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Csla" Version="7.0.3" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="7.0.3" />
     <PackageReference Include="MySql.EntityFrameworkCore" Version="7.0.2" />
@@ -15,10 +21,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\MuslimCommunity.Dal\Rule.Dal.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="DbScripts\" />
   </ItemGroup>
 
 </Project>

@@ -401,7 +401,7 @@ else
         {
 
             await vmModule.RefreshAsync(() => ModuleListPortal.FetchAsync());
-            await vmSeverity.RefreshAsync(() => SeverityListPortal.FetchAsync());
+            await vmSeverity.RefreshAsync(() => SeverityListPortal.FetchAsync(true));
             if (vmModule.Model.Any())
             {
                 ModuleSelected = vmModule.Model.First().Table_Name;

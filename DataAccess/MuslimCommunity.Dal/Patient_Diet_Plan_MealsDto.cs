@@ -15,6 +15,7 @@ namespace Rule.Dal
         public int Day_id { get; set; }
         public double? Serving_Size { get; set; }
         public string? Serving_Unit { get; set; }
+        public int? Serving_Unit_Id { get; set; }
         public string? Created_by { get; set; }
         public string? Meal_Name { get; set; }
         public string? Meal_Description { get; set; }

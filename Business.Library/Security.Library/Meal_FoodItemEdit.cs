@@ -72,7 +72,14 @@ RegisterProperty<string?>(nameof(Serving_Unit));
             get { return GetProperty(Serving_UnitProperty); }
             set { SetProperty(Serving_UnitProperty, value); }
         }
-
+        public static readonly PropertyInfo<int?> Serving_Unit_IdProperty =
+RegisterProperty<int?>(nameof(Serving_Unit_Id));
+        [Display(Name = "Serving_Unit_Id")]
+        public int? Serving_Unit_Id
+        {
+            get { return GetProperty(Serving_Unit_IdProperty); }
+            set { SetProperty(Serving_Unit_IdProperty, value); }
+        }
         public static readonly PropertyInfo<int> Sequence_noProperty =
 RegisterProperty<int>(nameof(Sequence_no));
         [Display(Name = "Sequence_no")]
@@ -355,6 +362,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     Created_dt = data.Created_dt;
                     Updated_by = data.Updated_by;
                     Updated_dt = data.Updated_dt;
+                    Serving_Unit_Id = data.Serving_Unit_Id;
                 }
             }
             catch (Exception ex)
@@ -382,6 +390,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     Created_dt = data.Created_dt;
                     Updated_by = data.Updated_by;
                     Updated_dt = data.Updated_dt;
+                    Serving_Unit_Id = data.Serving_Unit_Id;
                 }
             }
             catch (Exception ex)
@@ -402,8 +411,9 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                 using (BypassPropertyChecks)
                 {
                     var fooditems = fooditemdal.FetchCalories(FoodItem_id);
-                    Calories = (Convert.ToDouble (fooditems.Calories)/fooditems.Standard_Quantity)* Serving_Size;
+                    Calories = (Convert.ToDouble (fooditems.Calories))* Serving_Size;
                     Serving_Unit =  fooditems.Standard_Unit;
+                    Serving_Unit_Id = fooditems.Standard_Unit_Id;
                     var item = new Meal_FoodItemsDto
                     {
                         Id = Id,
@@ -417,6 +427,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,
                         Updated_dt = Updated_dt,
+                        Serving_Unit_Id = Serving_Unit_Id,
                     };
                     dal.Insert(item);
 
@@ -463,7 +474,9 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                 using (BypassPropertyChecks)
                 {
                     var fooditems = foodItemDal.FetchCalories(FoodItem_id);
-                    Calories = (Convert.ToDouble(fooditems.Calories) / fooditems.Standard_Quantity) * Serving_Size;
+                    Calories = (Convert.ToDouble(fooditems.Calories)) * Serving_Size;
+                    Serving_Unit = fooditems.Standard_Unit;
+                    Serving_Unit_Id = fooditems.Standard_Unit_Id;
                     var item = new Meal_FoodItemsDto
                     {
                         Id = Id,
@@ -477,7 +490,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,
                         Updated_dt = Updated_dt,
-
+                        Serving_Unit_Id = Serving_Unit_Id,
                         // LastChanged = this.TimeStamp
                     };
                     dal.Update(item);

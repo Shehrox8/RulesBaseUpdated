@@ -160,6 +160,7 @@ namespace RuleAPI.Controllers
             data.Sequence_no = item.Sequence_no;
             data.Serving_Size = item.Serving_Size;
             data.Serving_Unit = item.Serving_Unit;
+            data.Serving_Unit_Id = item.Serving_Unit_Id;
             data.Created_by = item.Created_by;
             data.Updated_by = item.Updated_by;
             data.Updated_dt = item.Updated_dt;

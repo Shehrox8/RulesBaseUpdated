@@ -42,7 +42,8 @@ namespace Rule.DalEfCore
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
                              Time_Id = r.Time_Id,
-                             Sequence_No = r.Sequence_No
+                             Sequence_No = r.Sequence_No,
+                             Serving_Unit_Id = r.Serving_Unit_Id,
 
                          };
             
@@ -68,7 +69,8 @@ namespace Rule.DalEfCore
                               Updated_by = r.Updated_by,
                               Updated_dt = r.Updated_dt,
                               Time_Id = r.Time_Id,
-                              Sequence_No = r.Sequence_No
+                              Sequence_No = r.Sequence_No,
+                              Serving_Unit_Id = r.Serving_Unit_Id,
 
 
 
@@ -99,10 +101,8 @@ namespace Rule.DalEfCore
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
                              Time_Id = r.Time_Id,
-                             Sequence_No = r.Sequence_No
-
-
-
+                             Sequence_No = r.Sequence_No,
+                             Serving_Unit_Id = r.Serving_Unit_Id,
                          };
 
             return result.ToList();
@@ -128,7 +128,7 @@ namespace Rule.DalEfCore
                              Updated_dt = r.Updated_dt,
                              Sequence_No = r.Sequence_No,
                              Time_Id = r.Time_Id,
-
+                             Serving_Unit_Id = r.Serving_Unit_Id,
 
                          };
 
@@ -165,8 +165,8 @@ namespace Rule.DalEfCore
                              Updated_dt = r.Updated_dt,
                              Time_Id = r.Time_Id,
                              Time_Name = t.Name,
-                             Sequence_No = r.Sequence_No
-
+                             Sequence_No = r.Sequence_No,
+                             Serving_Unit_Id = r.Serving_Unit_Id,
                          };
 
             return result.ToList();
@@ -191,8 +191,8 @@ namespace Rule.DalEfCore
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
                              Time_Id = r.Time_Id,
-                             Sequence_No = r.Sequence_No
-
+                             Sequence_No = r.Sequence_No,
+                             Serving_Unit_Id = r.Serving_Unit_Id,
 
 
                          };
@@ -219,8 +219,8 @@ namespace Rule.DalEfCore
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
                              Time_Id = r.Time_Id,
-                             Sequence_No = r.Sequence_No
-
+                             Sequence_No = r.Sequence_No,
+                             Serving_Unit_Id = r.Serving_Unit_Id,
 
 
                          };
@@ -251,7 +251,8 @@ namespace Rule.DalEfCore
                 Updated_by = item.Updated_by,
                 Updated_dt = item.Updated_dt,
                 Time_Id = item.Time_Id,
-                Sequence_No = item.Sequence_No
+                Sequence_No = item.Sequence_No,
+                Serving_Unit_Id = item.Serving_Unit_Id,
             };
 
             db.Patient_Diet_Plan_Meals.Add(newItem);
@@ -282,7 +283,7 @@ namespace Rule.DalEfCore
             data.Updated_dt = item.Updated_dt;
             data.Time_Id = item.Time_Id;
             data.Sequence_No = item.Sequence_No;
-
+            data.Serving_Unit_Id = item.Serving_Unit_Id;
             var count = db.SaveChanges();
         }
 

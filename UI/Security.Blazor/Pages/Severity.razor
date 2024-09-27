@@ -68,7 +68,27 @@ else
                                         <GridColumn Field=@nameof(SeverityInfo.Name) HeaderText="Type" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
                                         <GridColumn Field=@nameof(SeverityInfo.Code) HeaderText="Code" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
                                         <GridColumn Field=@nameof(SeverityInfo.Description) HeaderText="Description" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
-                                       
+                                        <GridColumn Field=@nameof(SeverityInfo.Active) HeaderText="Status" TextAlign="TextAlign.Center" Width="auto">
+                                            <Template Context="active">
+                                                @{
+                                                    var data = active as RulesInfo;
+                                                    if (data != null)
+                                                    {
+                                                        <div>
+                                                            @if (data.Active == 1)
+                                                            {
+                                                                <label class="badge" style="font-size: 1em; background-color: #22BB33"> Active </label>
+                                                            }
+                                                            else
+                                                            {
+                                                                <label class="badge" style="font-size: 1em; background-color: #BB2124"> In Active </label>
+                                                            }
+
+                                                        </div>
+                                                    }
+                                                }
+                                            </Template>
+                                        </GridColumn>
                                        
                                         <GridColumn HeaderText="Action" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
                                             <Template Context="fee">

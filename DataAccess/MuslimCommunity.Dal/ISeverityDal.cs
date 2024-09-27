@@ -8,6 +8,7 @@ namespace Rule.Dal
     public interface ISeverityDal
     {
         List<SeverityDto> Fetch();
+        List<SeverityDto> FetchActive();
         SeverityDto Fetch(int id);
         List<SeverityDto> FetchForName(string Name);
         bool Exists(int id);

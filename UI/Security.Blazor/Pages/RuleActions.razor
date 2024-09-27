@@ -226,7 +226,7 @@
     private int SelectedActionIdForEdit = 0;
     protected override async Task OnParametersSetAsync()
     {
-        await vmSeverity.RefreshAsync(() => SeverityListPortal.FetchAsync());
+        await vmSeverity.RefreshAsync(() => SeverityListPortal.FetchAsync(true));
         await vm.RefreshAsync(() => ActionTakersPortal.FetchAsync());
         await vmActionsCatList.RefreshAsync(() => actionscatListPortal.FetchAsync(false));
         await vmActionsList.RefreshAsync(() => actionsListPortal.FetchAsync());

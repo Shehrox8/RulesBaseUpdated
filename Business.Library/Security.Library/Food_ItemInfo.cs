@@ -50,7 +50,14 @@ namespace Rule.Library
             get { return GetProperty(Standard_UnitProperty); }
             private set { LoadProperty(Standard_UnitProperty, value); }
         }
-
+        public static readonly PropertyInfo<int?> Standard_Unit_IdProperty =
+RegisterProperty<int?>(nameof(Standard_Unit_Id));
+        [Display(Name = "Standard_Unit_Id")]
+        public int? Standard_Unit_Id
+        {
+            get { return GetProperty(Standard_Unit_IdProperty); }
+            private set { LoadProperty(Standard_Unit_IdProperty, value); }
+        }
         public static readonly PropertyInfo<int?> User_Friendly_QuantityProperty = RegisterProperty<int?>(c => c.User_Friendly_Quantity);
         [Display(Name = "User_Friendly_Quantity")]
         public int? User_Friendly_Quantity
@@ -132,6 +139,7 @@ namespace Rule.Library
             Created_dt = item.Created_dt;
             Updated_by = item.Updated_by;
             Updated_dt = item.Updated_dt;
+            Standard_Unit_Id = item.Standard_Unit_Id;
         }
     }
 }

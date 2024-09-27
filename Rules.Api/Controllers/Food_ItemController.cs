@@ -75,7 +75,20 @@ namespace RuleAPI.Controllers
             }
             return Ok(obj);
         }
-
+        [HttpGet("{pageSize}/{currentPage}")]
+        public async Task<IActionResult> GetPaginated(int pageSize, int currentPage)
+        {
+            if(pageSize == 0 || currentPage == 0)
+            {
+                return NotFound();
+            }
+            var obj = await _dataPortalList.FetchAsync(null, pageSize, currentPage);
+            if (obj == null)
+            {
+                return NotFound();
+            }
+            return Ok(obj);
+        }
         [HttpGet("{id}")]
         public async Task<IActionResult> GetFoodItems(int Id)
         {
@@ -149,9 +162,37 @@ namespace RuleAPI.Controllers
             data.Created_by = item.Created_by;
             data.Updated_by = item.Updated_by;
             data.Updated_dt = item.Updated_dt;
+            data.Standard_Unit_Id = item.Standard_Unit_Id;
         }
-
-
+        [HttpGet("GetForName/{Name}")]
+        public async Task<IActionResult> GetForName(string name)
+        {
+            if (string.IsNullOrEmpty(name))
+            {
+                return BadRequest();
+            }
+            var obj = await _dataPortalList.FetchAsync(name,0,0);
+            if (obj == null)
+            {
+                return NotFound();
+            }
+            return Ok(obj);
+        }
+        [HttpGet("GetForName/{name}/{pageSize}/{currentPage}")]
+        public async Task<IActionResult> GetForuserIdPaginated(string name, int pageSize, int currentPage)
+        {
+            if (string.IsNullOrEmpty(name) || pageSize == 0 && currentPage == 0)
+            {
+                return BadRequest();
+            }
+            var obj = await _dataPortalList.FetchAsync(name, pageSize, currentPage);
+            if (obj == null)
+            {
+                return NotFound();
+            }
+          
+            return Ok(obj);
+        }
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {

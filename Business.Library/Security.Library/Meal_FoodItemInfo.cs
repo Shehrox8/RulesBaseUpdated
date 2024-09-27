@@ -49,7 +49,14 @@ namespace Rule.Library
             get { return GetProperty(Serving_UnitProperty); }
             private set { LoadProperty(Serving_UnitProperty, value); }
         }
-
+        public static readonly PropertyInfo<int?> Serving_Unit_IdProperty =
+RegisterProperty<int?>(nameof(Serving_Unit_Id));
+        [Display(Name = "Serving_Unit_Id")]
+        public int? Serving_Unit_Id
+        {
+            get { return GetProperty(Serving_Unit_IdProperty); }
+            private set { LoadProperty(Serving_Unit_IdProperty, value); }
+        }
         public static readonly PropertyInfo<int> Sequence_noProperty = RegisterProperty<int>(c => c.Sequence_no);
         [Display(Name = "Sequence_no")]
         public int Sequence_no
@@ -145,6 +152,7 @@ namespace Rule.Library
             Updated_dt = item.Updated_dt;
             Food_Item_Name = item.Food_item_Name;
             Food_Item_Description = item.Food_item_Description;
+            Serving_Unit_Id = item.Serving_Unit_Id;
         }
     }
 }

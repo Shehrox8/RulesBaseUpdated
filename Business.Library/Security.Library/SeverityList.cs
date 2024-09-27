@@ -60,7 +60,7 @@ namespace Rule.Library
         }
 
         [Fetch]
-        private void Fetch(string Name, [Inject] ISeverityDal dal,
+        private void Fetch(string Name ,[Inject] ISeverityDal dal,
                    [Inject] IChildDataPortal<SeverityInfo> childDataPortal)
         {
             //ControlInfo obhControlInfo = ControlList.GetControlList("PRIVATE_KEY").First<ControlInfo>();//Added Latest
@@ -85,25 +85,31 @@ namespace Rule.Library
 
             }
         }
+        [Fetch]
+        private void Fetch(bool onlyActive ,[Inject] ISeverityDal dal,
+                [Inject] IChildDataPortal<SeverityInfo> childDataPortal)
+        {
+            //ControlInfo obhControlInfo = ControlList.GetControlList("PRIVATE_KEY").First<ControlInfo>();//Added Latest
+
+            using (LoadListMode)
+            {
+                List<SeverityDto> list = null;
+                if (onlyActive)
+                    list = dal.FetchActive();
+                else
+
+                    list = dal.Fetch();
 
 
+                foreach (var item in list)
+                {
 
-        //[Fetch]
-        //private void Fetch(int orgadmin_Id, int Severityadmin_Id, [Inject] ISeverityDal dal)
-        //{
-        //    using (LoadListMode)
-        //    {
-        //        List<Dal.SeverityDto> list = null;
-        //        if (orgadmin_Id >= 1)
-        //            list = dal.FetchForOrgAdmin(orgadmin_Id);
-        //        else if (Severityadmin_Id >= 1)
-        //            list = dal.FetchForSeverityAdmin(Severityadmin_Id);
-        //        else
-        //            list = dal.Fetch();
+                    Add(childDataPortal.FetchChild(item));
+                }
+                //Add(DataPortal.FetchChild<EDocumentsInfo>(item, obhControlInfo.control_data));
 
-        //        foreach (var item in list)
-        //            Add(DataPortal.FetchChild<SeverityInfo>(item));
-        //    }
-        //}
+            }
+        }
+
     }
 }

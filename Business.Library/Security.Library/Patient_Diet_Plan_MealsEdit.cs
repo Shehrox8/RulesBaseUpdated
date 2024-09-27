@@ -99,7 +99,14 @@ RegisterProperty<string?>(nameof(Serving_Unit));
             get { return GetProperty(Serving_UnitProperty); }
             set { SetProperty(Serving_UnitProperty, value); }
         }
-
+        public static readonly PropertyInfo<int?> Serving_Unit_IdProperty =
+RegisterProperty<int?>(nameof(Serving_Unit_Id));
+        [Display(Name = "Serving_Unit_Id")]
+        public int? Serving_Unit_Id
+        {
+            get { return GetProperty(Serving_Unit_IdProperty); }
+            set { SetProperty(Serving_Unit_IdProperty, value); }
+        }
 
 
         public static readonly PropertyInfo<int?> Sequence_NoProperty =
@@ -436,6 +443,7 @@ RegisterProperty<string?>(nameof(Time_Name));
                     Updated_dt = data.Updated_dt;
                     Time_id = data.Time_Id;
                     Sequence_No = data.Sequence_No;
+                    Serving_Unit_Id = data.Serving_Unit_Id;
                 }
             }
             catch (Exception ex)
@@ -471,6 +479,7 @@ RegisterProperty<string?>(nameof(Time_Name));
                     Updated_dt = data.Updated_dt;
                     Time_id = data.Time_Id;
                     Sequence_No = data.Sequence_No;
+                    Serving_Unit_Id = data.Serving_Unit_Id;
                 }
             }
             catch (Exception ex)
@@ -502,6 +511,7 @@ RegisterProperty<string?>(nameof(Time_Name));
                         Updated_dt = Updated_dt,
                         Time_Id = Time_id,
                         Sequence_No = Sequence_No,
+                        Serving_Unit_Id = Serving_Unit_Id,
                     };
                     dal.Insert(item);
                     Id = item.Id;
@@ -537,7 +547,7 @@ RegisterProperty<string?>(nameof(Time_Name));
                         Updated_dt = Updated_dt,
                         Time_Id = Time_id,
                         Sequence_No = Sequence_No,
-
+                        Serving_Unit_Id = Serving_Unit_Id,
 
                         // LastChanged = this.TimeStamp
                     };

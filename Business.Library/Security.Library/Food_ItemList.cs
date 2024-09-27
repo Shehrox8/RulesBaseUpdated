@@ -5,12 +5,36 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Csla.Server;
 using Rule.Dal;
+using Csla.Core;
 
 namespace Rule.Library
 {
     [Serializable()]
-    public class Food_ItemList : ReadOnlyListBase<Food_ItemList, Food_ItemInfo>
+    public class Food_ItemList : ReadOnlyListBase<Food_ItemList, Food_ItemInfo>, IReportTotalRowCount
     {
+        #region IReportTotalRowCount Members
+        private int _totalRowCount;
+
+        /// <summary>
+
+        /// TotalRowCount - this property returns the total row count for the initial list that passed to the
+
+        /// constructor.
+
+        /// </summary>
+
+        int IReportTotalRowCount.TotalRowCount
+        {
+            get { return _totalRowCount; }
+
+        }
+
+        public int TotalRecordCount
+        {
+            get { return _totalRowCount; }
+        }
+
+        #endregion
         public void RemoveChild(int Id)
         {
             var iro = IsReadOnly;
@@ -85,25 +109,39 @@ namespace Rule.Library
 
             }
         }
+        [Fetch]
+        private void Fetch(string Name, int pageSize, int currentPage, [Inject] IFood_ItemDal dal,
+                 [Inject] IChildDataPortal<Food_ItemInfo> childDataPortal)
+        {
+
+            using (LoadListMode)
+            {
+                int totalCount = 0;
+                List<Food_ItemDto> list = null;
+                //    if (Name == null)
+                if (string.IsNullOrEmpty(Name) && pageSize == 0 && currentPage == 0)
+                    list = dal.Fetch();
+                else if (string.IsNullOrEmpty(Name) && pageSize != 0 && currentPage != 0)
+                {
+                    list = dal.FetchPaginated(pageSize,currentPage,ref  totalCount);
+                    _totalRowCount = totalCount;
+                }
+                else if (!string.IsNullOrEmpty(Name) && pageSize != 0 && currentPage != 0)
+                {
+                    list = dal.FetchPaginated(pageSize, currentPage, ref totalCount);
+                    _totalRowCount = totalCount;
+                }
+                else
+                list = dal.FetchForName(Name);
 
 
+                foreach (var item in list)
+                {
 
-        //[Fetch]
-        //private void Fetch(int orgadmin_Id, int Food_Itemadmin_Id, [Inject] IFood_ItemDal dal)
-        //{
-        //    using (LoadListMode)
-        //    {
-        //        List<Dal.Food_ItemDto> list = null;
-        //        if (orgadmin_Id >= 1)
-        //            list = dal.FetchForOrgAdmin(orgadmin_Id);
-        //        else if (Food_Itemadmin_Id >= 1)
-        //            list = dal.FetchForFood_ItemAdmin(Food_Itemadmin_Id);
-        //        else
-        //            list = dal.Fetch();
+                    Add(childDataPortal.FetchChild(item));
+                }
 
-        //        foreach (var item in list)
-        //            Add(DataPortal.FetchChild<Food_ItemInfo>(item));
-        //    }
-        //}
+            }
+        }
     }
 }

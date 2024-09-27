@@ -103,6 +103,14 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             set { SetProperty(Updated_dtProperty, value); }
         }
 
+        public static readonly PropertyInfo<int> ActiveProperty =
+RegisterProperty<int>(nameof(Active));
+        [Display(Name = "Active")]
+        public int Active
+        {
+            get { return GetProperty(ActiveProperty); }
+            set { SetProperty(ActiveProperty, value); }
+        }
 
         //public override string ToString()
         //{
@@ -328,6 +336,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     Created_dt = data.Created_dt;
                     Updated_by = data.Updated_by;
                     Updated_dt = data.Updated_dt;
+                    Active = data.Active;
                 }
             }
             catch (Exception ex)
@@ -354,6 +363,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,
                         Updated_dt = Updated_dt,
+                        Active = Active
                     };
                     dal.Insert(item);
                     Id = item.Id;
@@ -384,7 +394,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,
                         Updated_dt = Updated_dt,
-
+                        Active= Active
                         // LastChanged = this.SeverityStamp
                     };
                     dal.Update(item);

@@ -10,12 +10,7 @@ namespace Rule.DalEfCore
 {
     public class SeverityDal : ISeverityDal
     {
-        /*  private static readonly List<SeverityData> Severity = new List<SeverityData>
-            {
-              new SeverityData { Severityname = "manager", Password = "manager", Roles = new string[] { "ProjectManager" }},
-              new SeverityData { Severityname = "admin", Password = "admin", Roles = new string[] { "Administrator" }}
-            };
-          */
+       
 
         private readonly SecurityDBContext db;
        
@@ -37,13 +32,33 @@ namespace Rule.DalEfCore
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,
-                             Updated_dt = r.Updated_dt
+                             Updated_dt = r.Updated_dt,
+                             Active = r.Active,
 
                          };
             
             return result.ToList();
         }
+        public List<SeverityDto> FetchActive()
+        {
+            var result = from r in db.Severity
+                         where r.Active == 1
+                         select new SeverityDto
+                         {
+                             Id = r.Id,
+                             Name = r.Name,
+                             Code = r.Code,
+                             Description = r.Description,
+                             Created_by = r.Created_by,
+                             Created_dt = r.Created_dt,
+                             Updated_by = r.Updated_by,
+                             Updated_dt = r.Updated_dt,
+                             Active = r.Active,
 
+                         };
+
+            return result.ToList();
+        }
 
         public SeverityDto Fetch(int id)
         {
@@ -58,7 +73,8 @@ namespace Rule.DalEfCore
                               Created_by = r.Created_by,
                               Created_dt = r.Created_dt,
                               Updated_by = r.Updated_by,
-                              Updated_dt = r.Updated_dt
+                              Updated_dt = r.Updated_dt,
+                              Active = r.Active,
 
 
 
@@ -81,7 +97,8 @@ namespace Rule.DalEfCore
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,
-                             Updated_dt = r.Updated_dt
+                             Updated_dt = r.Updated_dt,
+                             Active = r.Active,
 
 
                          };
@@ -107,6 +124,7 @@ namespace Rule.DalEfCore
                 Created_dt = item.Created_dt,
                 Updated_by = item.Updated_by,
                 Updated_dt = item.Updated_dt,
+                Active = item.Active,
             };
 
             db.Severity.Add(newItem);
@@ -132,7 +150,7 @@ namespace Rule.DalEfCore
             data.Created_dt = item.Created_dt;
             data.Updated_by = item.Updated_by;
             data.Updated_dt = item.Updated_dt;
-
+            data.Active = item.Active;
             var count = db.SaveChanges();
         }
 
@@ -143,7 +161,7 @@ namespace Rule.DalEfCore
                         select r).FirstOrDefault();
             if (data != null)
             {
-                db.Severity.Remove(data);
+                data.Active = 0;
                 db.SaveChanges();
             }
         }
