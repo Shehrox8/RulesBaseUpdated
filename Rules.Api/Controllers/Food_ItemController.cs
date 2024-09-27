@@ -160,9 +160,44 @@ namespace RuleAPI.Controllers
             data.User_Friendly_Unit = item.User_Friendly_Unit;
             data.Active = item.Active;
             data.Created_by = item.Created_by;
+            data.Created_dt = item.Created_dt;
             data.Updated_by = item.Updated_by;
             data.Updated_dt = item.Updated_dt;
             data.Standard_Unit_Id = item.Standard_Unit_Id;
+            data.Calcium = item.Calcium;
+            data.CalciumUnitId = item.CalciumUnitId;
+            data.Calories = item.Calories;
+            data.CaloriesUnitId = item.CaloriesUnitId;
+            data.Carbs = item.Carbs;
+            data.CarbUnitId = item.CarbUnitId;
+            data.Cholesterol = item.Cholesterol;
+            data.CholesterolUnitId = item.CholesterolUnitId;
+            data.VitaminC = item.VitaminC;
+            data.VitaminA = item.VitaminA;
+            data.VitaminAUnitId = item.VitaminAUnitId;
+            data.DietaryFiber = item.DietaryFiber;
+            data.DietaryFiberUnitId = item.DietaryFiberUnitId;
+            data.Iron = item.Iron;
+            data.IronUnitId = item.IronUnitId;
+            data.MonounsaturatedFatUnitId = item.MonounsaturatedFatUnitId;
+            data.MonounsaturatedFat = item.MonounsaturatedFat;
+            data.PolyunsaturatedFat = item.PolyunsaturatedFat;
+            data.PolyunsaturatedFatUnitId = item.PolyunsaturatedFatUnitId;
+            data.Potassium = item.Potassium;
+            data.PotassiumUnitId = item.PotassiumUnitId;
+            data.Protein = item.Protein;
+            data.ProteinUnitId = item.ProteinUnitId;
+            data.SaturatedFat = item.SaturatedFat;
+            data.SaturatedFatUnitId = item.SaturatedFatUnitId;
+            data.Sodium = item.Sodium;
+            data.SodiumUnitId = item.SodiumUnitId;
+            data.Sugars = item.Sugars;
+            data.SugarsUnitId = item.SugarsUnitId;
+            data.TotalFat = item.TotalFat;
+            data.TotalFatUnitId = item.TotalFatUnitId;
+            data.TransFat = item.TransFat;
+            data.TransFatUnitId = item.TransFatUnitId;
+            data.VitaminCUnitId = item.VitaminCUnitId;
         }
         [HttpGet("GetForName/{Name}")]
         public async Task<IActionResult> GetForName(string name)

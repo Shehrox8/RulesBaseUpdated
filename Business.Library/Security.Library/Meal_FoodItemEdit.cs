@@ -88,16 +88,6 @@ RegisterProperty<int>(nameof(Sequence_no));
             get { return GetProperty(Sequence_noProperty); }
             set { SetProperty(Sequence_noProperty, value); }
         }
-
-        public static readonly PropertyInfo<double?> CaloriesProperty =
-RegisterProperty<double?>(nameof(Calories));
-        [Display(Name = "Calories")]
-        public double? Calories
-        {
-            get { return GetProperty(CaloriesProperty); }
-            set { SetProperty(CaloriesProperty, value); }
-        }
-
         public static readonly PropertyInfo<string?> Created_byProperty =
   RegisterProperty<string?>(nameof(Created_by));
         [Display(Name = "Created_by")]
@@ -134,6 +124,311 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             set { SetProperty(Updated_dtProperty, value); }
         }
 
+
+        public static readonly PropertyInfo<double?> CarbsProperty =
+            RegisterProperty<double?>(nameof(Carbs));
+        [Display(Name = "Carbs")]
+        public double? Carbs
+        {
+            get { return GetProperty(CarbsProperty); }
+            set { SetProperty(CarbsProperty, value); }
+        }
+
+        public static readonly PropertyInfo<int?> CarbUnitIdProperty =
+            RegisterProperty<int?>(nameof(CarbUnitId));
+        [Display(Name = "Carb Unit Id")]
+        public int? CarbUnitId
+        {
+            get { return GetProperty(CarbUnitIdProperty); }
+            set { SetProperty(CarbUnitIdProperty, value); }
+        }
+
+        public static readonly PropertyInfo<double?> CalciumProperty =
+            RegisterProperty<double?>(nameof(Calcium));
+        [Display(Name = "Calcium")]
+        public double? Calcium
+        {
+            get { return GetProperty(CalciumProperty); }
+            set { SetProperty(CalciumProperty, value); }
+        }
+
+        public static readonly PropertyInfo<int?> CalciumUnitIdProperty =
+            RegisterProperty<int?>(nameof(CalciumUnitId));
+        [Display(Name = "Calcium Unit Id")]
+        public int? CalciumUnitId
+        {
+            get { return GetProperty(CalciumUnitIdProperty); }
+            set { SetProperty(CalciumUnitIdProperty, value); }
+        }
+
+        public static readonly PropertyInfo<double?> CholesterolProperty =
+            RegisterProperty<double?>(nameof(Cholesterol));
+        [Display(Name = "Cholesterol")]
+        public double? Cholesterol
+        {
+            get { return GetProperty(CholesterolProperty); }
+            set { SetProperty(CholesterolProperty, value); }
+        }
+
+        public static readonly PropertyInfo<int?> CholesterolUnitIdProperty =
+            RegisterProperty<int?>(nameof(CholesterolUnitId));
+        [Display(Name = "Cholesterol Unit Id")]
+        public int? CholesterolUnitId
+        {
+            get { return GetProperty(CholesterolUnitIdProperty); }
+            set { SetProperty(CholesterolUnitIdProperty, value); }
+        }
+
+        public static readonly PropertyInfo<double?> DietaryFiberProperty =
+            RegisterProperty<double?>(nameof(DietaryFiber));
+        [Display(Name = "Dietary Fiber")]
+        public double? DietaryFiber
+        {
+            get { return GetProperty(DietaryFiberProperty); }
+            set { SetProperty(DietaryFiberProperty, value); }
+        }
+
+        public static readonly PropertyInfo<int?> DietaryFiberUnitIdProperty =
+            RegisterProperty<int?>(nameof(DietaryFiberUnitId));
+        [Display(Name = "Dietary Fiber Unit Id")]
+        public int? DietaryFiberUnitId
+        {
+            get { return GetProperty(DietaryFiberUnitIdProperty); }
+            set { SetProperty(DietaryFiberUnitIdProperty, value); }
+        }
+
+        public static readonly PropertyInfo<double?> SaturatedFatProperty =
+            RegisterProperty<double?>(nameof(SaturatedFat));
+        [Display(Name = "Saturated Fat")]
+        public double? SaturatedFat
+        {
+            get { return GetProperty(SaturatedFatProperty); }
+            set { SetProperty(SaturatedFatProperty, value); }
+        }
+
+        public static readonly PropertyInfo<int?> SaturatedFatUnitIdProperty =
+            RegisterProperty<int?>(nameof(SaturatedFatUnitId));
+        [Display(Name = "Saturated Fat Unit Id")]
+        public int? SaturatedFatUnitId
+        {
+            get { return GetProperty(SaturatedFatUnitIdProperty); }
+            set { SetProperty(SaturatedFatUnitIdProperty, value); }
+        }
+
+        public static readonly PropertyInfo<double?> PolyunsaturatedFatProperty =
+            RegisterProperty<double?>(nameof(PolyunsaturatedFat));
+        [Display(Name = "Polyunsaturated Fat")]
+        public double? PolyunsaturatedFat
+        {
+            get { return GetProperty(PolyunsaturatedFatProperty); }
+            set { SetProperty(PolyunsaturatedFatProperty, value); }
+        }
+
+        public static readonly PropertyInfo<int?> PolyunsaturatedFatUnitIdProperty =
+            RegisterProperty<int?>(nameof(PolyunsaturatedFatUnitId));
+        [Display(Name = "Polyunsaturated Fat Unit Id")]
+        public int? PolyunsaturatedFatUnitId
+        {
+            get { return GetProperty(PolyunsaturatedFatUnitIdProperty); }
+            set { SetProperty(PolyunsaturatedFatUnitIdProperty, value); }
+        }
+
+        public static readonly PropertyInfo<double?> MonounsaturatedFatProperty =
+            RegisterProperty<double?>(nameof(MonounsaturatedFat));
+        [Display(Name = "Monounsaturated Fat")]
+        public double? MonounsaturatedFat
+        {
+            get { return GetProperty(MonounsaturatedFatProperty); }
+            set { SetProperty(MonounsaturatedFatProperty, value); }
+        }
+
+        public static readonly PropertyInfo<int?> MonounsaturatedFatUnitIdProperty =
+            RegisterProperty<int?>(nameof(MonounsaturatedFatUnitId));
+        [Display(Name = "Monounsaturated Fat Unit Id")]
+        public int? MonounsaturatedFatUnitId
+        {
+            get { return GetProperty(MonounsaturatedFatUnitIdProperty); }
+            set { SetProperty(MonounsaturatedFatUnitIdProperty, value); }
+        }
+
+        public static readonly PropertyInfo<double?> TransFatProperty =
+            RegisterProperty<double?>(nameof(TransFat));
+        [Display(Name = "Trans Fat")]
+        public double? TransFat
+        {
+            get { return GetProperty(TransFatProperty); }
+            set { SetProperty(TransFatProperty, value); }
+        }
+
+        public static readonly PropertyInfo<int?> TransFatUnitIdProperty =
+            RegisterProperty<int?>(nameof(TransFatUnitId));
+        [Display(Name = "Trans Fat Unit Id")]
+        public int? TransFatUnitId
+        {
+            get { return GetProperty(TransFatUnitIdProperty); }
+            set { SetProperty(TransFatUnitIdProperty, value); }
+        }
+
+        public static readonly PropertyInfo<double?> TotalFatProperty =
+            RegisterProperty<double?>(nameof(TotalFat));
+        [Display(Name = "Total Fat")]
+        public double? TotalFat
+        {
+            get { return GetProperty(TotalFatProperty); }
+            set { SetProperty(TotalFatProperty, value); }
+        }
+
+        public static readonly PropertyInfo<int?> TotalFatUnitIdProperty =
+            RegisterProperty<int?>(nameof(TotalFatUnitId));
+        [Display(Name = "Total Fat Unit Id")]
+        public int? TotalFatUnitId
+        {
+            get { return GetProperty(TotalFatUnitIdProperty); }
+            set { SetProperty(TotalFatUnitIdProperty, value); }
+        }
+
+        public static readonly PropertyInfo<double?> IronProperty =
+            RegisterProperty<double?>(nameof(Iron));
+        [Display(Name = "Iron")]
+        public double? Iron
+        {
+            get { return GetProperty(IronProperty); }
+            set { SetProperty(IronProperty, value); }
+        }
+
+        public static readonly PropertyInfo<int?> IronUnitIdProperty =
+            RegisterProperty<int?>(nameof(IronUnitId));
+        [Display(Name = "Iron Unit Id")]
+        public int? IronUnitId
+        {
+            get { return GetProperty(IronUnitIdProperty); }
+            set { SetProperty(IronUnitIdProperty, value); }
+        }
+
+        public static readonly PropertyInfo<double?> PotassiumProperty =
+            RegisterProperty<double?>(nameof(Potassium));
+        [Display(Name = "Potassium")]
+        public double? Potassium
+        {
+            get { return GetProperty(PotassiumProperty); }
+            set { SetProperty(PotassiumProperty, value); }
+        }
+
+        public static readonly PropertyInfo<int?> PotassiumUnitIdProperty =
+            RegisterProperty<int?>(nameof(PotassiumUnitId));
+        [Display(Name = "Potassium Unit Id")]
+        public int? PotassiumUnitId
+        {
+            get { return GetProperty(PotassiumUnitIdProperty); }
+            set { SetProperty(PotassiumUnitIdProperty, value); }
+        }
+
+        public static readonly PropertyInfo<double?> ProteinProperty =
+            RegisterProperty<double?>(nameof(Protein));
+        [Display(Name = "Protein")]
+        public double? Protein
+        {
+            get { return GetProperty(ProteinProperty); }
+            set { SetProperty(ProteinProperty, value); }
+        }
+
+        public static readonly PropertyInfo<int?> ProteinUnitIdProperty =
+            RegisterProperty<int?>(nameof(ProteinUnitId));
+        [Display(Name = "Protein Unit Id")]
+        public int? ProteinUnitId
+        {
+            get { return GetProperty(ProteinUnitIdProperty); }
+            set { SetProperty(ProteinUnitIdProperty, value); }
+        }
+
+        public static readonly PropertyInfo<double?> SugarsProperty =
+            RegisterProperty<double?>(nameof(Sugars));
+        [Display(Name = "Sugars")]
+        public double? Sugars
+        {
+            get { return GetProperty(SugarsProperty); }
+            set { SetProperty(SugarsProperty, value); }
+        }
+
+        public static readonly PropertyInfo<int?> SugarsUnitIdProperty =
+            RegisterProperty<int?>(nameof(SugarsUnitId));
+        [Display(Name = "Sugars Unit Id")]
+        public int? SugarsUnitId
+        {
+            get { return GetProperty(SugarsUnitIdProperty); }
+            set { SetProperty(SugarsUnitIdProperty, value); }
+        }
+
+        public static readonly PropertyInfo<double?> SodiumProperty =
+            RegisterProperty<double?>(nameof(Sodium));
+        [Display(Name = "Sodium")]
+        public double? Sodium
+        {
+            get { return GetProperty(SodiumProperty); }
+            set { SetProperty(SodiumProperty, value); }
+        }
+
+        public static readonly PropertyInfo<int?> SodiumUnitIdProperty =
+            RegisterProperty<int?>(nameof(SodiumUnitId));
+        [Display(Name = "Sodium Unit Id")]
+        public int? SodiumUnitId
+        {
+            get { return GetProperty(SodiumUnitIdProperty); }
+            set { SetProperty(SodiumUnitIdProperty, value); }
+        }
+        public static readonly PropertyInfo<double?> CaloriesProperty =
+      RegisterProperty<double?>(nameof(Calories));
+        [Display(Name = "Calories")]
+        public double? Calories
+        {
+            get { return GetProperty(CaloriesProperty); }
+            set { SetProperty(CaloriesProperty, value); }
+        }
+
+        public static readonly PropertyInfo<int?> CaloriesUnitIdProperty =
+            RegisterProperty<int?>(nameof(CaloriesUnitId));
+        [Display(Name = "Calories Unit Id")]
+        public int? CaloriesUnitId
+        {
+            get { return GetProperty(CaloriesUnitIdProperty); }
+            set { SetProperty(CaloriesUnitIdProperty, value); }
+        }
+
+        public static readonly PropertyInfo<double?> VitaminAProperty =
+            RegisterProperty<double?>(nameof(VitaminA));
+        [Display(Name = "Vitamin A")]
+        public double? VitaminA
+        {
+            get { return GetProperty(VitaminAProperty); }
+            set { SetProperty(VitaminAProperty, value); }
+        }
+
+        public static readonly PropertyInfo<int?> VitaminAUnitIdProperty =
+            RegisterProperty<int?>(nameof(VitaminAUnitId));
+        [Display(Name = "Vitamin A Unit Id")]
+        public int? VitaminAUnitId
+        {
+            get { return GetProperty(VitaminAUnitIdProperty); }
+            set { SetProperty(VitaminAUnitIdProperty, value); }
+        }
+
+        public static readonly PropertyInfo<double?> VitaminCProperty =
+            RegisterProperty<double?>(nameof(VitaminC));
+        [Display(Name = "Vitamin C")]
+        public double? VitaminC
+        {
+            get { return GetProperty(VitaminCProperty); }
+            set { SetProperty(VitaminCProperty, value); }
+        }
+
+        public static readonly PropertyInfo<int?> VitaminCUnitIdProperty =
+            RegisterProperty<int?>(nameof(VitaminCUnitId));
+        [Display(Name = "Vitamin C Unit Id")]
+        public int? VitaminCUnitId
+        {
+            get { return GetProperty(VitaminCUnitIdProperty); }
+            set { SetProperty(VitaminCUnitIdProperty, value); }
+        }
 
         //public override string ToString()
         //{
@@ -357,12 +652,45 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     Serving_Size = data.Serving_Size;
                     Serving_Unit = data.Serving_Unit;
                     Sequence_no = data.Sequence_no;
-                    Calories = data.Calories;
                     Created_by = data.Created_by;
                     Created_dt = data.Created_dt;
                     Updated_by = data.Updated_by;
                     Updated_dt = data.Updated_dt;
                     Serving_Unit_Id = data.Serving_Unit_Id;
+                    Calcium = data.Calcium;
+                    CalciumUnitId = data.CalciumUnitId;
+                    Calories = data.Calories;
+                    CaloriesUnitId = data.CaloriesUnitId;
+                    Carbs = data.Carbs;
+                    CarbUnitId = data.CarbUnitId;
+                    Cholesterol = data.Cholesterol;
+                    CholesterolUnitId = data.CholesterolUnitId;
+                    VitaminC = data.VitaminC;
+                    VitaminA = data.VitaminA;
+                    VitaminAUnitId = data.VitaminAUnitId;
+                    DietaryFiber = data.DietaryFiber;
+                    DietaryFiberUnitId = data.DietaryFiberUnitId;
+                    Iron = data.Iron;
+                    IronUnitId = data.IronUnitId;
+                    MonounsaturatedFatUnitId = data.MonounsaturatedFatUnitId;
+                    MonounsaturatedFat = data.MonounsaturatedFat;
+                    PolyunsaturatedFat = data.PolyunsaturatedFat;
+                    PolyunsaturatedFatUnitId = data.PolyunsaturatedFatUnitId;
+                    Potassium = data.Potassium;
+                    PotassiumUnitId = data.PotassiumUnitId;
+                    Protein = data.Protein;
+                    ProteinUnitId = data.ProteinUnitId;
+                    SaturatedFat = data.SaturatedFat;
+                    SaturatedFatUnitId = data.SaturatedFatUnitId;
+                    Sodium = data.Sodium;
+                    SodiumUnitId = data.SodiumUnitId;
+                    Sugars = data.Sugars;
+                    SugarsUnitId = data.SugarsUnitId;
+                    TotalFat = data.TotalFat;
+                    TotalFatUnitId = data.TotalFatUnitId;
+                    TransFat = data.TransFat;
+                    TransFatUnitId = data.TransFatUnitId;
+                    VitaminCUnitId = data.VitaminCUnitId;
                 }
             }
             catch (Exception ex)
@@ -411,7 +739,57 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                 using (BypassPropertyChecks)
                 {
                     var fooditems = fooditemdal.FetchCalories(FoodItem_id);
-                    Calories = (Convert.ToDouble (fooditems.Calories))* Serving_Size;
+                    Calories = fooditems.Calories * Serving_Size;
+                    CaloriesUnitId = fooditems.CaloriesUnitId;
+
+                    Carbs = fooditems.Carbs * Serving_Size;
+                    CarbUnitId = fooditems.CarbUnitId;
+
+                    Calcium = fooditems.Calcium * Serving_Size;
+                    CalciumUnitId = fooditems.CalciumUnitId;
+
+                    VitaminA = fooditems.VitaminA * Serving_Size;
+                    VitaminAUnitId = fooditems.VitaminAUnitId;
+
+                    Cholesterol = fooditems.Cholesterol * Serving_Size;
+                    CholesterolUnitId = fooditems.CholesterolUnitId;
+
+                    DietaryFiber = fooditems.DietaryFiber * Serving_Size;
+                    DietaryFiberUnitId = fooditems.DietaryFiberUnitId;
+
+                    SaturatedFat = fooditems.SaturatedFat * Serving_Size;
+                    SaturatedFatUnitId = fooditems.SaturatedFatUnitId;
+
+                    PolyunsaturatedFat = fooditems.PolyunsaturatedFat * Serving_Size;
+                    PolyunsaturatedFatUnitId = fooditems.PolyunsaturatedFatUnitId;
+
+                    MonounsaturatedFat = fooditems.MonounsaturatedFat * Serving_Size;
+                    MonounsaturatedFatUnitId = fooditems.MonounsaturatedFatUnitId;
+
+                    TransFat = fooditems.TransFat * Serving_Size;
+                    TransFatUnitId = fooditems.TransFatUnitId;
+
+                    TotalFat = fooditems.TotalFat * Serving_Size;
+                    TotalFatUnitId = fooditems.TotalFatUnitId;
+
+                    Iron = fooditems.Iron * Serving_Size;
+                    IronUnitId = fooditems.IronUnitId;
+
+                    Potassium = fooditems.Potassium * Serving_Size;
+                    PotassiumUnitId = fooditems.PotassiumUnitId;
+
+                    Protein = fooditems.Protein * Serving_Size;
+                    ProteinUnitId = fooditems.ProteinUnitId;
+
+                    Sugars = fooditems.Sugars * Serving_Size;
+                    SugarsUnitId = fooditems.SugarsUnitId;
+
+                    Sodium = fooditems.Sodium * Serving_Size;
+                    SodiumUnitId = fooditems.SodiumUnitId;
+
+                    VitaminC = fooditems.VitaminC * Serving_Size;
+                    VitaminCUnitId = fooditems.VitaminCUnitId;
+
                     Serving_Unit =  fooditems.Standard_Unit;
                     Serving_Unit_Id = fooditems.Standard_Unit_Id;
                     var item = new Meal_FoodItemsDto
@@ -422,12 +800,45 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Serving_Size = Serving_Size,
                         Serving_Unit = Serving_Unit,
                         Sequence_no = Sequence_no,
-                        Calories = Calories,
                         Created_by = Created_by,
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,
                         Updated_dt = Updated_dt,
                         Serving_Unit_Id = Serving_Unit_Id,
+                        Calcium = Calcium,
+                        CalciumUnitId = CalciumUnitId,
+                        Calories = Calories,
+                        CaloriesUnitId = CaloriesUnitId,
+                        Carbs = Carbs,
+                        CarbUnitId = CarbUnitId,
+                        Cholesterol = Cholesterol,
+                        CholesterolUnitId = CholesterolUnitId,
+                        VitaminC = VitaminC,
+                        VitaminA = VitaminA,
+                        VitaminAUnitId = VitaminAUnitId,
+                        DietaryFiber = DietaryFiber,
+                        DietaryFiberUnitId = DietaryFiberUnitId,
+                        Iron = Iron,
+                        IronUnitId = IronUnitId,
+                        MonounsaturatedFatUnitId = MonounsaturatedFatUnitId,
+                        MonounsaturatedFat = MonounsaturatedFat,
+                        PolyunsaturatedFat = PolyunsaturatedFat,
+                        PolyunsaturatedFatUnitId = PolyunsaturatedFatUnitId,
+                        Potassium = Potassium,
+                        PotassiumUnitId = PotassiumUnitId,
+                        Protein = Protein,
+                        ProteinUnitId = ProteinUnitId,
+                        SaturatedFat = SaturatedFat,
+                        SaturatedFatUnitId = SaturatedFatUnitId,
+                        Sodium = Sodium,
+                        SodiumUnitId = SodiumUnitId,
+                        Sugars = Sugars,
+                        SugarsUnitId = SugarsUnitId,
+                        TotalFat = TotalFat,
+                        TotalFatUnitId = TotalFatUnitId,
+                        TransFat = TransFat,
+                        TransFatUnitId = TransFatUnitId,
+                        VitaminCUnitId = VitaminCUnitId,
                     };
                     dal.Insert(item);
 
@@ -474,7 +885,57 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                 using (BypassPropertyChecks)
                 {
                     var fooditems = foodItemDal.FetchCalories(FoodItem_id);
-                    Calories = (Convert.ToDouble(fooditems.Calories)) * Serving_Size;
+                    Calories = fooditems.Calories * Serving_Size;
+                    CaloriesUnitId = fooditems.CaloriesUnitId;
+
+                    Carbs = fooditems.Carbs * Serving_Size;
+                    CarbUnitId = fooditems.CarbUnitId;
+
+                    Calcium = fooditems.Calcium * Serving_Size;
+                    CalciumUnitId = fooditems.CalciumUnitId;
+
+                    VitaminA = fooditems.VitaminA * Serving_Size;
+                    VitaminAUnitId = fooditems.VitaminAUnitId;
+
+                    Cholesterol = fooditems.Cholesterol * Serving_Size;
+                    CholesterolUnitId = fooditems.CholesterolUnitId;
+
+                    DietaryFiber = fooditems.DietaryFiber * Serving_Size;
+                    DietaryFiberUnitId = fooditems.DietaryFiberUnitId;
+
+                    SaturatedFat = fooditems.SaturatedFat * Serving_Size;
+                    SaturatedFatUnitId = fooditems.SaturatedFatUnitId;
+
+                    PolyunsaturatedFat = fooditems.PolyunsaturatedFat * Serving_Size;
+                    PolyunsaturatedFatUnitId = fooditems.PolyunsaturatedFatUnitId;
+
+                    MonounsaturatedFat = fooditems.MonounsaturatedFat * Serving_Size;
+                    MonounsaturatedFatUnitId = fooditems.MonounsaturatedFatUnitId;
+
+                    TransFat = fooditems.TransFat * Serving_Size;
+                    TransFatUnitId = fooditems.TransFatUnitId;
+
+                    TotalFat = fooditems.TotalFat * Serving_Size;
+                    TotalFatUnitId = fooditems.TotalFatUnitId;
+
+                    Iron = fooditems.Iron * Serving_Size;
+                    IronUnitId = fooditems.IronUnitId;
+
+                    Potassium = fooditems.Potassium * Serving_Size;
+                    PotassiumUnitId = fooditems.PotassiumUnitId;
+
+                    Protein = fooditems.Protein * Serving_Size;
+                    ProteinUnitId = fooditems.ProteinUnitId;
+
+                    Sugars = fooditems.Sugars * Serving_Size;
+                    SugarsUnitId = fooditems.SugarsUnitId;
+
+                    Sodium = fooditems.Sodium * Serving_Size;
+                    SodiumUnitId = fooditems.SodiumUnitId;
+
+                    VitaminC = fooditems.VitaminC * Serving_Size;
+                    VitaminCUnitId = fooditems.VitaminCUnitId;
+
                     Serving_Unit = fooditems.Standard_Unit;
                     Serving_Unit_Id = fooditems.Standard_Unit_Id;
                     var item = new Meal_FoodItemsDto
@@ -485,12 +946,45 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Serving_Size = Serving_Size,
                         Serving_Unit = Serving_Unit,
                         Sequence_no = Sequence_no,
-                        Calories = Calories,
                         Created_by = Created_by,
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,
                         Updated_dt = Updated_dt,
                         Serving_Unit_Id = Serving_Unit_Id,
+                        Calcium = Calcium,
+                        CalciumUnitId = CalciumUnitId,
+                        Calories = Calories,
+                        CaloriesUnitId = CaloriesUnitId,
+                        Carbs = Carbs,
+                        CarbUnitId = CarbUnitId,
+                        Cholesterol = Cholesterol,
+                        CholesterolUnitId = CholesterolUnitId,
+                        VitaminC = VitaminC,
+                        VitaminA = VitaminA,
+                        VitaminAUnitId = VitaminAUnitId,
+                        DietaryFiber = DietaryFiber,
+                        DietaryFiberUnitId = DietaryFiberUnitId,
+                        Iron = Iron,
+                        IronUnitId = IronUnitId,
+                        MonounsaturatedFatUnitId = MonounsaturatedFatUnitId,
+                        MonounsaturatedFat = MonounsaturatedFat,
+                        PolyunsaturatedFat = PolyunsaturatedFat,
+                        PolyunsaturatedFatUnitId = PolyunsaturatedFatUnitId,
+                        Potassium = Potassium,
+                        PotassiumUnitId = PotassiumUnitId,
+                        Protein = Protein,
+                        ProteinUnitId = ProteinUnitId,
+                        SaturatedFat = SaturatedFat,
+                        SaturatedFatUnitId = SaturatedFatUnitId,
+                        Sodium = Sodium,
+                        SodiumUnitId = SodiumUnitId,
+                        Sugars = Sugars,
+                        SugarsUnitId = SugarsUnitId,
+                        TotalFat = TotalFat,
+                        TotalFatUnitId = TotalFatUnitId,
+                        TransFat = TransFat,
+                        TransFatUnitId = TransFatUnitId,
+                        VitaminCUnitId = VitaminCUnitId,
                         // LastChanged = this.TimeStamp
                     };
                     dal.Update(item);

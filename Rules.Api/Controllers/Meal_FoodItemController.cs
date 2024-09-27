@@ -155,16 +155,51 @@ namespace RuleAPI.Controllers
         }
         private static void AssignValues(Meal_FoodItemsDto item, Meal_FoodItemsEdit data)
         {
-            data.FoodItem_id = item.FoodItem_id;
             data.Meal_id = item.Meal_id;
-            data.Sequence_no = item.Sequence_no;
+            data.FoodItem_id = item.FoodItem_id;
             data.Serving_Size = item.Serving_Size;
             data.Serving_Unit = item.Serving_Unit;
-            data.Serving_Unit_Id = item.Serving_Unit_Id;
+            data.Sequence_no = item.Sequence_no;
+            data.Calories = item.Calories;
             data.Created_by = item.Created_by;
+            data.Created_dt = item.Created_dt;
             data.Updated_by = item.Updated_by;
             data.Updated_dt = item.Updated_dt;
+            data.Serving_Unit_Id = item.Serving_Unit_Id;
+            data.Calcium = item.Calcium;
+            data.CalciumUnitId = item.CalciumUnitId;
             data.Calories = item.Calories;
+            data.CaloriesUnitId = item.CaloriesUnitId;
+            data.Carbs = item.Carbs;
+            data.CarbUnitId = item.CarbUnitId;
+            data.Cholesterol = item.Cholesterol;
+            data.CholesterolUnitId = item.CholesterolUnitId;
+            data.VitaminC = item.VitaminC;
+            data.VitaminA = item.VitaminA;
+            data.VitaminAUnitId = item.VitaminAUnitId;
+            data.DietaryFiber = item.DietaryFiber;
+            data.DietaryFiberUnitId = item.DietaryFiberUnitId;
+            data.Iron = item.Iron;
+            data.IronUnitId = item.IronUnitId;
+            data.MonounsaturatedFatUnitId = item.MonounsaturatedFatUnitId;
+            data.MonounsaturatedFat = item.MonounsaturatedFat;
+            data.PolyunsaturatedFat = item.PolyunsaturatedFat;
+            data.PolyunsaturatedFatUnitId = item.PolyunsaturatedFatUnitId;
+            data.Potassium = item.Potassium;
+            data.PotassiumUnitId = item.PotassiumUnitId;
+            data.Protein = item.Protein;
+            data.ProteinUnitId = item.ProteinUnitId;
+            data.SaturatedFat = item.SaturatedFat;
+            data.SaturatedFatUnitId = item.SaturatedFatUnitId;
+            data.Sodium = item.Sodium;
+            data.SodiumUnitId = item.SodiumUnitId;
+            data.Sugars = item.Sugars;
+            data.SugarsUnitId = item.SugarsUnitId;
+            data.TotalFat = item.TotalFat;
+            data.TotalFatUnitId = item.TotalFatUnitId;
+            data.TransFat = item.TransFat;
+            data.TransFatUnitId = item.TransFatUnitId;
+            data.VitaminCUnitId = item.VitaminCUnitId;
         }
 
         [HttpDelete("{id}")]
