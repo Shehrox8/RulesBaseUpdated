@@ -8,16 +8,13 @@ namespace Rule.Blazor.Data
 {
 
 
-    public enum SubViewNavTabsRules
+    public enum SubViewAdminDashboard
     {
 
-        Home = 0,
-        CareTeams = 1,
-        Rules = 2,
-        CareTeamsDetail = 3,
-        RuleActions = 4,
-        Setup = 5,
-        DietPlan = 6,
+        Rules = 0,
+        ActionTakrs = 1,
+        Category = 2,
+        Setup = 3,
 
     }
 
@@ -25,6 +22,20 @@ namespace Rule.Blazor.Data
     {
         Information = 0,
         RuleActions = 1
+    }
+
+    public enum SubViewNav
+    {
+        Rule = 0,
+        Work = 1,
+        Diet = 2
+    }
+    public enum SubViewRuleEngin
+    {
+        Rule = 0,
+        ActionTacker = 1,
+        Category = 2,
+        Setup = 3
     }
 
 }

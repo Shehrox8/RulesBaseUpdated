@@ -27,8 +27,8 @@ namespace Rule.Dal
         public int? Calcium_Unit_Id { get; set; }
         public double? Cholesterol { get; set; }
         public int? Cholesterol_Unit_Id { get; set; }
-        public double? DietaryFiber { get; set; }
-        public int? DietaryFiber_Unit_Id { get; set; }
+        public double? Dietary_Fiber { get; set; }
+        public int? Dietary_Fiber_Unit_Id { get; set; }
         public double? Saturated_Fat { get; set; }
         public int? Saturated_Fat_Unit_Id { get; set; }
         public double? Polyunsaturated_Fat { get; set; }

@@ -93,7 +93,7 @@ namespace Security.Blazor.Areas.Identity.Pages.Account
                         _httpContextAccessor.HttpContext?.Session?.SetString("SessionToken", loginResponse.AccessToken);
 
                         // Redirect to the "rule" page directly
-                        return LocalRedirect(Url.Content("~/rules"));
+                        return LocalRedirect(Url.Content("~/Ruleengin"));
                     }
                     else
                     {

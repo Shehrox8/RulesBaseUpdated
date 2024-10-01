@@ -101,10 +101,10 @@ RegisterProperty<string?>(nameof(User_Friendly_Unit));
             set { SetProperty(User_Friendly_UnitProperty, value); }
         }
 
-        public static readonly PropertyInfo<bool?> ActiveProperty =
-RegisterProperty<bool?>(nameof(Active));
+        public static readonly PropertyInfo<int?> ActiveProperty =
+RegisterProperty<int?>(nameof(Active));
         [Display(Name = "Active")]
-        public bool? Active
+        public int? Active
         {
             get { return GetProperty(ActiveProperty); }
             set { SetProperty(ActiveProperty, value); }
@@ -208,22 +208,22 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                 set { SetProperty(Cholesterol_Unit_IdProperty, value); }
             }
 
-            public static readonly PropertyInfo<double?> DietaryFiberProperty =
-                RegisterProperty<double?>(nameof(DietaryFiber));
+            public static readonly PropertyInfo<double?> Dietary_FiberProperty =
+                RegisterProperty<double?>(nameof(Dietary_Fiber));
             [Display(Name = "Dietary Fiber")]
-            public double? DietaryFiber
+            public double? Dietary_Fiber
             {
-                get { return GetProperty(DietaryFiberProperty); }
-                set { SetProperty(DietaryFiberProperty, value); }
+                get { return GetProperty(Dietary_FiberProperty); }
+                set { SetProperty(Dietary_FiberProperty, value); }
             }
 
-            public static readonly PropertyInfo<int?> DietaryFiber_Unit_IdProperty =
-                RegisterProperty<int?>(nameof(DietaryFiber_Unit_Id));
+            public static readonly PropertyInfo<int?> Dietary_Fiber_Unit_IdProperty =
+                RegisterProperty<int?>(nameof(Dietary_Fiber_Unit_Id));
             [Display(Name = "Dietary Fiber _Unit_ Id")]
-            public int? DietaryFiber_Unit_Id
+            public int? Dietary_Fiber_Unit_Id
             {
-                get { return GetProperty(DietaryFiber_Unit_IdProperty); }
-                set { SetProperty(DietaryFiber_Unit_IdProperty, value); }
+                get { return GetProperty(Dietary_Fiber_Unit_IdProperty); }
+                set { SetProperty(Dietary_Fiber_Unit_IdProperty, value); }
             }
 
             public static readonly PropertyInfo<double?> Saturated_FatProperty =
@@ -698,8 +698,8 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                              VitaminC = data.VitaminC;
                              VitaminA = data.VitaminA;
                              VitaminA_Unit_Id = data.VitaminA_Unit_Id;
-                             DietaryFiber = data.DietaryFiber;
-                             DietaryFiber_Unit_Id = data.DietaryFiber_Unit_Id;
+                             Dietary_Fiber = data.Dietary_Fiber;
+                             Dietary_Fiber_Unit_Id = data.Dietary_Fiber_Unit_Id;
                              Iron = data.Iron;
                              Iron_Unit_Id = data.Iron_Unit_Id;
                              Monounsaturated_Fat_Unit_Id = data.Monounsaturated_Fat_Unit_Id;
@@ -764,8 +764,8 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         VitaminC = VitaminC,
                         VitaminA = VitaminA,
                         VitaminA_Unit_Id = VitaminA_Unit_Id,
-                        DietaryFiber = DietaryFiber,
-                        DietaryFiber_Unit_Id = DietaryFiber_Unit_Id,
+                        Dietary_Fiber = Dietary_Fiber,
+                        Dietary_Fiber_Unit_Id = Dietary_Fiber_Unit_Id,
                         Iron = Iron,
                         Iron_Unit_Id = Iron_Unit_Id,
                         Monounsaturated_Fat_Unit_Id = Monounsaturated_Fat_Unit_Id,
@@ -833,8 +833,8 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         VitaminC = VitaminC,
                         VitaminA = VitaminA,
                         VitaminA_Unit_Id = VitaminA_Unit_Id,
-                        DietaryFiber = DietaryFiber,
-                        DietaryFiber_Unit_Id = DietaryFiber_Unit_Id,
+                        Dietary_Fiber = Dietary_Fiber,
+                        Dietary_Fiber_Unit_Id = Dietary_Fiber_Unit_Id,
                         Iron = Iron,
                         Iron_Unit_Id = Iron_Unit_Id,
                         Monounsaturated_Fat_Unit_Id = Monounsaturated_Fat_Unit_Id,

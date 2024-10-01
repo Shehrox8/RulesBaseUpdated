@@ -177,8 +177,8 @@ namespace RuleAPI.Controllers
             data.VitaminC = item.VitaminC;
             data.VitaminA = item.VitaminA;
             data.VitaminA_Unit_Id = item.VitaminA_Unit_Id;
-            data.DietaryFiber = item.DietaryFiber;
-            data.DietaryFiber_Unit_Id = item.DietaryFiber_Unit_Id;
+            data.Dietary_Fiber = item.Dietary_Fiber;
+            data.Dietary_Fiber_Unit_Id = item.Dietary_Fiber_Unit_Id;
             data.Iron = item.Iron;
             data.Iron_Unit_Id = item.Iron_Unit_Id;
             data.Monounsaturated_Fat_Unit_Id = item.Monounsaturated_Fat_Unit_Id;

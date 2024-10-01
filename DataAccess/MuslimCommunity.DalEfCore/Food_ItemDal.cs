@@ -28,7 +28,7 @@ namespace Rule.DalEfCore
         public List<Food_ItemDto> Fetch()
         {
             var result = from r in db.Food_Item
-                         where r.Active == true
+                         where r.Active == 1
                          select new Food_ItemDto
                          {
                              Id = r.Id,
@@ -55,8 +55,8 @@ namespace Rule.DalEfCore
                              VitaminC = r.VitaminC,
                              VitaminA = r.VitaminA,
                              VitaminA_Unit_Id = r.VitaminA_Unit_Id,
-                             DietaryFiber = r.DietaryFiber,
-                             DietaryFiber_Unit_Id = r.DietaryFiber_Unit_Id,
+                             Dietary_Fiber = r.Dietary_Fiber,
+                             Dietary_Fiber_Unit_Id = r.Dietary_Fiber_Unit_Id,
                              Iron = r.Iron,
                              Iron_Unit_Id = r.Iron_Unit_Id,
                              Monounsaturated_Fat_Unit_Id = r.Monounsaturated_Fat_Unit_Id,
@@ -87,7 +87,7 @@ namespace Rule.DalEfCore
         {
             int StartIndex = (currentPage - 1) * pageSize;
             var result = from r in db.Food_Item
-                         where r.Active == true
+                         where r.Active == 1
                          select new Food_ItemDto
                          {
                              Id = r.Id,
@@ -114,8 +114,8 @@ namespace Rule.DalEfCore
                              VitaminC = r.VitaminC,
                              VitaminA = r.VitaminA,
                              VitaminA_Unit_Id = r.VitaminA_Unit_Id,
-                             DietaryFiber = r.DietaryFiber,
-                             DietaryFiber_Unit_Id = r.DietaryFiber_Unit_Id,
+                             Dietary_Fiber = r.Dietary_Fiber,
+                             Dietary_Fiber_Unit_Id = r.Dietary_Fiber_Unit_Id,
                              Iron = r.Iron,
                              Iron_Unit_Id = r.Iron_Unit_Id,
                              Monounsaturated_Fat_Unit_Id = r.Monounsaturated_Fat_Unit_Id,
@@ -173,8 +173,8 @@ namespace Rule.DalEfCore
                               VitaminC = r.VitaminC,
                               VitaminA = r.VitaminA,
                               VitaminA_Unit_Id = r.VitaminA_Unit_Id,
-                              DietaryFiber = r.DietaryFiber,
-                              DietaryFiber_Unit_Id = r.DietaryFiber_Unit_Id,
+                              Dietary_Fiber = r.Dietary_Fiber,
+                              Dietary_Fiber_Unit_Id = r.Dietary_Fiber_Unit_Id,
                               Iron = r.Iron,
                               Iron_Unit_Id = r.Iron_Unit_Id,
                               Monounsaturated_Fat_Unit_Id = r.Monounsaturated_Fat_Unit_Id,
@@ -234,8 +234,8 @@ namespace Rule.DalEfCore
                               VitaminC = r.VitaminC,
                               VitaminA = r.VitaminA,
                               VitaminA_Unit_Id = r.VitaminA_Unit_Id,
-                              DietaryFiber = r.DietaryFiber,
-                              DietaryFiber_Unit_Id = r.DietaryFiber_Unit_Id,
+                              Dietary_Fiber = r.Dietary_Fiber,
+                              Dietary_Fiber_Unit_Id = r.Dietary_Fiber_Unit_Id,
                               Iron = r.Iron,
                               Iron_Unit_Id = r.Iron_Unit_Id,
                               Monounsaturated_Fat_Unit_Id = r.Monounsaturated_Fat_Unit_Id,
@@ -293,8 +293,8 @@ namespace Rule.DalEfCore
                              VitaminC = r.VitaminC,
                              VitaminA = r.VitaminA,
                              VitaminA_Unit_Id = r.VitaminA_Unit_Id,
-                             DietaryFiber = r.DietaryFiber,
-                             DietaryFiber_Unit_Id = r.DietaryFiber_Unit_Id,
+                             Dietary_Fiber = r.Dietary_Fiber,
+                             Dietary_Fiber_Unit_Id = r.Dietary_Fiber_Unit_Id,
                              Iron = r.Iron,
                              Iron_Unit_Id = r.Iron_Unit_Id,
                              Monounsaturated_Fat_Unit_Id = r.Monounsaturated_Fat_Unit_Id,
@@ -351,8 +351,8 @@ namespace Rule.DalEfCore
                              VitaminC = r.VitaminC,
                              VitaminA = r.VitaminA,
                              VitaminA_Unit_Id = r.VitaminA_Unit_Id,
-                             DietaryFiber = r.DietaryFiber,
-                             DietaryFiber_Unit_Id = r.DietaryFiber_Unit_Id,
+                             Dietary_Fiber = r.Dietary_Fiber,
+                             Dietary_Fiber_Unit_Id = r.Dietary_Fiber_Unit_Id,
                              Iron = r.Iron,
                              Iron_Unit_Id = r.Iron_Unit_Id,
                              Monounsaturated_Fat_Unit_Id = r.Monounsaturated_Fat_Unit_Id,
@@ -415,8 +415,8 @@ namespace Rule.DalEfCore
                 VitaminC = item.VitaminC,
                 VitaminA = item.VitaminA,
                 VitaminA_Unit_Id = item.VitaminA_Unit_Id,
-                DietaryFiber = item.DietaryFiber,
-                DietaryFiber_Unit_Id = item.DietaryFiber_Unit_Id,
+                Dietary_Fiber = item.Dietary_Fiber,
+                Dietary_Fiber_Unit_Id = item.Dietary_Fiber_Unit_Id,
                 Iron = item.Iron,
                 Iron_Unit_Id = item.Iron_Unit_Id,
                 Monounsaturated_Fat_Unit_Id = item.Monounsaturated_Fat_Unit_Id,
@@ -477,8 +477,8 @@ namespace Rule.DalEfCore
             data.VitaminC = item.VitaminC;
             data.VitaminA = item.VitaminA;
             data.VitaminA_Unit_Id = item.VitaminA_Unit_Id;
-            data.DietaryFiber = item.DietaryFiber;
-            data.DietaryFiber_Unit_Id = item.DietaryFiber_Unit_Id;
+            data.Dietary_Fiber = item.Dietary_Fiber;
+            data.Dietary_Fiber_Unit_Id = item.Dietary_Fiber_Unit_Id;
             data.Iron = item.Iron;
             data.Iron_Unit_Id = item.Iron_Unit_Id;
             data.Monounsaturated_Fat_Unit_Id = item.Monounsaturated_Fat_Unit_Id;

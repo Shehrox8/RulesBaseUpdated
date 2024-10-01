@@ -15,7 +15,7 @@
 <div class="container-fluid p-0 nav-container">
     <nav class="navbar navbar-expand-lg bg-white">
         <div class="container-fluid">
-            <a class="navbar-brand"  @onclick='() => ActiveTab(SubViewNavTabsRules.Home)'><img src="/images/nav-logo.png" alt="navbar logo" class="nav-logo" /></a>
+            <a class="navbar-brand"  @onclick='() => ActiveTab(SubViewNav.Rule)'><img src="/images/nav-logo.png" alt="navbar logo" class="nav-logo" /></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
                     aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -24,109 +24,70 @@
 
                 <ul class="navbar-nav m-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link d-lg-flex flex-lg-column align-items-lg-center justify-content-lg-center @(viewTab == SubViewNavTabsRules.Rules ? "active" : "" )" @onclick='() => ActiveTab(SubViewNavTabsRules.Rules)'
-                           aria-current="page" href="/rules">
+                        <a class="nav-link d-lg-flex flex-lg-column align-items-lg-center justify-content-lg-center @(viewTab == SubViewNav.Rule ? "active" : "" )" @onclick='() => ActiveTab(SubViewNav.Rule)'
+                           aria-current="page" href="/Ruleengin">
                             <i class="fa fa-user-lock mb-lg-2"></i>
-                            <span class="navelink-text">Rules</span>
+                            <span class="navelink-text">Rules Engin</span>
                         </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link d-lg-flex flex-lg-column align-items-lg-center justify-content-lg-center @(viewTab == SubViewNavTabsRules.CareTeams ? "active" : "" )" @onclick='() => ActiveTab(SubViewNavTabsRules.CareTeams)'
-                           aria-current="page" href="/ActionTaker">
+                        <a class="nav-link d-lg-flex flex-lg-column align-items-lg-center justify-content-lg-center @(viewTab == SubViewNav.Work ? "active" : "" )" @onclick='() => ActiveTab(SubViewNav.Work)'
+                           aria-current="page" href="/Workflow">
                             <i class="fas fa-users mb-lg-2"></i>
-                            <span class="navelink-text">Action Takers</span>
+                            <span class="navelink-text">Work Flow</span>
                         </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link d-lg-flex flex-lg-column align-items-lg-center justify-content-lg-center @(viewTab == SubViewNavTabsRules.RuleActions ? "active" : "" )" @onclick='() => ActiveTab(SubViewNavTabsRules.RuleActions)'
-                           aria-current="page" href="/category">
+                        <a class="nav-link d-lg-flex flex-lg-column align-items-lg-center justify-content-lg-center @(viewTab == SubViewNav.Diet ? "active" : "" )" @onclick='() => ActiveTab(SubViewNav.Diet)'
+                           aria-current="page" href="/Dietplan">
                             <i class="fas fa-tags mb-lg-2"></i>
-                            <span class="navelink-text">Categories</span>
+                            <span class="navelink-text">Diet Plan</span>
                         </a>
                     </li>
 
-
-                  
-@*                     <li class="nav-item dropdown">
-                        <a class="nav-link d-lg-flex flex-lg-column align-items-lg-center justify-content-lg-center @(viewTab == SubViewNavTabsRules.RuleActions ? "active" : "") @(isDropdownOpen ? "show" : "")"
-                           aria-current="page" href="#" role="button" data-bs-toggle="dropdown">
-                            <i class="fas fa-tools mb-lg-2"></i>
-                            <span class="navelink-text">Rule Actions</span>
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-lg-center p-2">
-                            <li>
-                                <a class="dropdown-item" href="/Actions" @onclick='() => ActiveTab(SubViewNavTabsRules.RuleActions)'>
-                                    <i class="fas fa-play text-color-light me-2"></i>
-                                    <span class="profile-img-title">Actions</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" href="/category" @onclick='() => ActiveTab(SubViewNavTabsRules.RuleActions)'>
-                                    <i class="fas fa-tags text-color-light me-2"></i>
-                                    <span class="profile-img-title"> Categories </span>
-                                </a>
-                            </li>
-                        </ul>
-                    </li> *@
-
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link d-lg-flex flex-lg-column align-items-lg-center justify-content-lg-center @(viewTab == SubViewNavTabsRules.Setup ? "active" : "") @(isDropdownOpenSetup ? "show" : "")"
+               @*      <li class="nav-item dropdown">
+                        <a class="nav-link d-lg-flex flex-lg-column align-items-lg-center justify-content-lg-center @(viewTab == SubViewNav.Setup ? "active" : "") @(isDropdownOpenSetup ? "show" : "")"
                            aria-current="page" href="#" role="button" data-bs-toggle="dropdown" >
                             <i class="fas fa-cog fa-spin mb-lg-2"></i>
                             <span class="navelink-text">Setup</span>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-lg-center p-2">
                             <li>
-                                <a class="dropdown-item" href="/Module" @onclick='() => ActiveTab(SubViewNavTabsRules.Setup)'>
+                                <a class="dropdown-item" href="/Module" @onclick='() => ActiveTab(SubViewNav.Setup)'>
                                     <i class="fas fa-cube text-color-light me-2"></i>
                                     <span class="profile-img-title">Module</span>
                                 </a>
                             </li>
                             <li>
-                                <a class="dropdown-item" href="/Field" @onclick='() => ActiveTab(SubViewNavTabsRules.Setup)'>
+                                <a class="dropdown-item" href="/Field" @onclick='() => ActiveTab(SubViewNav.Setup)'>
                                     <i class="fas fa-th-list text-color-light me-2"></i>
                                     <span class="profile-img-title">Field</span>
                                 </a>
                             </li>
                             <li>
-                                <a class="dropdown-item" href="/Operator" @onclick='() => ActiveTab(SubViewNavTabsRules.Setup)'>
+                                <a class="dropdown-item" href="/Operator" @onclick='() => ActiveTab(SubViewNav.Setup)'>
                                     <i class="fas fa-exchange-alt text-color-light me-2"></i>
                                     <span class="profile-img-title">Operator</span>
                                 </a>
                             </li>
                             <li>
-                                <a class="dropdown-item" href="/RuleActionsCategory" @onclick='() => ActiveTab(SubViewNavTabsRules.Setup)'>
+                                <a class="dropdown-item" href="/DietCategory" @onclick='() => ActiveTab(SubViewNav.Setup)'>
                                     <i class="fas fa-list-alt text-color-light me-2"></i>
                                     <span class="profile-img-title">Category</span>
                                 </a>
                             </li>
                             <li>
-                                <a class="dropdown-item" href="/Severity" @onclick='() => ActiveTab(SubViewNavTabsRules.Setup)'>
+                                <a class="dropdown-item" href="/Severity" @onclick='() => ActiveTab(SubViewNav.Setup)'>
                                     <i class="fas fa-exclamation-triangle text-color-light me-2"></i>
                                     <span class="profile-img-title">Severity</span>
                                 </a>
                             </li>
                         </ul>
-                    </li>
+                    </li> *@
 
-                   @*  <li class="nav-item">
-                        <a class="nav-link d-lg-flex flex-lg-column align-items-lg-center justify-content-lg-center @(viewTab == SubViewNavTabsRules.CareTeamsDetail ? "active" : "" )" @onclick='() => ActiveTab(SubViewNavTabsRules.CareTeamsDetail)'
-                           aria-current="page" href="/Details">
-                            <i class="fas fa-info-circle mb-lg-2"></i>
-                            <span class="navelink-text">Details</span>
-                        </a>
-                    </li> *@
-@* 
-                    <li class="nav-item">
-                        <a class="nav-link d-lg-flex flex-lg-column align-items-lg-center justify-content-lg-center @(viewTab == SubViewNavTabsRules.DietPlan ? "active" : "" )" @onclick='() => ActiveTab(SubViewNavTabsRules.DietPlan)'
-                           aria-current="page" href="/DietPlan">
-                            <i class="	fas fa-hamburger mb-lg-2"></i>
-                            <span class="navelink-text">Diet Plan</span>
-                        </a>
-                    </li> *@
+               
                 </ul>
 
 
@@ -160,7 +121,7 @@
     private bool isDropdownOpen = false;
     private bool isDropdownOpenSetup = false;
 
-    private SubViewNavTabsRules viewTab = SubViewNavTabsRules.Rules;
+    private SubViewNav viewTab = SubViewNav.Rule;
 
     protected override async Task OnParametersSetAsync()
     {
@@ -181,7 +142,7 @@
         isDropdownOpenSetup = !isDropdownOpenSetup;
     }
 
-    private async Task ActiveTab(SubViewNavTabsRules tabs)
+    private async Task ActiveTab(SubViewNav tabs)
     {
         await ToggleDropdown();
         await ToggleDropdownSetup();

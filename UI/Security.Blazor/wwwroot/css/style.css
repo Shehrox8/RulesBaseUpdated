@@ -38,20 +38,20 @@
     border-color: #526b7f;
 }
     .nav-linkTab:hover {
-        color: var(--primary-color);
+        color: var(--white-color);
         border-bottom-color: #526b7f !important;
-        background-color: #a3f5ff;
+        background-color: #152e43;
     }
 
 .nav-tabsTab {
     border-bottom-color: #526b7f !important;
 }
 .active-tabTab {
-    color: var(--primary-color) !important;
+    color: #ffffff !important;
     border-top-color: #526b7f !important;
     border-left-color: #526b7f !important;
     border-right-color: #526b7f !important;
-    background-color: #a3f5ff;
+    background-color: #152e43;
 }
 text-primary{
     color: var(--primary-color) !important;
@@ -297,7 +297,7 @@ th {
 }
 
 .main-content {
-    margin-top: 45px;
+    margin-top: 15px;
 }
 
 .main-contentEdit {
