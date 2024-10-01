@@ -191,6 +191,8 @@ namespace Rule.DalEfCore
                              Trans_Fat = r.Trans_Fat,
                              Trans_Fat_Unit_Id = r.Trans_Fat_Unit_Id,
                              VitaminC_Unit_Id = r.VitaminC_Unit_Id,
+                             Food_item_Name = f.Name,
+                             Food_item_Description = f.Description,
                          };
 
             return result.ToList();

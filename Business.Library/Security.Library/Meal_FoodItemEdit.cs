@@ -88,6 +88,7 @@ RegisterProperty<int>(nameof(Sequence_no));
             get { return GetProperty(Sequence_noProperty); }
             set { SetProperty(Sequence_noProperty, value); }
         }
+
         public static readonly PropertyInfo<string?> Created_byProperty =
   RegisterProperty<string?>(nameof(Created_by));
         [Display(Name = "Created_by")]
@@ -852,6 +853,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     var meals = mealsEdit.Fetch(Meal_id);
                     MealsDto mealsdto = new MealsDto
                     { 
+                        Id = meals.Id,
                         Active= meals.Active,
                         Name = meals.Name,
                         Description = meals.Description,
