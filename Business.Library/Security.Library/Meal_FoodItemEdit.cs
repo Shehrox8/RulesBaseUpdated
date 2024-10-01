@@ -999,6 +999,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     var meals = mealsEdit.Fetch(Meal_id);
                     MealsDto mealsdto = new MealsDto
                     {
+                        Id = meals.Id,
                         Active = meals.Active,
                         Name = meals.Name,
                         Description = meals.Description,
