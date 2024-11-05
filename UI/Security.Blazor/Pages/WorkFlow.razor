@@ -1,0 +1,193 @@
+﻿@page "/WorkFlow"
+@using Csla.Blazor
+@using Csla.Rules
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor httpContextAccessor
+@inject NavigationManager NavManager
+
+
+
+<div class="container-fluid bg-gray" >
+
+    <div class="card-body">
+
+        <div class="row">
+        
+            <div class="col-lg-12 m-auto">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <ul class="nav nav-tabs nav-tabsTab mt-3" id="myTab" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link nav-linkTab @(viewMode == SubViewAdminDashboard.Rules ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewAdminDashboard.Rules)">Rule</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link nav-linkTab @(viewMode == SubViewAdminDashboard.ActionTakrs ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewAdminDashboard.ActionTakrs)">Action Takers</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link nav-linkTab @(viewMode == SubViewAdminDashboard.Category ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewAdminDashboard.Category)">Category</a>
+                            </li>
+                         @*    <li class="nav-item">
+                                <a class="nav-link nav-linkTab @(viewMode == SubViewAdminDashboard.Setup ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewAdminDashboard.Setup)">Setup</a>
+                            </li> *@
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+       
+
+
+        <div class="row mt-4" id="cardContainer">
+            <!----------- Rules ----------->
+            @if (viewMode == SubViewAdminDashboard.Rules)
+            {
+                <Rules></Rules>
+
+            }
+
+            <!----------- ActionTakrs ----------->
+            @if (viewMode == SubViewAdminDashboard.ActionTakrs)
+            {
+               <ActionTaker></ActionTaker>
+
+            }
+
+
+            <!------------------Category ---------------------->
+            @if (viewMode == SubViewAdminDashboard.Category)
+            {
+                <Category></Category>
+
+            }
+            @if(viewMode == SubViewAdminDashboard.Setup){
+                <!-- Module -->
+            <div class="col-md-4 mb-3">
+                <a href="/Module" class="tile-link" style="text-decoration:none">
+                    <div class="card shadow admin1-tile">
+                        <div class="card-body d-flex justify-content-between">
+                            <h4 class="card-title mt-2">Module</h4>
+                            <i class="fa fa-solid fa-table fa-3x admin13-icon"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+                <!-- Fields -->
+                <div class="col-md-4 mb-3">
+                    <a href="/Field" class="tile-link" style="text-decoration:none">
+                        <div class="card shadow admin2-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Fields</h4>
+                                <i class="fa fa-solid fa-columns fa-3x admin13-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Operators -->
+                <div class="col-md-4 mb-3">
+                    <a href="/Operator" class="tile-link" style="text-decoration:none">
+                        <div class="card shadow admin3-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Operators</h4>
+                                <i class="fa fa-solid fa-calculator fa-3x admin13-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Severity -->
+                <div class="col-md-4 mb-3">
+                    <a href="/Severity" class="tile-link" style="text-decoration:none">
+                        <div class="card shadow admin4-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Severity</h4>
+                                <i class="fa fa-exclamation-triangle fa-3x admin13-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Category -->
+                <div class="col-md-4 mb-3">
+                    <a href="/RuleActionsCategory" class="tile-link" style="text-decoration:none">
+                        <div class="card shadow admin5-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Category</h4>
+                                <i class="fa fa-list fa-3x admin13-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+
+
+
+
+@code {
+
+
+    private int? SectionValue;
+    private string GradeValue = null;
+
+    private int CountryIdSession { get; set; }
+    private int UserIdSession { get; set; }
+
+    private string AdminTabSession { get; set; }
+
+    private SFNotificationToast ToastComponent = new SFNotificationToast();
+
+    private string ToastTitle = "";
+    private string ToastContent = "";
+    private string ToastCssClass = "";
+
+    private async Task ShowToast()
+    {
+        ToastTitle = "Title !";
+        ToastContent = "Test Content";
+        ToastCssClass = "e-toast-success";
+        await ToastComponent.ShowToastAsync();
+    }
+
+    private SubViewAdminDashboard viewMode = SubViewAdminDashboard.Rules;
+
+    private async Task detectTabClick(SubViewAdminDashboard tabs)
+    {
+
+        httpContextAccessor.HttpContext.Session.SetString("AdminTabs", tabs.ToString());
+        viewMode = tabs;
+        StateHasChanged();
+    }
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+           
+
+            AdminTabSession = httpContextAccessor.HttpContext.Session.GetString("AdminTabs") ?? "";
+            if (!string.IsNullOrEmpty(AdminTabSession))
+            {
+
+                SubViewAdminDashboard viewModes = (SubViewAdminDashboard)Enum.Parse(typeof(SubViewAdminDashboard), AdminTabSession);
+                await detectTabClick(viewModes);
+
+
+            }
+
+         
+        }
+        catch (Exception ex)
+        {
+            NavManager.NavigateTo("/index", true);
+        }
+    }
+
+}
+  

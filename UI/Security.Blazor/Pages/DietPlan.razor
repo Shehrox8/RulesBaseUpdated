@@ -1,10 +1,173 @@
-﻿@page "/DietPlan"
-
+﻿@page "/Dietplan"
 @using Csla.Blazor
 @using Csla.Rules
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor httpContextAccessor
+@inject NavigationManager NavManager
+
+
+
+<div class="container-fluid bg-gray">
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-lg-12 m-auto">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <ul class="nav nav-tabs nav-tabsTab mt-3" id="myTab" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link nav-linkTab @(viewMode == SubViewDietPlan.Basic ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Basic)">Basic</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link nav-linkTab @(viewMode == SubViewDietPlan.Config ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Config)">Config</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link nav-linkTab @(viewMode == SubViewDietPlan.Setup ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Setup)">Setup</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+
+
+
+        <div class="row mt-4" id="cardContainer">
+            <!----------- Basic ----------->
+            @if (viewMode == SubViewDietPlan.Basic)
+            {
+                                <!-- Food Items -->
+            <div class="col-md-4 mb-3">
+                    <a href="/FoodItems" class="tile-link" style="text-decoration:none">
+            <div class="card shadow admin1-tile">
+            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Food Items</h4>
+            <i class="fas fa-pizza-slice fa-3x admin13-icon"></i>
+            </div>
+            </div>
+            </a>
+            </div>
+
+                <!-- Meals -->
+            <div class="col-md-4 mb-3">
+            <a href="/Meals" class="tile-link" style="text-decoration:none">
+            <div class="card shadow admin2-tile">
+            <div class="card-body d-flex justify-content-between">
+            <h4 class="card-title mt-2">Meals</h4>
+            <i class="fas fa-bread-slice fa-3x admin13-icon"></i>
+            </div>
+            </div>
+            </a>
+            </div>
+            <!-- DietPlan -->
+            <div class="col-md-4 mb-3">
+                    <a href="/DietPlans" class="tile-link" style="text-decoration:none">
+            <div class="card shadow admin3-tile">
+            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Diet Plan</h4>
+            <i class="fa fa-solid fa-stethoscope fa-3x admin13-icon"></i>
+            </div>
+            </div>
+            </a>
+            </div>
+
+                <!-- Category -->
+                <div class="col-md-4 mb-3">
+                    <a href="/DietPlanCategory" class="tile-link" style="text-decoration:none">
+                        <div class="card shadow admin5-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Category</h4>
+                                <i class="fa fa-list fa-3x admin13-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div> 
+
+            }
+
+            <!----------- Config ----------->
+            @if (viewMode == SubViewDietPlan.Config)
+            {
+                <DietplanConfigNew></DietplanConfigNew>
+
+            }
+            <!----------- Config ----------->
+            @if (viewMode == SubViewDietPlan.Setup)
+            {
+                <AssignDietPlan></AssignDietPlan>
+
+            }
+
+        </div>
+    </div>
+</div>
+
+
 
 
 
 @code {
-  
+
+
+    private int? SectionValue;
+    private string GradeValue = null;
+
+    private int CountryIdSession { get; set; }
+    private int UserIdSession { get; set; }
+
+    private string AdminTabSession { get; set; }
+
+    private SFNotificationToast ToastComponent = new SFNotificationToast();
+
+    private string ToastTitle = "";
+    private string ToastContent = "";
+    private string ToastCssClass = "";
+
+    private async Task ShowToast()
+    {
+        ToastTitle = "Title !";
+        ToastContent = "Test Content";
+        ToastCssClass = "e-toast-success";
+        await ToastComponent.ShowToastAsync();
+    }
+
+    private SubViewDietPlan viewMode = SubViewDietPlan.Basic;
+
+    private async Task detectTabClick(SubViewDietPlan tabs)
+    {
+
+        httpContextAccessor.HttpContext.Session.SetString("DietPlanTabs", tabs.ToString());
+        viewMode = tabs;
+        NavManager.NavigateTo("/DietPlan");
+    }
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+
+
+            AdminTabSession = httpContextAccessor.HttpContext.Session.GetString("DietPlanTabs") ?? "";
+            if (!string.IsNullOrEmpty(AdminTabSession))
+            {
+
+                SubViewDietPlan viewModes = (SubViewDietPlan)Enum.Parse(typeof(SubViewDietPlan), AdminTabSession);
+                await detectTabClick(viewModes);
+
+
+            }
+
+
+        }
+        catch (Exception ex)
+        {
+            NavManager.NavigateTo("/index", true);
+        }
+    }
+
 }

@@ -43,6 +43,26 @@ namespace Rule.DalEfCore
                          };
             return result.ToList();
         }
+        public List<RuleActions_CategoryDto> FetchAllForType(string Type)
+        {
+            var result = from r in db.RuleActions_Category
+                         where r.Type == Type
+                         select new RuleActions_CategoryDto
+                         {
+                             Id = r.Id,
+                             Code = r.Code,
+                             Description = r.Description,
+                             Parent_Cat = r.Parent_Cat,
+                             Created_by = r.Created_by,
+                             Created_dt = r.Created_dt,
+                             Updated_by = r.Updated_by,
+                             Updated_dt = r.Updated_dt,
+                             Type = r.Type,
+                             Show_In_Menu = r.Show_In_Menu,
+
+                         };
+            return result.ToList();
+        }
         public List<RuleActions_CategoryDto> FetchForMenu()
         {
             var result = from r in db.RuleActions_Category
@@ -66,7 +86,7 @@ namespace Rule.DalEfCore
         public List<RuleActions_CategoryDto> FetchForType(string type)
         {
             var result = from r in db.RuleActions_Category
-                         where r.Type == type
+                         where r.Type == type && r.Show_In_Menu == 1
                          select new RuleActions_CategoryDto
                          {
                              Id = r.Id,

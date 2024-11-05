@@ -57,26 +57,25 @@ namespace Rule.Library
 
         [Fetch]
         private void Fetch([Inject] IMealsDal dal,
-             [Inject] IChildDataPortal<MealsInfo> childDataPortal, [Inject] IDataPortal<Rule_ActionsList> childDataPortalRule_Actions)
+             [Inject] IChildDataPortal<MealsInfo> childDataPortal)
         {
-            Fetch(null, dal, childDataPortal, childDataPortalRule_Actions);
+            Fetch(null, dal, childDataPortal);
         }
 
         [Fetch]
         private void Fetch(string Name, [Inject] IMealsDal dal,
-                   [Inject] IChildDataPortal<MealsInfo> childDataPortal, [Inject] IDataPortal<Rule_ActionsList> childDataPortalRule_Actions)
+                   [Inject] IChildDataPortal<MealsInfo> childDataPortal)
         {
-            //ControlInfo obhControlInfo = ControlList.GetControlList("PRIVATE_KEY").First<ControlInfo>();//Added Latest
 
             using (LoadListMode)
             {
                 List<MealsDto> list = null;
                 //    if (Name == null)
-                if (string.IsNullOrEmpty(Name))
-                    list = dal.Fetch();
-                else
-
+                if (!string.IsNullOrEmpty(Name))
                     list = dal.FetchForName(Name);
+                else
+                    list = dal.Fetch();
+
 
 
                 foreach (var item in list)
@@ -84,29 +83,34 @@ namespace Rule.Library
 
                     Add(childDataPortal.FetchChild(item));
                 }
-                //Add(DataPortal.FetchChild<EDocumentsInfo>(item, obhControlInfo.control_data));
 
             }
         }
 
+        [Fetch]
+        private void Fetch(int TimeId, [Inject] IMealsDal dal,
+           [Inject] IChildDataPortal<MealsInfo> childDataPortal)
+        {
+
+            using (LoadListMode)
+            {
+                List<MealsDto> list = null;
+                //    if (Name == null)
+                if (TimeId > 0)
+                    list = dal.FetchForTimeId(TimeId);
+                else
+                    list = dal.Fetch();
 
 
-        //[Fetch]
-        //private void Fetch(int orgadmin_Id, int Mealsadmin_Id, [Inject] IMealsDal dal)
-        //{
-        //    using (LoadListMode)
-        //    {
-        //        List<Dal.MealsDto> list = null;
-        //        if (orgadmin_Id >= 1)
-        //            list = dal.FetchForOrgAdmin(orgadmin_Id);
-        //        else if (Mealsadmin_Id >= 1)
-        //            list = dal.FetchForMealsAdmin(Mealsadmin_Id);
-        //        else
-        //            list = dal.Fetch();
 
-        //        foreach (var item in list)
-        //            Add(DataPortal.FetchChild<MealsInfo>(item));
-        //    }
-        //}
+                foreach (var item in list)
+                {
+
+                    Add(childDataPortal.FetchChild(item));
+                }
+
+            }
+        }
+
     }
 }

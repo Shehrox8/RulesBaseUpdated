@@ -80,11 +80,11 @@ namespace Rule.Library
         private void Fetch([Inject] IFood_ItemDal dal,
              [Inject] IChildDataPortal<Food_ItemInfo> childDataPortal)
         {
-            Fetch( dal, childDataPortal);
+            Fetch(null,0, dal, childDataPortal);
         }
 
         [Fetch]
-        private void Fetch(string Name, [Inject] IFood_ItemDal dal,
+        private void Fetch(string Name,int CategoryId, [Inject] IFood_ItemDal dal,
                    [Inject] IChildDataPortal<Food_ItemInfo> childDataPortal)
         {
             //ControlInfo obhControlInfo = ControlList.GetControlList("PRIVATE_KEY").First<ControlInfo>();//Added Latest
@@ -93,11 +93,13 @@ namespace Rule.Library
             {
                 List<Food_ItemDto> list = null;
                 //    if (Name == null)
-                if (string.IsNullOrEmpty(Name))
-                    list = dal.Fetch();
-                else
-
+                if (!string.IsNullOrEmpty(Name))
                     list = dal.FetchForName(Name);
+                else if(CategoryId != 0)
+                    list = dal.FetchForCategoryId(CategoryId);
+                else
+                    list = dal.Fetch();
+
 
 
                 foreach (var item in list)
@@ -119,8 +121,8 @@ namespace Rule.Library
                 int totalCount = 0;
                 List<Food_ItemDto> list = null;
                 //    if (Name == null)
-                if (string.IsNullOrEmpty(Name) && pageSize == 0 && currentPage == 0)
-                    list = dal.Fetch();
+                if (!string.IsNullOrEmpty(Name) && pageSize == 0 && currentPage == 0)
+                list = dal.FetchForName(Name);
                 else if (string.IsNullOrEmpty(Name) && pageSize != 0 && currentPage != 0)
                 {
                     list = dal.FetchPaginated(pageSize,currentPage,ref  totalCount);
@@ -128,11 +130,11 @@ namespace Rule.Library
                 }
                 else if (!string.IsNullOrEmpty(Name) && pageSize != 0 && currentPage != 0)
                 {
-                    list = dal.FetchPaginated(pageSize, currentPage, ref totalCount);
+                    list = dal.FetchForNamePaginated(Name,pageSize, currentPage, ref totalCount);
                     _totalRowCount = totalCount;
                 }
                 else
-                list = dal.FetchForName(Name);
+                    list = dal.Fetch();
 
 
                 foreach (var item in list)

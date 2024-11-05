@@ -142,8 +142,7 @@ namespace RuleAPI.Controllers
             data.Updated_by = item.Updated_by;
             data.Updated_dt = item.Updated_dt;
             data.Active = item.Active;
-            data.Calories = item.Calories;
-            data.Catagory_id = item.Catagory_id;
+            //data.Calories = item.Calories;
             data.Deleted = item.Deleted;
         }
 

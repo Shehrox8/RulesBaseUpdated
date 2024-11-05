@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Rule.Dal
 {
-    public class Day_TimeDto
+    public class Day_Meal_TimeDto
     {
 
         public int Time_id { get; set; }

@@ -1,0 +1,278 @@
+﻿@* @page "/AssignDietPlan" *@
+@* @page "/DietPlanEdit/{Id:int}" *@
+@using Csla.Blazor
+@using Csla.Rules
+
+
+@inject Csla.Blazor.ViewModel<Diet_PlanList> vm
+@inject Csla.IDataPortal<Diet_PlanList> Diet_PlanListPortal
+
+@inject Csla.Blazor.ViewModel<Patient_Diet_PlanEdit> vmPatienDietPlanEdit
+@inject Csla.IDataPortal<Patient_Diet_PlanEdit> PatienDietPlanEditPortal
+
+@inject Csla.Blazor.ViewModel<Patient_Diet_PlanList> vmPatienDietPlanList
+@inject Csla.IDataPortal<Patient_Diet_PlanList> PatienDietPlanListPortal
+
+@inject IPatient_Diet_PlanDal dal
+
+@inject NavigationManager NavigationManager
+@inject IHttpContextAccessor httpContextAccessor
+
+<span class="text-danger">@vm.ViewModelErrorText</span>
+
+
+@if (hasError)
+{
+    <Alerts message=@errorMessage type=@errorType />
+}
+<!-- navbar end -->
+@if (vm.Model == null)
+{
+    <Loading />
+}
+else
+{
+
+    <div class="container-fluid main-content bg-gray">
+            <div class="row d-flex">
+                <div class="col-4 col-md-4">
+                    <div class="mb-3">
+                        <select class="form-control" id="day" @onchange="DietPlanSelection">
+                            <option value="" disabled selected>~ Select Diet Plan ~</option>
+                            @foreach (var day in vm.Model)
+                            {
+                                <option value="@day.Id">@day.Name</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="col-4 col-md-4">
+                    <div class="mb-3">
+                        <select class="form-control" id="time" @onchange="PatientSelection">
+                            <option value="" disabled selected>~ Select Patient ~</option>
+                            @foreach (var patient in patients)
+                            {
+                                <option value="@patient.PatientId">@patient.FirstName @patient.LastName</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="col-4 col-md-4">
+                <button @onclick="AssignPatienDietPlan" class="btn btn-outline-success btn-sm action-btns float-end" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Assign Diet Plan">
+                    Assign
+                </button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="container-fluid">
+                        @* <RuleFood_ItemList Rule_Name="@Rule_Name" Action_Taker_Name="@expandedItemname" Rule_Id="@Id" Action_Taker_Id="@expandedItemId" /> *@
+                        <SfGrid DataSource="@vmPatienDietPlanList.Model" GridLines="GridLine.Default" AllowTextWrap="true" AllowPaging="true" RowHeight="50" AllowFiltering="true" AllowReordering="true" AllowSorting="true" AllowGrouping="false" AllowResizing="true">
+                            <GridTextWrapSettings WrapMode="Syncfusion.Blazor.Grids.WrapMode.Both"></GridTextWrapSettings>
+                            <GridPageSettings PageSize="30"></GridPageSettings>
+                            <GridColumns>
+                            <GridColumn Field=@nameof(Patient_Diet_PlanInfo.Diet_Plan_id) HeaderText="Provider Id" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                            <GridColumn Field=@nameof(Patient_Diet_PlanInfo.Provider_id) HeaderText="Provider Id" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                                <GridColumn Field=@nameof(Patient_Diet_PlanInfo.Patient_id) HeaderText="Patient id" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                                <GridColumn Field=@nameof(Patient_Diet_PlanInfo.Start_Date) HeaderText="Serving Size" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
+                                    <Template Context="fee">
+                                        @{
+                                            var data = fee as Patient_Diet_PlanInfo;
+                                            if (data != null)
+                                            {
+                                                <div>
+                                                    @if (data.Id == SelectedActionIdForEdit)
+                                                    {
+                                                        <DateInputWithLabelA label="false" Col_Nos="col mb-2 mt-2"  Alert="false" Property="vmPatienDietPlanEdit.GetPropertyInfo(()=> vmPatienDietPlanEdit.Model.Start_Date)" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <span>@data.Start_Date </span>
+                                                    }
+                                                </div>
+                                            }
+                                        }
+                                    </Template>
+                                </GridColumn>
+                                <GridColumn Field=@nameof(Patient_Diet_PlanInfo.End_Date) HeaderText="Serving Size" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
+                                    <Template Context="fee">
+                                        @{
+                                            var data = fee as Patient_Diet_PlanInfo;
+                                            if (data != null)
+                                            {
+                                                <div>
+                                                    @if (data.Id == SelectedActionIdForEdit)
+                                                    {
+                                                        <DateInputWithLabelA label="false" Col_Nos="col mb-2 mt-2" Alert="false" Property="vmPatienDietPlanEdit.GetPropertyInfo(()=> vmPatienDietPlanEdit.Model.End_Date)" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <span>@data.End_Date </span>
+                                                    }
+                                                </div>
+                                            }
+                                        }
+                                    </Template>
+                                </GridColumn>
+
+                                <GridColumn HeaderText="Action" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
+                                    <Template Context="fee">
+                                        @{
+                                        var data = fee as Patient_Diet_PlanInfo;
+                                            if (data != null)
+                                            {
+                                                <div>
+
+                                                   @if (data.Id == SelectedActionIdForEdit)
+                                                    {
+                                                        <!-- Show Confirm and Cancel buttons only for the selected item -->
+                                                        <a href="javascript: void(0);" @onclick="() => UpdateForm()">
+                                                            <button class="btn btn-outline-warning btn-sm mr-1 action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Confirm Update">
+                                                                <i class="fa fa-check"></i>
+                                                            </button>
+                                                        </a>
+
+                                                        <a href="javascript: void(0);" @onclick="() => CancelEdit()">
+                                                            <button class="btn btn-outline-success btn-sm action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Cancel">
+                                                                <i class="fa fa-times"></i>
+                                                            </button>
+                                                        </a>
+                                                    }
+                                                    else
+                                                    {
+                                                        <button class="btn btn-outline-primary btn-sm action-btns me-2" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Edit" @onclick="() =>selectforEdit(data.Id)">
+                                                            <i class="fa fa-edit"></i>
+                                                        </button>
+                                                      
+                                                    }
+                                                </div>
+                                            }
+                                        }
+                                    </Template>
+                                </GridColumn>
+
+                            </GridColumns>
+                        </SfGrid>
+                    </div>
+                </div>
+            </div>
+        </div>
+}
+
+@code {
+    private string saveButtonTitle = "Insert";
+    private bool hasError = false;
+    private string errorType = "warning";
+    private string errorMessage = "";
+    private int itemRuleIdSelectedForDeletion = 0;
+    private int SelectedActionId = 0;
+    private int SelectedActionIdForEdit = 0;
+    private int PatienId = 0;
+    private int DietPlanId = 0;
+    private int ProviderId = 0;
+    private List<Patient> patients;
+
+
+    protected override void OnInitialized()
+    {
+        vm.Saved += () => NavigationManager.NavigateTo("/DietPlan");
+        vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+
+        try
+        {
+            await vmPatienDietPlanList.RefreshAsync(() => PatienDietPlanListPortal.FetchAsync());
+            await vm.RefreshAsync(() => Diet_PlanListPortal.FetchAsync());
+            var client = new HttpClient();
+            var request = new HttpRequestMessage(HttpMethod.Get, "https://api.vdap.health/Patients/GetPatients");
+            request.Headers.Add("businesstoken", "sMYZDPra9UKHwdczfYhVwUF/OFld6qfNq885td/ZLzA=");
+            var response = await client.SendAsync(request);
+            response.EnsureSuccessStatusCode();
+
+            // Deserialize the response to the Patient model
+            var apiResponse = await response.Content.ReadFromJsonAsync<ApiResponse>();
+            patients = apiResponse?.Data;
+
+            ProviderId = httpContextAccessor.HttpContext.Session.GetInt32("LoginUserId") ?? 0;
+
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+    }
+    private async Task DietPlanSelection(ChangeEventArgs e)
+    {
+        DietPlanId = Convert.ToInt32(e.Value.ToString());
+    }
+
+    private async Task PatientSelection(ChangeEventArgs e)
+    {
+        PatienId = Convert.ToInt32(e.Value.ToString());
+        // StateHasChanged();
+    }
+
+    public async void selectforEdit(int Id)
+    {
+        await vmPatienDietPlanEdit.RefreshAsync(() => PatienDietPlanEditPortal.FetchAsync(Id,0,false));
+        SelectedActionIdForEdit = vmPatienDietPlanEdit.Model.Id;
+        StateHasChanged();
+    }
+    private void CancelDelete()
+    {
+        itemRuleIdSelectedForDeletion = 0;
+        SelectedActionId = 0;
+    }
+    private void CancelEdit()
+    {
+        SelectedActionIdForEdit = 0;
+    }
+
+    private async Task UpdateForm()
+    {
+        await vmPatienDietPlanEdit.SaveAsync();
+        SelectedActionIdForEdit = 0;
+        await OnParametersSetAsync();
+        StateHasChanged();
+    }
+    private async Task AssignPatienDietPlan()
+    {
+        Patient_Diet_PlanDto patient = new Patient_Diet_PlanDto
+        {
+                Patient_id = PatienId,
+                Diet_Plan_id = DietPlanId,
+                Provider_id = ProviderId,
+                Active = true,
+                Start_Date = null,
+                End_Date = null,
+        };
+        var result = dal.InsertPatientDietPlanAsync(patient);
+        await OnParametersSetAsync();
+        StateHasChanged();
+    }
+    public class ApiResponse
+    {
+        public List<Patient> Data { get; set; }
+    }
+
+    public class Patient
+    {
+        public int PatientId { get; set; }
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+    }
+
+
+}

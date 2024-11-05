@@ -48,17 +48,17 @@ RegisterProperty<int>(nameof(Meal_id));
 
         public static readonly PropertyInfo<int> FoodItem_idProperty =
 RegisterProperty<int>(nameof(FoodItem_id));
-        [Display(Name = "FoodItem_id")]
+        [Display(Name = "FoodItem id")]
         public int FoodItem_id
         {
             get { return GetProperty(FoodItem_idProperty); }
             set { SetProperty(FoodItem_idProperty, value); }
         }
 
-        public static readonly PropertyInfo<double?> Serving_SizeProperty =
-RegisterProperty<double?>(nameof(Serving_Size));
-        [Display(Name = "Serving_Size")]
-        public double? Serving_Size
+        public static readonly PropertyInfo<double> Serving_SizeProperty =
+RegisterProperty<double>(nameof(Serving_Size));
+        [Display(Name = "Serving Size")]
+        public double Serving_Size
         {
             get { return GetProperty(Serving_SizeProperty); }
             set { SetProperty(Serving_SizeProperty, value); }
@@ -66,7 +66,7 @@ RegisterProperty<double?>(nameof(Serving_Size));
 
         public static readonly PropertyInfo<string?> Serving_UnitProperty =
 RegisterProperty<string?>(nameof(Serving_Unit));
-        [Display(Name = "Serving_Unit")]
+        [Display(Name = "Serving Unit")]
         public string? Serving_Unit
         {
             get { return GetProperty(Serving_UnitProperty); }
@@ -74,7 +74,7 @@ RegisterProperty<string?>(nameof(Serving_Unit));
         }
         public static readonly PropertyInfo<int?> Serving_Unit_IdProperty =
 RegisterProperty<int?>(nameof(Serving_Unit_Id));
-        [Display(Name = "Serving_Unit_Id")]
+        [Display(Name = "Serving Unit Id")]
         public int? Serving_Unit_Id
         {
             get { return GetProperty(Serving_Unit_IdProperty); }
@@ -82,7 +82,7 @@ RegisterProperty<int?>(nameof(Serving_Unit_Id));
         }
         public static readonly PropertyInfo<int> Sequence_noProperty =
 RegisterProperty<int>(nameof(Sequence_no));
-        [Display(Name = "Sequence_no")]
+        [Display(Name = "Sequence no")]
         public int Sequence_no
         {
             get { return GetProperty(Sequence_noProperty); }
@@ -714,12 +714,45 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     Serving_Size = data.Serving_Size;
                     Serving_Unit = data.Serving_Unit;
                     Sequence_no = data.Sequence_no;
-                    Calories = data.Calories;
                     Created_by = data.Created_by;
                     Created_dt = data.Created_dt;
                     Updated_by = data.Updated_by;
                     Updated_dt = data.Updated_dt;
                     Serving_Unit_Id = data.Serving_Unit_Id;
+                    Calcium = data.Calcium;
+                    Calcium_Unit_Id = data.Calcium_Unit_Id;
+                    Calories = data.Calories;
+                    Calories_Unit_Id = data.Calories_Unit_Id;
+                    Carbs = data.Carbs;
+                    Carb_Unit_Id = data.Carb_Unit_Id;
+                    Cholesterol = data.Cholesterol;
+                    Cholesterol_Unit_Id = data.Cholesterol_Unit_Id;
+                    VitaminC = data.VitaminC;
+                    VitaminA = data.VitaminA;
+                    VitaminA_Unit_Id = data.VitaminA_Unit_Id;
+                    Dietary_Fiber = data.Dietary_Fiber;
+                    Dietary_Fiber_Unit_Id = data.Dietary_Fiber_Unit_Id;
+                    Iron = data.Iron;
+                    Iron_Unit_Id = data.Iron_Unit_Id;
+                    Monounsaturated_Fat_Unit_Id = data.Monounsaturated_Fat_Unit_Id;
+                    Monounsaturated_Fat = data.Monounsaturated_Fat;
+                    Polyunsaturated_Fat = data.Polyunsaturated_Fat;
+                    Polyunsaturated_Fat_Unit_Id = data.Polyunsaturated_Fat_Unit_Id;
+                    Potassium = data.Potassium;
+                    Potassium_Unit_Id = data.Potassium_Unit_Id;
+                    Protein = data.Protein;
+                    Protein_Unit_Id = data.Protein_Unit_Id;
+                    Saturated_Fat = data.Saturated_Fat;
+                    Saturated_Fat_Unit_Id = data.Saturated_Fat_Unit_Id;
+                    Sodium = data.Sodium;
+                    Sodium_Unit_Id = data.Sodium_Unit_Id;
+                    Sugars = data.Sugars;
+                    Sugars_Unit_Id = data.Sugars_Unit_Id;
+                    Total_Fat = data.Total_Fat;
+                    Total_Fat_Unit_Id = data.Total_Fat_Unit_Id;
+                    Trans_Fat = data.Trans_Fat;
+                    Trans_Fat_Unit_Id = data.Trans_Fat_Unit_Id;
+                    VitaminC_Unit_Id = data.VitaminC_Unit_Id;
                 }
             }
             catch (Exception ex)
@@ -740,59 +773,59 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                 using (BypassPropertyChecks)
                 {
                     var fooditems = fooditemdal.FetchCalories(FoodItem_id);
-                    Calories = fooditems.Calories * Serving_Size;
-                    Calories_Unit_Id = fooditems.Calories_Unit_Id;
+                    //Calories = fooditems.Calories * Serving_Size;
+                    //Calories_Unit_Id = fooditems.Calories_Unit_Id;
 
-                    Carbs = fooditems.Carbs * Serving_Size;
-                    Carb_Unit_Id = fooditems.Carb_Unit_Id;
+                    //Carbs = fooditems.Carbs * Serving_Size;
+                    //Carb_Unit_Id = fooditems.Carb_Unit_Id;
 
-                    Calcium = fooditems.Calcium * Serving_Size;
-                    Calcium_Unit_Id = fooditems.Calcium_Unit_Id;
+                    //Calcium = fooditems.Calcium * Serving_Size;
+                    //Calcium_Unit_Id = fooditems.Calcium_Unit_Id;
 
-                    VitaminA = fooditems.VitaminA * Serving_Size;
-                    VitaminA_Unit_Id = fooditems.VitaminA_Unit_Id;
+                    //VitaminA = fooditems.VitaminA * Serving_Size;
+                    //VitaminA_Unit_Id = fooditems.VitaminA_Unit_Id;
 
-                    Cholesterol = fooditems.Cholesterol * Serving_Size;
-                    Cholesterol_Unit_Id = fooditems.Cholesterol_Unit_Id;
+                    //Cholesterol = fooditems.Cholesterol * Serving_Size;
+                    //Cholesterol_Unit_Id = fooditems.Cholesterol_Unit_Id;
 
-                    Dietary_Fiber = fooditems.Dietary_Fiber * Serving_Size;
-                    Dietary_Fiber_Unit_Id = fooditems.Dietary_Fiber_Unit_Id;
+                    //Dietary_Fiber = fooditems.Dietary_Fiber * Serving_Size;
+                    //Dietary_Fiber_Unit_Id = fooditems.Dietary_Fiber_Unit_Id;
 
-                    Saturated_Fat = fooditems.Saturated_Fat * Serving_Size;
-                    Saturated_Fat_Unit_Id = fooditems.Saturated_Fat_Unit_Id;
+                    //Saturated_Fat = fooditems.Saturated_Fat * Serving_Size;
+                    //Saturated_Fat_Unit_Id = fooditems.Saturated_Fat_Unit_Id;
 
-                    Polyunsaturated_Fat = fooditems.Polyunsaturated_Fat * Serving_Size;
-                    Polyunsaturated_Fat_Unit_Id = fooditems.Polyunsaturated_Fat_Unit_Id;
+                    //Polyunsaturated_Fat = fooditems.Polyunsaturated_Fat * Serving_Size;
+                    //Polyunsaturated_Fat_Unit_Id = fooditems.Polyunsaturated_Fat_Unit_Id;
 
-                    Monounsaturated_Fat = fooditems.Monounsaturated_Fat * Serving_Size;
-                    Monounsaturated_Fat_Unit_Id = fooditems.Monounsaturated_Fat_Unit_Id;
+                    //Monounsaturated_Fat = fooditems.Monounsaturated_Fat * Serving_Size;
+                    //Monounsaturated_Fat_Unit_Id = fooditems.Monounsaturated_Fat_Unit_Id;
 
-                    Trans_Fat = fooditems.Trans_Fat * Serving_Size;
-                    Trans_Fat_Unit_Id = fooditems.Trans_Fat_Unit_Id;
+                    //Trans_Fat = fooditems.Trans_Fat * Serving_Size;
+                    //Trans_Fat_Unit_Id = fooditems.Trans_Fat_Unit_Id;
 
-                    Total_Fat = fooditems.Total_Fat * Serving_Size;
-                    Total_Fat_Unit_Id = fooditems.Total_Fat_Unit_Id;
+                    //Total_Fat = fooditems.Total_Fat * Serving_Size;
+                    //Total_Fat_Unit_Id = fooditems.Total_Fat_Unit_Id;
 
-                    Iron = fooditems.Iron * Serving_Size;
-                    Iron_Unit_Id = fooditems.Iron_Unit_Id;
+                    //Iron = fooditems.Iron * Serving_Size;
+                    //Iron_Unit_Id = fooditems.Iron_Unit_Id;
 
-                    Potassium = fooditems.Potassium * Serving_Size;
-                    Potassium_Unit_Id = fooditems.Potassium_Unit_Id;
+                    //Potassium = fooditems.Potassium * Serving_Size;
+                    //Potassium_Unit_Id = fooditems.Potassium_Unit_Id;
 
-                    Protein = fooditems.Protein * Serving_Size;
-                    Protein_Unit_Id = fooditems.Protein_Unit_Id;
+                    //Protein = fooditems.Protein * Serving_Size;
+                    //Protein_Unit_Id = fooditems.Protein_Unit_Id;
 
-                    Sugars = fooditems.Sugars * Serving_Size;
-                    Sugars_Unit_Id = fooditems.Sugars_Unit_Id;
+                    //Sugars = fooditems.Sugars * Serving_Size;
+                    //Sugars_Unit_Id = fooditems.Sugars_Unit_Id;
 
-                    Sodium = fooditems.Sodium * Serving_Size;
-                    Sodium_Unit_Id = fooditems.Sodium_Unit_Id;
+                    //Sodium = fooditems.Sodium * Serving_Size;
+                    //Sodium_Unit_Id = fooditems.Sodium_Unit_Id;
 
-                    VitaminC = fooditems.VitaminC * Serving_Size;
-                    VitaminC_Unit_Id = fooditems.VitaminC_Unit_Id;
+                    //VitaminC = fooditems.VitaminC * Serving_Size;
+                    //VitaminC_Unit_Id = fooditems.VitaminC_Unit_Id;
 
-                    Serving_Unit =  fooditems.Standard_Unit;
-                    Serving_Unit_Id = fooditems.Standard_Unit_Id;
+                    //Serving_Unit =  fooditems.Standard_Unit;
+                    //Serving_Unit_Id = fooditems.Standard_Unit_Id;
                     var item = new Meal_FoodItemsDto
                     {
                         Id = Id,
@@ -844,31 +877,120 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     dal.Insert(item);
 
                     Id = item.Id;
+                    if(Id != 0)
+                    {
+
+                    
                     var Meal_foodItems = dal.FetchForMeal(Meal_id);
-                    double tempCalories = 0.0;
+                    double totalCalories = 0;
+
+                    double totalCalcium = 0;
+                    double totalCarbs = 0;
+                    double totalCholesterol = 0;
+                    double totalVitaminC = 0;
+                    double totalVitaminA = 0;
+                    double totalDietaryFiber = 0;
+                    double totalIron = 0;
+                    double totalMonounsaturatedFat = 0;
+                    double totalPolyunsaturatedFat = 0;
+                    double totalPotassium = 0;
+                    double totalProtein = 0;
+                    double totalSaturatedFat = 0;
+                    double totalSodium = 0;
+                    double totalSugars = 0;
+                    double totalTotalFat = 0;
+                    double totalTransFat = 0;
+
                     foreach (var meal in Meal_foodItems)
                     {
-                        tempCalories += Convert.ToDouble(meal.Calories);
+                        totalCalories += Convert.ToDouble(meal.Calories * meal.Serving_Size);
+                        totalCalcium += Convert.ToDouble(meal.Calcium * meal.Serving_Size);
+                        totalCarbs += Convert.ToDouble(meal.Carbs * meal.Serving_Size);
+                        totalCholesterol += Convert.ToDouble(meal.Cholesterol * meal.Serving_Size);
+                        totalVitaminC += Convert.ToDouble(meal.VitaminC * meal.Serving_Size);
+                        totalVitaminA += Convert.ToDouble(meal.VitaminA * meal.Serving_Size);
+                        totalDietaryFiber += Convert.ToDouble(meal.Dietary_Fiber * meal.Serving_Size);
+                        totalIron += Convert.ToDouble(meal.Iron);
+                        totalMonounsaturatedFat += Convert.ToDouble(meal.Monounsaturated_Fat * meal.Serving_Size);
+                        totalPolyunsaturatedFat += Convert.ToDouble(meal.Polyunsaturated_Fat * meal.Serving_Size);
+                        totalPotassium += Convert.ToDouble(meal.Potassium * meal.Serving_Size);
+                        totalProtein += Convert.ToDouble(meal.Protein * meal.Serving_Size);
+                        totalSaturatedFat += Convert.ToDouble(meal.Saturated_Fat * meal.Serving_Size);
+                        totalSodium += Convert.ToDouble(meal.Sodium * meal.Serving_Size);
+                        totalSugars += Convert.ToDouble(meal.Sugars * meal.Serving_Size);
+                        totalTotalFat += Convert.ToDouble(meal.Total_Fat * meal.Serving_Size);
+                        totalTransFat += Convert.ToDouble(meal.Trans_Fat * meal.Serving_Size);
+                        Calories_Unit_Id = meal.Calories_Unit_Id;
+                        Carb_Unit_Id = meal.Carb_Unit_Id;
+                        Calcium_Unit_Id = meal.Calcium_Unit_Id;
+                        VitaminA_Unit_Id = meal.VitaminA_Unit_Id;
+                        Cholesterol_Unit_Id = meal.Cholesterol_Unit_Id;
+                        Dietary_Fiber_Unit_Id = meal.Dietary_Fiber_Unit_Id;
+                        Saturated_Fat_Unit_Id = meal.Saturated_Fat_Unit_Id;
+                        Polyunsaturated_Fat_Unit_Id = meal.Polyunsaturated_Fat_Unit_Id;
+                        Monounsaturated_Fat_Unit_Id = meal.Monounsaturated_Fat_Unit_Id;
+                        Trans_Fat_Unit_Id = meal.Trans_Fat_Unit_Id;
+                        Total_Fat_Unit_Id = meal.Total_Fat_Unit_Id;
+                        Iron_Unit_Id = meal.Iron_Unit_Id;
+                        Potassium_Unit_Id = meal.Potassium_Unit_Id;
+                        Protein_Unit_Id = meal.Protein_Unit_Id;
+                        Sugars_Unit_Id = meal.Sugars_Unit_Id;
+                        Sodium_Unit_Id = meal.Sodium_Unit_Id;
+                        VitaminC_Unit_Id = meal.VitaminC_Unit_Id;
                     }
                     var meals = mealsEdit.Fetch(Meal_id);
                     MealsDto mealsdto = new MealsDto
-                    { 
+                    {
                         Id = meals.Id,
-                        Active= meals.Active,
+                        Active = meals.Active,
                         Name = meals.Name,
                         Description = meals.Description,
-                        Calories= tempCalories,
                         Deleted = meals.Deleted,
-                        Catagory_id = meals.Catagory_id,
                         Updated_by = meals.Updated_by,
                         Created_by = meals.Created_by,
                         Updated_dt = meals.Updated_dt,
                         Created_dt = meals.Created_dt,
+                        Nutritions = new Nutrition_FactsDto
+                        {
+                            Calories = totalCalories,
+                            Calories_Unit_Id = Calories_Unit_Id,
+                            Calcium = totalCalcium,
+                            Calcium_Unit_Id = Calcium_Unit_Id,
+                            Carbs = totalCarbs,
+                            Carb_Unit_Id = Carb_Unit_Id,
+                            Cholesterol = totalCholesterol,
+                            Cholesterol_Unit_Id = Cholesterol_Unit_Id,
+                            VitaminA = totalVitaminA,
+                            VitaminA_Unit_Id = VitaminA_Unit_Id,
+                            VitaminC = totalVitaminC,
+                            VitaminC_Unit_Id = VitaminC_Unit_Id,
+                            Dietary_Fiber = totalDietaryFiber,
+                            Dietary_Fiber_Unit_Id = Dietary_Fiber_Unit_Id,
+                            Iron = totalIron,
+                            Iron_Unit_Id = Iron_Unit_Id,
+                            Monounsaturated_Fat = totalMonounsaturatedFat,
+                            Monounsaturated_Fat_Unit_Id = Monounsaturated_Fat_Unit_Id,
+                            Polyunsaturated_Fat = totalPolyunsaturatedFat,
+                            Polyunsaturated_Fat_Unit_Id = Polyunsaturated_Fat_Unit_Id,
+                            Potassium = totalPotassium,
+                            Potassium_Unit_Id = Potassium_Unit_Id,
+                            Protein = totalProtein,
+                            Protein_Unit_Id = Protein_Unit_Id,
+                            Saturated_Fat = totalSaturatedFat,
+                            Saturated_Fat_Unit_Id = Saturated_Fat_Unit_Id,
+                            Sodium = totalSodium,
+                            Sodium_Unit_Id = Sodium_Unit_Id,
+                            Total_Fat = totalTotalFat,
+                            Total_Fat_Unit_Id = Total_Fat_Unit_Id,
+                            Trans_Fat = totalTransFat,
+                            Trans_Fat_Unit_Id = Trans_Fat_Unit_Id,
+                        }
                     };
                     mealsdal.Update(mealsdto);
                     //Calories = tempCalories;
 
                     //TimeStamp = item.LastChanged;
+                    }
                 }
                 FieldManager.UpdateChildren(this);
             }
@@ -887,56 +1009,56 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                 using (BypassPropertyChecks)
                 {
                     var fooditems = foodItemDal.FetchCalories(FoodItem_id);
-                    Calories = fooditems.Calories * Serving_Size;
-                    Calories_Unit_Id = fooditems.Calories_Unit_Id;
+                    //Calories = fooditems.Calories * Serving_Size;
+                    //Calories_Unit_Id = fooditems.Calories_Unit_Id;
 
-                    Carbs = fooditems.Carbs * Serving_Size;
-                    Carb_Unit_Id = fooditems.Carb_Unit_Id;
+                    //Carbs = fooditems.Carbs * Serving_Size;
+                    //Carb_Unit_Id = fooditems.Carb_Unit_Id;
 
-                    Calcium = fooditems.Calcium * Serving_Size;
-                    Calcium_Unit_Id = fooditems.Calcium_Unit_Id;
+                    //Calcium = fooditems.Calcium * Serving_Size;
+                    //Calcium_Unit_Id = fooditems.Calcium_Unit_Id;
 
-                    VitaminA = fooditems.VitaminA * Serving_Size;
-                    VitaminA_Unit_Id = fooditems.VitaminA_Unit_Id;
+                    //VitaminA = fooditems.VitaminA * Serving_Size;
+                    //VitaminA_Unit_Id = fooditems.VitaminA_Unit_Id;
 
-                    Cholesterol = fooditems.Cholesterol * Serving_Size;
-                    Cholesterol_Unit_Id = fooditems.Cholesterol_Unit_Id;
+                    //Cholesterol = fooditems.Cholesterol * Serving_Size;
+                    //Cholesterol_Unit_Id = fooditems.Cholesterol_Unit_Id;
 
-                    Dietary_Fiber = fooditems.Dietary_Fiber * Serving_Size;
-                    Dietary_Fiber_Unit_Id = fooditems.Dietary_Fiber_Unit_Id;
+                    //Dietary_Fiber = fooditems.Dietary_Fiber * Serving_Size;
+                    //Dietary_Fiber_Unit_Id = fooditems.Dietary_Fiber_Unit_Id;
 
-                    Saturated_Fat = fooditems.Saturated_Fat * Serving_Size;
-                    Saturated_Fat_Unit_Id = fooditems.Saturated_Fat_Unit_Id;
+                    //Saturated_Fat = fooditems.Saturated_Fat * Serving_Size;
+                    //Saturated_Fat_Unit_Id = fooditems.Saturated_Fat_Unit_Id;
 
-                    Polyunsaturated_Fat = fooditems.Polyunsaturated_Fat * Serving_Size;
-                    Polyunsaturated_Fat_Unit_Id = fooditems.Polyunsaturated_Fat_Unit_Id;
+                    //Polyunsaturated_Fat = fooditems.Polyunsaturated_Fat * Serving_Size;
+                    //Polyunsaturated_Fat_Unit_Id = fooditems.Polyunsaturated_Fat_Unit_Id;
 
-                    Monounsaturated_Fat = fooditems.Monounsaturated_Fat * Serving_Size;
-                    Monounsaturated_Fat_Unit_Id = fooditems.Monounsaturated_Fat_Unit_Id;
+                    //Monounsaturated_Fat = fooditems.Monounsaturated_Fat * Serving_Size;
+                    //Monounsaturated_Fat_Unit_Id = fooditems.Monounsaturated_Fat_Unit_Id;
 
-                    Trans_Fat = fooditems.Trans_Fat * Serving_Size;
-                    Trans_Fat_Unit_Id = fooditems.Trans_Fat_Unit_Id;
+                    //Trans_Fat = fooditems.Trans_Fat * Serving_Size;
+                    //Trans_Fat_Unit_Id = fooditems.Trans_Fat_Unit_Id;
 
-                    Total_Fat = fooditems.Total_Fat * Serving_Size;
-                    Total_Fat_Unit_Id = fooditems.Total_Fat_Unit_Id;
+                    //Total_Fat = fooditems.Total_Fat * Serving_Size;
+                    //Total_Fat_Unit_Id = fooditems.Total_Fat_Unit_Id;
 
-                    Iron = fooditems.Iron * Serving_Size;
-                    Iron_Unit_Id = fooditems.Iron_Unit_Id;
+                    //Iron = fooditems.Iron * Serving_Size;
+                    //Iron_Unit_Id = fooditems.Iron_Unit_Id;
 
-                    Potassium = fooditems.Potassium * Serving_Size;
-                    Potassium_Unit_Id = fooditems.Potassium_Unit_Id;
+                    //Potassium = fooditems.Potassium * Serving_Size;
+                    //Potassium_Unit_Id = fooditems.Potassium_Unit_Id;
 
-                    Protein = fooditems.Protein * Serving_Size;
-                    Protein_Unit_Id = fooditems.Protein_Unit_Id;
+                    //Protein = fooditems.Protein * Serving_Size;
+                    //Protein_Unit_Id = fooditems.Protein_Unit_Id;
 
-                    Sugars = fooditems.Sugars * Serving_Size;
-                    Sugars_Unit_Id = fooditems.Sugars_Unit_Id;
+                    //Sugars = fooditems.Sugars * Serving_Size;
+                    //Sugars_Unit_Id = fooditems.Sugars_Unit_Id;
 
-                    Sodium = fooditems.Sodium * Serving_Size;
-                    Sodium_Unit_Id = fooditems.Sodium_Unit_Id;
+                    //Sodium = fooditems.Sodium * Serving_Size;
+                    //Sodium_Unit_Id = fooditems.Sodium_Unit_Id;
 
-                    VitaminC = fooditems.VitaminC * Serving_Size;
-                    VitaminC_Unit_Id = fooditems.VitaminC_Unit_Id;
+                    //VitaminC = fooditems.VitaminC * Serving_Size;
+                    //VitaminC_Unit_Id = fooditems.VitaminC_Unit_Id;
 
                     Serving_Unit = fooditems.Standard_Unit;
                     Serving_Unit_Id = fooditems.Standard_Unit_Id;
@@ -991,10 +1113,61 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     };
                     dal.Update(item);
                     var Meal_foodItems = dal.FetchForMeal(Meal_id);
-                    double tempCalories = 0.0;
+                    double totalCalories = 0;
+                    
+                    double totalCalcium = 0;
+                    double totalCarbs = 0;
+                    double totalCholesterol = 0;
+                    double totalVitaminC = 0;
+                    double totalVitaminA = 0;
+                    double totalDietaryFiber = 0;
+                    double totalIron = 0;
+                    double totalMonounsaturatedFat = 0;
+                    double totalPolyunsaturatedFat = 0;
+                    double totalPotassium = 0;
+                    double totalProtein = 0;
+                    double totalSaturatedFat = 0;
+                    double totalSodium = 0;
+                    double totalSugars = 0;
+                    double totalTotalFat = 0;
+                    double totalTransFat = 0;
+
                     foreach (var meal in Meal_foodItems)
                     {
-                        tempCalories += Convert.ToDouble(meal.Calories);
+                        totalCalories += Convert.ToDouble(meal.Calories * meal.Serving_Size);
+                        totalCalcium += Convert.ToDouble(meal.Calcium * meal.Serving_Size);
+                        totalCarbs += Convert.ToDouble(meal.Carbs * meal.Serving_Size);
+                        totalCholesterol += Convert.ToDouble(meal.Cholesterol * meal.Serving_Size);
+                        totalVitaminC += Convert.ToDouble(meal.VitaminC * meal.Serving_Size);
+                        totalVitaminA += Convert.ToDouble(meal.VitaminA * meal.Serving_Size);
+                        totalDietaryFiber += Convert.ToDouble(meal.Dietary_Fiber * meal.Serving_Size);
+                        totalIron += Convert.ToDouble(meal.Iron);
+                        totalMonounsaturatedFat += Convert.ToDouble(meal.Monounsaturated_Fat * meal.Serving_Size);
+                        totalPolyunsaturatedFat += Convert.ToDouble(meal.Polyunsaturated_Fat * meal.Serving_Size);
+                        totalPotassium += Convert.ToDouble(meal.Potassium * meal.Serving_Size);
+                        totalProtein += Convert.ToDouble(meal.Protein * meal.Serving_Size);
+                        totalSaturatedFat += Convert.ToDouble(meal.Saturated_Fat * meal.Serving_Size);
+                        totalSodium += Convert.ToDouble(meal.Sodium * meal.Serving_Size);
+                        totalSugars += Convert.ToDouble(meal.Sugars * meal.Serving_Size);
+                        totalTotalFat += Convert.ToDouble(meal.Total_Fat * meal.Serving_Size);
+                        totalTransFat += Convert.ToDouble(meal.Trans_Fat * meal.Serving_Size);
+                        Calories_Unit_Id = meal.Calories_Unit_Id;
+                        Carb_Unit_Id = meal.Carb_Unit_Id;
+                        Calcium_Unit_Id = meal.Calcium_Unit_Id;
+                        VitaminA_Unit_Id = meal.VitaminA_Unit_Id;
+                        Cholesterol_Unit_Id = meal.Cholesterol_Unit_Id;
+                        Dietary_Fiber_Unit_Id = meal.Dietary_Fiber_Unit_Id;
+                        Saturated_Fat_Unit_Id = meal.Saturated_Fat_Unit_Id;
+                        Polyunsaturated_Fat_Unit_Id = meal.Polyunsaturated_Fat_Unit_Id;
+                        Monounsaturated_Fat_Unit_Id = meal.Monounsaturated_Fat_Unit_Id;
+                        Trans_Fat_Unit_Id = meal.Trans_Fat_Unit_Id;
+                        Total_Fat_Unit_Id = meal.Total_Fat_Unit_Id;
+                        Iron_Unit_Id = meal.Iron_Unit_Id;
+                        Potassium_Unit_Id = meal.Potassium_Unit_Id;
+                        Protein_Unit_Id = meal.Protein_Unit_Id;
+                        Sugars_Unit_Id = meal.Sugars_Unit_Id;
+                        Sodium_Unit_Id = meal.Sodium_Unit_Id;
+                        VitaminC_Unit_Id = meal.VitaminC_Unit_Id;
                     }
                     var meals = mealsEdit.Fetch(Meal_id);
                     MealsDto mealsdto = new MealsDto
@@ -1003,13 +1176,46 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                         Active = meals.Active,
                         Name = meals.Name,
                         Description = meals.Description,
-                        Calories = tempCalories,
                         Deleted = meals.Deleted,
-                        Catagory_id = meals.Catagory_id,
                         Updated_by = meals.Updated_by,
                         Created_by = meals.Created_by,
                         Updated_dt = meals.Updated_dt,
                         Created_dt = meals.Created_dt,
+                        Nutritions = new Nutrition_FactsDto
+                        {
+                            Calories = totalCalories,
+                            Calories_Unit_Id = Calories_Unit_Id,
+                            Calcium = totalCalcium,
+                            Calcium_Unit_Id= Calcium_Unit_Id,
+                            Carbs = totalCarbs,
+                            Carb_Unit_Id = Carb_Unit_Id,
+                            Cholesterol = totalCholesterol,
+                            Cholesterol_Unit_Id = Cholesterol_Unit_Id,
+                            VitaminA = totalVitaminA,
+                            VitaminA_Unit_Id = VitaminA_Unit_Id,
+                            VitaminC = totalVitaminC,
+                            VitaminC_Unit_Id = VitaminC_Unit_Id,
+                            Dietary_Fiber = totalDietaryFiber,
+                            Dietary_Fiber_Unit_Id = Dietary_Fiber_Unit_Id,
+                            Iron = totalIron,
+                            Iron_Unit_Id = Iron_Unit_Id,
+                            Monounsaturated_Fat = totalMonounsaturatedFat,
+                            Monounsaturated_Fat_Unit_Id = Monounsaturated_Fat_Unit_Id,
+                            Polyunsaturated_Fat = totalPolyunsaturatedFat,
+                            Polyunsaturated_Fat_Unit_Id = Polyunsaturated_Fat_Unit_Id,
+                            Potassium = totalPotassium,
+                            Potassium_Unit_Id = Potassium_Unit_Id,
+                            Protein = totalProtein,
+                            Protein_Unit_Id = Protein_Unit_Id,
+                            Saturated_Fat = totalSaturatedFat,
+                            Saturated_Fat_Unit_Id = Saturated_Fat_Unit_Id,
+                            Sodium = totalSodium,
+                            Sodium_Unit_Id = Sodium_Unit_Id,
+                            Total_Fat = totalTotalFat,
+                            Total_Fat_Unit_Id = Total_Fat_Unit_Id,
+                            Trans_Fat = totalTransFat,
+                           Trans_Fat_Unit_Id = Trans_Fat_Unit_Id,
+                        }
                     };
                     mealsdal.Update(mealsdto);
                     //  TimeStamp = item.LastChanged;

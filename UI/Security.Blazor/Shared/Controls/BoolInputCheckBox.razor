@@ -28,6 +28,7 @@
     private bool IntValue
     {
         get => Convert.ToBoolean(Property.Value);
-        set => Property.Value = Convert.ToInt32(value);
+        // set => Property.Value = Convert.ToInt32(value);
+        set => Property.Value = value;
     }
 }

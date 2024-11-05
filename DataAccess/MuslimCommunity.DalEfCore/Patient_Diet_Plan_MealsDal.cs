@@ -140,7 +140,7 @@ namespace Rule.DalEfCore
             var result = from r in db.Patient_Diet_Plan_Meals
                          join m in db.Meals on r.Meal_id equals m.Id
                          join d in db.Day on r.Day_id equals d.Id
-                         join t in db.Time on r.Time_Id equals t.Id
+                         join t in db.Meal_Time on r.Time_Id equals t.Id
                          join f in db.Food_Item on r.Food_Item_id equals f.Id
                          where r.Patient_Diet_Plan_id == Patient_Diet_Plan_id
 

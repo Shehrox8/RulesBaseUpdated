@@ -17,23 +17,50 @@
 @inject Csla.Blazor.ViewModel<SeverityList> vmSeverity
 @inject Csla.IDataPortal<SeverityList> SeverityListPortal
 @inject NavigationManager NavigationManager
+@inject IHttpContextAccessor httpContextAccessor
 
-<p class="text-danger">@vm.ViewModelErrorText</p>
 
-<div class="container-fluid status-bar">
+
+<div class="container-fluid bg-gray">
+        <div class="row">
+            <div class="col-lg-12 m-auto">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <ul class="nav nav-tabs nav-tabsTab mt-3" id="myTab" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link nav-linkTab @(viewTab == SubViewAdminDashboard.Rules ? "active-tabTab" : "")" data-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewAdminDashboard.Rules)">Rules</a>
+                            </li>
+                            <li class="nav-item">
+                            <a class="nav-link nav-linkTab @(viewTab == SubViewAdminDashboard.ActionTakrs ? "active-tabTab" : "")" data-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewAdminDashboard.ActionTakrs)">Action Takers</a>
+                            </li>
+                            <li class="nav-item">
+                            <a class="nav-link nav-linkTab @(viewTab == SubViewAdminDashboard.Category ? "active-tabTab" : "")" data-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewAdminDashboard.Category)">Category</a>
+                            </li>
+                            <li class="nav-item">
+                            <a class="nav-link nav-linkTab @(viewTab == SubViewAdminDashboard.Setup ? "active-tabTab" : "")" data-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewAdminDashboard.Setup)">Setup</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@* <span class="text-danger">@vm.ViewModelErrorText</span> *@
+
+@* <div class="container-fluid status-bar mt-3">
     <div class="top-bar d-flex justify-content-between align-items-center">
-        <h4 class="topbar-title">Rules @* @ModuleSelected - @FieldSelected - @DataTypeSelected - @OperatorSelected *@</h4>
+        <h4 class="topbar-title">Rules </h4>
         <a href="/Ruleengin" style="text-decoration: none; margin-left: 10px;">
             <button class="btn filterbtn btn-sm" style="border-radius:8px" data-toggle="tooltip" data-placement="top" title="View List">
                 <i class="fa fa-list"></i> Back to List
             </button>
         </a>
     </div>
+</div> *@
     @if (hasError)
     {
         <Alerts message=@errorMessage type=@errorType />
     }
-</div>
 
 @if (vm.Model == null)
 {
@@ -46,7 +73,7 @@ else
             <div class="row">
                 <div class="col-lg-12 m-auto">
                     <div class="card border-0">
-                        <div class="card-body border-0">
+                        <div class="card-body border-0 pe-0">
                             @if (Id >= 1)
                             {
                                 <div class="d-flex justify-content-center align-items-center mb-3">
@@ -93,7 +120,7 @@ else
                             }
                             @if (viewMode == SubViewRuleForm.Information)
                             {
-
+                                <div style="max-height: 69svh;overflow-y: scroll; overflow-x:hidden;">
                                 <div class="row">
                                     <TextInputWithLabel Col_Nos="mb-2" ShowCount=true Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Title)" />
                                     <TextAreaRowWithLabelA Col_Nos="mb-2" ShowCount=true Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Description)" />
@@ -185,28 +212,6 @@ else
                                         </div>
                                     </div>
                                 </div>
-
-                                @*   <div class="form-group row">
-                        <div class="col-md-12">
-                        <div class="mb-3">
-                        <label class="form-label profile-img-title mb-2 mt-2">Where Clause</label>
-                        @if (Id == 0)
-                        {
-                        <textarea @bind-value="whereClause" @bind-value:event="oninput"
-                        class="form-control form-control-user" Placeholder="Type Here..."
-                        readonly />
-                        }
-                        else
-                        {
-                        <textarea @bind-value="whereClause" @bind-value:event="oninput"
-                        class="form-control form-control-user" Placeholder="Type Here..."
-                        />
-                        }
-
-                        </div>
-                        </div>
-                        </div> *@
-
                                 <div class="form-group row">
                                     <div class="col-md-12">
                                         <button class="btn btn-radius-2 btn-primary float-end" @onclick="AddClause">Add Clause</button>
@@ -242,6 +247,7 @@ else
                                 {
                                     <button type="submit" class="btn btn-radius-2 btn-primary float-end" @onclick="SubmitForm">@saveButtonTitle</button>
                                 }
+                                </div>
                             }
                             else
                             {
@@ -257,7 +263,16 @@ else
 @code {
     [Parameter]
     public int Id { get; set; }
+    private SubViewAdminDashboard viewTab = SubViewAdminDashboard.Rules;
 
+    private async Task detectTabClick(SubViewAdminDashboard tabs)
+    {
+
+        httpContextAccessor.HttpContext.Session.SetString("AdminTabs", tabs.ToString());
+        viewTab = tabs;
+        NavigationManager.NavigateTo("/Ruleengin");
+
+    }
     private SubViewRuleForm viewMode = SubViewRuleForm.Information;
     private string saveButtonTitle = "Insert";
     private bool hasError = false;

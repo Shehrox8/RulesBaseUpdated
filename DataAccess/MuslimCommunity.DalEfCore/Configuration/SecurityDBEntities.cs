@@ -53,7 +53,7 @@ namespace Rule.DalEfCore.Configuration
         public DbSet<Diet_Plan> Diet_Plan { get; set; }
         public DbSet<Diet_Plan_Meals> Diet_Plan_Meals { get; set; }
         public DbSet<Food_Item> Food_Item { get; set; }
-        public DbSet<Time> Time { get; set; }
+        public DbSet<Meal_Time> Meal_Time { get; set; }
         public DbSet<Day> Day { get; set; }
         public DbSet<Day_Time> Day_Time { get; set; }
         public DbSet<Meals> Meals { get; set; }
@@ -64,6 +64,7 @@ namespace Rule.DalEfCore.Configuration
         public DbSet<Patient_Diet_Plan_Notes> Patient_Diet_Plan_Notes { get; set; }
         public DbSet<Severity> Severity { get; set; }
         public DbSet<Units> Units { get; set; }
+        public DbSet<Diet_Plan_Timing> Diet_Plan_Timing { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -591,9 +592,103 @@ namespace Rule.DalEfCore.Configuration
         public int? Standard_Quantity { get; set; }
         public string? Standard_Unit { get; set; }
         public int? Standard_Unit_Id { get; set; }
+        public int? Category_Id { get; set; }
         public int? User_Friendly_Quantity { get; set; }
         public string? User_Friendly_Unit { get; set; }
-        public int? Active { get; set; }
+        public string? Created_by { get; set; }
+        public DateTime? Created_dt { get; set; }
+        public string? Updated_by { get; set; }
+        public DateTime? Updated_dt { get; set; }
+        public bool Active { get; set; }
+        public double? Carbs { get; set; }
+        public int? Carb_Unit_Id { get; set; }
+        public double? Calcium { get; set; }
+        public int? Calcium_Unit_Id { get; set; }
+        public double? Cholesterol { get; set; }
+        public int? Cholesterol_Unit_Id { get; set; }
+        public double? Dietary_Fiber { get; set; }
+        public int? Dietary_Fiber_Unit_Id { get; set; }
+        public double? Saturated_Fat { get; set; }
+        public int? Saturated_Fat_Unit_Id { get; set; }
+        public double? Polyunsaturated_Fat { get; set; }
+        public int? Polyunsaturated_Fat_Unit_Id { get; set; }
+        public double? Monounsaturated_Fat { get; set; }
+        public int? Monounsaturated_Fat_Unit_Id { get; set; }
+        public double? Trans_Fat { get; set; }
+        public int? Trans_Fat_Unit_Id { get; set; }
+
+        public double? Total_Fat { get; set; }
+        public int? Total_Fat_Unit_Id { get; set; }
+
+        public double? Iron { get; set; }
+        public int? Iron_Unit_Id { get; set; }
+
+        public double? Potassium { get; set; }
+        public int? Potassium_Unit_Id { get; set; }
+
+        public double? Protein { get; set; }
+        public int? Protein_Unit_Id { get; set; }
+
+        public double? Sugars { get; set; }
+        public int? Sugars_Unit_Id { get; set; }
+
+        public double? Sodium { get; set; }
+        public int? Sodium_Unit_Id { get; set; }
+
+        public double? VitaminA { get; set; }
+        public int? VitaminA_Unit_Id { get; set; }
+
+        public double? VitaminC { get; set; }
+        public int? VitaminC_Unit_Id { get; set; }
+
+        public double? Calories { get; set; }
+        public int? Calories_Unit_Id { get; set; }
+    }
+
+    public class Meal_Time
+    {
+        [Key]
+        public int Id { get; set; }
+        public string? Name { get; set; }
+        public string? Created_by { get; set; }
+        public DateTime? Created_dt { get; set; }
+        public string? Updated_by { get; set; }
+        public DateTime? Updated_dt { get; set; }
+    }
+
+    public class Day
+    {
+        [Key]
+        public int Id { get; set; }
+        public string? Name { get; set; }
+        public string? Created_by { get; set; }
+        public DateTime? Created_dt { get; set; }
+        public string? Updated_by { get; set; }
+        public DateTime? Updated_dt { get; set; }
+    }
+
+    public class Day_Time
+    {
+        [Key]
+        public int Time_id { get; set; }
+        public int Day_id { get; set; }
+        public string? Created_by { get; set; }
+        public DateTime? Created_dt { get; set; }
+        public string? Updated_by { get; set; }
+        public DateTime? Updated_dt { get; set; }
+
+
+    }
+
+    public class Meals
+    {
+        [Key]
+        public int Id { get; set; }
+        public int? Meal_Time_Id { get; set; }
+        public string? Name { get; set; }
+        public string? Description { get; set; }
+        public bool Active { get; set; }
+        public bool Deleted { get; set; }
         public string? Created_by { get; set; }
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }
@@ -643,66 +738,13 @@ namespace Rule.DalEfCore.Configuration
         public int? Calories_Unit_Id { get; set; }
     }
 
-    public class Time
-    {
-        [Key]
-        public int Id { get; set; }
-        public string? Name { get; set; }
-        public string? Created_by { get; set; }
-        public DateTime? Created_dt { get; set; }
-        public string? Updated_by { get; set; }
-        public DateTime? Updated_dt { get; set; }
-    }
-
-    public class Day
-    {
-        [Key]
-        public int Id { get; set; }
-        public string? Name { get; set; }
-        public string? Created_by { get; set; }
-        public DateTime? Created_dt { get; set; }
-        public string? Updated_by { get; set; }
-        public DateTime? Updated_dt { get; set; }
-    }
-
-    public class Day_Time
-    {
-        [Key]
-        public int Time_id { get; set; }
-        public int Day_id { get; set; }
-        public string? Created_by { get; set; }
-        public DateTime? Created_dt { get; set; }
-        public string? Updated_by { get; set; }
-        public DateTime? Updated_dt { get; set; }
-
-
-    }
-
-    public class Meals
-    {
-        [Key]
-        public int Id { get; set; }
-        public string? Name { get; set; }
-        public string? Description { get; set; }
-        public double? Calories { get; set; }
-        public bool Active { get; set; }
-        public int Catagory_id { get; set; }
-        public bool Deleted { get; set; }
-        public string? Created_by { get; set; }
-        public DateTime? Created_dt { get; set; }
-        public string? Updated_by { get; set; }
-        public DateTime? Updated_dt { get; set; }
-
-
-    }
-
     public class Meal_FoodItems
     {
         [Key]
         public int Id { get; set; }
         public int Meal_id { get; set; }
         public int FoodItem_id { get; set; }
-        public double? Serving_Size { get; set; }
+        public double Serving_Size { get; set; }
         public string? Serving_Unit { get; set; }
         public int? Serving_Unit_Id { get; set; }
         public int Sequence_no { get; set; }
@@ -761,23 +803,49 @@ namespace Rule.DalEfCore.Configuration
         [Key]
         public int Id { get; set; }
         public int Food_id { get; set; }
-        public string? Carbs { get; set; }
-        public string? Calcium { get; set; }
-        public string? Cholesterol { get; set; }
-        public string? Dietary_Fiber { get; set; }
-        public string? Saturated_Fat { get; set; }
-        public string? Polyunsaturated_Fat { get; set; }
-        public string? Monounsaturated_Fat { get; set; }
-        public string? Trans_Fat { get; set; }
-        public string? Total_Fat { get; set; }
-        public string? Iron { get; set; }
-        public string? Potassium { get; set; }
-        public string? Protein { get; set; }
-        public string? Sugars { get; set; }
-        public string? Sodium { get; set; }
-        public string? VitaminA { get; set; }
-        public string? VitaminC { get; set; }
-        public string? Calories { get; set; }
+        public static double? Carbs { get; set; }
+        public int? Carb_Unit_Id { get; set; }
+        public double? Calcium { get; set; }
+        public int? Calcium_Unit_Id { get; set; }
+        public double? Cholesterol { get; set; }
+        public int? Cholesterol_Unit_Id { get; set; }
+        public double? Dietary_Fiber { get; set; }
+        public int? Dietary_Fiber_Unit_Id { get; set; }
+        public double? Saturated_Fat { get; set; }
+        public int? Saturated_Fat_Unit_Id { get; set; }
+        public double? Polyunsaturated_Fat { get; set; }
+        public int? Polyunsaturated_Fat_Unit_Id { get; set; }
+        public double? Monounsaturated_Fat { get; set; }
+        public int? Monounsaturated_Fat_Unit_Id { get; set; }
+        public double? Trans_Fat { get; set; }
+        public int? Trans_Fat_Unit_Id { get; set; }
+
+        public double? Total_Fat { get; set; }
+        public int? Total_Fat_Unit_Id { get; set; }
+
+        public double? Iron { get; set; }
+        public int? Iron_Unit_Id { get; set; }
+
+        public double? Potassium { get; set; }
+        public int? Potassium_Unit_Id { get; set; }
+
+        public double? Protein { get; set; }
+        public int? Protein_Unit_Id { get; set; }
+
+        public double? Sugars { get; set; }
+        public int? Sugars_Unit_Id { get; set; }
+
+        public double? Sodium { get; set; }
+        public int? Sodium_Unit_Id { get; set; }
+
+        public double? VitaminA { get; set; }
+        public int? VitaminA_Unit_Id { get; set; }
+
+        public double? VitaminC { get; set; }
+        public int? VitaminC_Unit_Id { get; set; }
+
+        public double? Calories { get; set; }
+        public int? Calories_Unit_Id { get; set; }
         public string? Created_by { get; set; }
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }
@@ -864,7 +932,19 @@ namespace Rule.DalEfCore.Configuration
         public DateTime? Updated_dt { get; set; }
     }
 
-   
+    public class Diet_Plan_Timing
+    {
+        [Key]
+        public int Id { get; set; }
+        public int Diet_Plan_Id { get; set; }
+        public int Timing_Id { get; set; }
+        public string? Created_by { get; set; }
+        public DateTime? Created_dt { get; set; }
+        public string? Updated_by { get; set; }
+        public DateTime? Updated_dt { get; set; }
+
+
+    }
     public interface IDateCreated
     {
         DateTime? Entry_Dt { get; set; }

@@ -23,6 +23,7 @@
     <None Include="Properties\PublishProfiles\FTPProfile.pubxml.user" />
     <None Include="Properties\PublishProfiles\IISProfile.pubxml.user" />
     <None Include="Properties\PublishProfiles\ijtimaee.pubxml.user" />
+    <None Include="Shared\Controls\IntInputCheckBox.razor" />
     <None Include="Shared\Controls\BoolInputCheckBox.razor" />
     <None Include="Shared\Controls\CheckBoxA.razor" />
     <None Include="Shared\Controls\CheckBoxCols.razor" />
@@ -1978,6 +1979,33 @@
 
   <ItemGroup>
     <Content Update="Pages\DietPlan.razor">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+    <Content Update="Pages\DietplanConfig.razor">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+    <Content Update="Pages\AssignDietPlan.razor">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+    <Content Update="Pages\FoodItems.razor">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+    <Content Update="Pages\DietPlans.razor">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+    <Content Update="Pages\DietPlanCategory.razor">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+    <Content Update="Pages\MealFootItems.razor">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+    <Content Update="Pages\DietPlanCategory.razor">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+    <Content Update="Pages\DietPlanCategoryEdit.razor">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+    <Content Update="Pages\WorkFlow.razor">
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </Content>
     <Content Update="Pages\SeverityEditF.razor">

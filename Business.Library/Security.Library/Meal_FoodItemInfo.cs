@@ -34,9 +34,9 @@ namespace Rule.Library
             private set { LoadProperty(FoodItem_idProperty, value); }
         }
 
-        public static readonly PropertyInfo<double?> Serving_SizeProperty = RegisterProperty<double?>(c => c.Serving_Size);
+        public static readonly PropertyInfo<double> Serving_SizeProperty = RegisterProperty<double>(c => c.Serving_Size);
         [Display(Name = "Serving_Size")]
-        public double? Serving_Size
+        public double Serving_Size
         {
             get { return GetProperty(Serving_SizeProperty); }
             private set { LoadProperty(Serving_SizeProperty, value); }
@@ -92,6 +92,14 @@ RegisterProperty<int?>(nameof(Serving_Unit_Id));
             private set { LoadProperty(Food_Item_NameProperty, value); }
         }
 
+        public static readonly PropertyInfo<string?> Meal_NameProperty =
+RegisterProperty<string?>(c => c.Meal_Name);
+        [Display(Name = "Meal Name")]
+        public string? Meal_Name
+        {
+            get { return GetProperty(Meal_NameProperty); }
+            private set { LoadProperty(Meal_NameProperty, value); }
+        }
         public static readonly PropertyInfo<string?> Food_Item_DescriptionProperty =
  RegisterProperty<string?>(c => c.Food_Item_Description);
         [Display(Name = "Food_Item_Description")]
@@ -438,6 +446,7 @@ RegisterProperty<int?>(nameof(Serving_Unit_Id));
 
             Id = item.Id;
             Meal_id = item.Meal_id;
+            Meal_Name = item.Meal_Name;
             FoodItem_id = item.FoodItem_id;
             Serving_Size = item.Serving_Size;
             Serving_Unit = item.Serving_Unit;

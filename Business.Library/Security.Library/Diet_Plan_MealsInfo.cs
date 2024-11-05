@@ -129,9 +129,17 @@ RegisterProperty<string?>(c => c.Day_Name);
             private set { LoadProperty(Day_NameProperty, value); }
         }
 
+        public static readonly PropertyInfo<MealsEdit> MealProperty =
+RegisterProperty<MealsEdit>(c => c.Meal);
+        [Display(Name = "Meal")]
+        public MealsEdit Meal
+        {
+            get { return GetProperty(MealProperty); }
+            private set { LoadProperty(MealProperty, value); }
+        }
 
         [FetchChild]
-        private void Fetch(Diet_Plan_MealsDto item)
+        private void Fetch(Diet_Plan_MealsDto item, [Inject] IChildDataPortal<MealsEdit> childDataPortal)
         {
             Diet_Plan_id = item.Diet_Plan_id;
             Meal_id = item.Meal_id;
@@ -147,6 +155,7 @@ RegisterProperty<string?>(c => c.Day_Name);
             Meal_Name = item.Meal_Name;
             Time = item.Time;
             Day_Name = item.Day_Name;
+            Meal = childDataPortal.FetchChild(Meal_id);
         }
     }
 }

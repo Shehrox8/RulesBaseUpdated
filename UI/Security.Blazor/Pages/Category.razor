@@ -17,6 +17,6 @@
     protected override async Task OnInitializedAsync()
     {
         // Fetch the data using DataPortal
-        await vm.RefreshAsync(() => categoryPortal.FetchAsync(true));
+        await vm.RefreshAsync(() => categoryPortal.FetchAsync(true, "RuleEngin"));
     }
 }

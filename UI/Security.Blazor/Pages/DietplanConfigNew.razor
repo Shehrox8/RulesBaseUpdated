@@ -1,0 +1,1417 @@
+﻿@page "/DietPlanConfig"
+@page "/DietPlanConfig/{Id:int}"
+@using Csla.Blazor
+@using Csla.Rules
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor httpContextAccessor
+
+@inject Csla.IDataPortal<Diet_PlanEdit> DietplanEditPortal
+@inject Csla.Blazor.ViewModel<Diet_PlanEdit> vm
+
+@inject Csla.Blazor.ViewModel<UnitsList> vmUnit
+@inject Csla.IDataPortal<UnitsList> UnitListPortal
+
+@inject Csla.Blazor.ViewModel<UnitsEdit> vmUnitEdit
+@inject Csla.IDataPortal<UnitsEdit> UnitEditPortal
+
+@inject Csla.IDataPortal<DayList> dayListPortal
+@inject Csla.Blazor.ViewModel<DayList> vmDay
+
+    @inject Csla.IDataPortal<TimeList> timeListPortal
+@inject Csla.Blazor.ViewModel<TimeList> vmTime
+
+@inject Csla.IDataPortal<MealsList> mealsListPortal
+@inject Csla.Blazor.ViewModel<MealsList> vmMeals
+
+@inject Csla.IDataPortal<MealsEdit> mealsEditPortal
+@inject Csla.Blazor.ViewModel<MealsEdit> vmMealsEdit
+
+@inject Csla.IDataPortal<Food_ItemList> FoodItemsListPortal
+@inject Csla.Blazor.ViewModel<Food_ItemList> vmFoodItems
+
+@inject Csla.IDataPortal<Food_ItemEdit> FoodItemsEditPortal
+@inject Csla.Blazor.ViewModel<Food_ItemEdit> vmFoodItemsEdit
+
+@inject Csla.IDataPortal<Meal_FoodItemsList> MealFoodItemsListPortal
+@inject Csla.Blazor.ViewModel<Meal_FoodItemsList> vmMealFoodItems
+
+@inject Csla.IDataPortal<Meal_FoodItemsEdit> MealFoodItemsEditPortal
+@inject Csla.Blazor.ViewModel<Meal_FoodItemsEdit> vmMealFoodItemsEdit
+
+@inject Csla.IDataPortal<Diet_Plan_MealsEdit> DietPlanMealsPortal
+@inject Csla.Blazor.ViewModel<Diet_Plan_MealsEdit> vmDietPlanMeals
+
+
+@inject Csla.IDataPortal<Diet_Plan_MealsList> DietPlanMealsListPortal
+@inject Csla.Blazor.ViewModel<Diet_Plan_MealsList> vmDietPlanListMeals
+
+@inject Csla.IDataPortal<TimeList> TimingListPortal
+@inject Csla.Blazor.ViewModel<TimeList> vmTimings
+
+@inject Csla.IDataPortal<Diet_Plan_TimingEdit> DietPlanTimingEditPortal
+@inject Csla.Blazor.ViewModel<Diet_Plan_TimingEdit> vmDietPlanTiming
+
+@inject Csla.IDataPortal<Diet_Plan_TimingList> DietPlanTimingListPortal
+@inject Csla.Blazor.ViewModel<Diet_Plan_TimingList> vmDietPlanTimingList
+
+@inject IJSRuntime JSRuntime
+@inject NavigationManager NavigationManager
+@inject IConfiguration Configuration
+
+@if(Id != 0)
+{
+    <div class="row">
+
+        <div class="col-lg-12 m-auto">
+
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <ul class="nav nav-tabs nav-tabsTab mt-3" id="myTab" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link nav-linkTab @(viewModeTab == SubViewDietPlan.Basic ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Basic)">Basic</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-linkTab @(viewModeTab == SubViewDietPlan.Config ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Config)">Config</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-linkTab @(viewModeTab == SubViewDietPlan.Setup ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Setup)">Setup</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+}
+
+<SFNotificationToast @ref="ToastComponent" Title="@ToastTitle" Content="@ToastContent" CssClass="@ToastCssClass" />
+
+<span class="text-danger">@vm.ViewModelErrorText</span>
+
+
+@if (vm.Model == null)
+{
+    <Loading />
+}
+else
+{
+        <div class="main-content bg-gray">
+
+            <div class="row">
+
+                <div class="col-md-10 m-auto">
+                    <div class="d-flex justify-content-center align-items-center mb-3">
+                        <div>
+                            @if( viewMode == SubViewDietPlanConfig.DietPlan)
+                            {
+                                <i class="fa-regular fa-circle-dot me-md-2 text-color-primary"></i>
+                            }
+                            else
+                            {
+                            <i class="fa-regular fa-circle-check me-md-2 text-color-primary"></i>
+                            }
+                            <span class="login-lead text-color-primary">Diet Plan</span>
+                        </div>
+                    <hr class="mx-sm-2" width="100px" />
+                    <div>
+                        @if (viewMode == SubViewDietPlanConfig.Timing)
+                        {
+                            <i class="fa-regular fa-circle-dot me-md-2 text-color-primary"></i>
+                        }
+                        else
+                        {
+                            <i class="fa-regular fa-circle-check me-md-2 text-color-primary"></i>
+                        }
+                        <span class="login-lead text-color-primary">Timing</span>
+                    </div>
+                        <hr class="mx-sm-2" width="100px" />
+                        <div>
+                            @if (viewMode == SubViewDietPlanConfig.Meals)
+                            {
+                                <i class="fa-regular fa-circle-dot me-md-2 text-color-primary"></i>
+                            }
+                            else
+                            {
+                            <i class="fa-regular fa-circle-check me-md-2 text-color-primary"></i>
+                            }
+                            <span class="login-lead text-color-primary">Meals</span>
+                        </div>
+                       @*  <hr class="mx-sm-2" width="100px" />
+                        <div>
+                            @if (viewMode == SubViewDietPlanConfig.FoodItems)
+                            {
+                                <i class="fa-regular fa-circle-dot me-md-2 text-color-primary"></i>
+                            }
+                            else
+                            {
+                            <i class="fa-regular fa-circle-check me-md-2 text-color-primary"></i>
+                            }
+                            <span class="login-lead text-color-primary">Food Items</span>
+                        </div> *@
+                    </div>
+                </div>
+            </div>
+    @if (viewMode == SubViewDietPlanConfig.DietPlan)
+    {
+
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-10 m-auto">
+                        <div class="card border-0">
+                            <div class="card-body border-0">
+                                <div class="row">
+
+                                    <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Name)" />
+                                    <TextAreaRowWithLabelA Col_Nos="mb-2" ShowCount=true Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Description)" />
+                                    @if (vm.Model.Active)
+                                    {
+                                        <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Active)" Checked="checked" />
+                                    }
+                                    else
+                                    {
+                                        <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Active)" />
+                                    }
+                                </div>
+                                <br>
+
+                                @if (Id == 0)
+                                {
+                        <button type="submit" class="btn btn-radius-2 btn-primary float-end" @onclick="SubmitForm" disabled="@(!vm.Model.IsSavable)">@saveButtonTitle & Next</button>
+                                }
+                                else
+                                {
+                                    <button type="submit" class="btn btn-radius-2 btn-primary float-end" @onclick="SubmitForm">Update  & Next</button>
+                                }
+
+                                </div>
+                            </div>
+
+                            </div>
+                        </div>
+                    </div>
+    }
+
+        @if (viewMode == SubViewDietPlanConfig.Timing)
+        {
+
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-10 m-auto">
+                        <div class="card border-0">
+                            <div class="card-body border-0">
+                                <div class="row">
+                                    @foreach (var timing in vmTimings.Model)
+                                    {
+                                        <div>
+                                            <input type="checkbox" checked="@(vmDietPlanTimingList.Model.Any(d => d.Timing_Id == timing.Id))" @onchange="@(e => ToggleSelection(timing.Id))" />
+                                            <label>@timing.Name</label>
+                                        </div>
+                                    }
+                                </div>
+                                <br>
+
+                                <button type="submit" class="btn btn-radius-2 btn-primary float-start" @onclick="() => detectTabClick(SubViewDietPlanConfig.DietPlan)">Back</button>
+                                <button type="submit" class="btn btn-radius-2 btn-primary float-end" @onclick="SaveSelectedTimings">Save & Next</button>
+
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        }
+
+    @if (viewMode == SubViewDietPlanConfig.Meals)
+    {
+
+        <div class="main-content bg-gray">
+            <div class="container-fluid">
+
+                    <div class="card border-0">
+                        <div class="card-body border-0">
+                    @*         <div class="row d-flex">
+                                <div class="col-3">
+                                <h3 class="profile-img-title me-2">@DietplanName</h3>
+                                </div>
+                                <div class="col-3 col-md-4">
+                                    <div class="mb-3">
+                                        <select class="form-control" id="day" @onchange="DaySelection">
+                                            <option value="" disabled selected>~ Select Day ~</option>
+                                            <option value="100">All Week</option>
+                                            <option value="101">Weekend</option>
+                                            <option value="102">Weekday</option>
+                                            <option value="103">Alternate Days</option>
+                                            @foreach (var day in vmDay.Model)
+                                            {
+                                                <option value="@day.Id">@day.Name</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-3 col-md-4">
+                                    <div class="mb-3">
+                                        <select class="form-control" id="time" @onchange="TimeSelection">
+                                            <option value="" disabled selected>~ Select Time ~</option>
+                                            @foreach (var time in vmTime.Model)
+                                            {
+                                                <option value="@time.Id">@time.Name</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                            </div> *@
+                        <div class="row">
+
+                                <div class="col-lg-12">
+                                    <div class="container-fluid">
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                                                <thead>
+                                                    <tr>
+                                                        <!-- First column for Times -->
+                                                        <th>Time</th>
+                                                        <!-- Render Day headers as columns -->
+                                                        @foreach (var eval in vmDay.Model.DistinctBy(p => p.Id))
+                                                        {
+                                                            <th>
+                                                                <div class="dropdown">
+                                                                    <a href="#" class="dropdown-a" data-bs-toggle="dropdown" aria-expanded="false">
+                                                                        @eval.Name <i class="fa fa-caret-down"></i>
+                                                                    </a>
+                                                                    <ul class="dropdown-menu">
+                                                                        <!-- Edit action for each day -->
+                                                                        <li><a class="dropdown-item" href="javascript:void(0);" @onclick="() => EditColumn(eval.Id)">Edit</a></li>
+                                                                    </ul>
+                                                                </div>
+                                                            </th>
+                                                        }
+                                                    </tr>
+                                                </thead>
+                                                <tbody style="max-height: 45svh;overflow-y: scroll; overflow-x:hidden;">
+                                                    <!-- Loop through all timings in vmDietPlanTimingList.Model -->
+                                                    @foreach (var timing in vmDietPlanTimingList.Model)
+                                                    {
+                                                        <tr>
+                                                            <!-- Render Time name in the first cell of each row -->
+                                                            <td>@timing.Time</td>
+                                                            <!-- Render a cell for each day within the row for this TimeId -->
+                                                            @foreach (var day in vmDay.Model.DistinctBy(p => p.Id))
+                                                            {
+                                                                var obtainedMeal = vmDietPlanListMeals.Model?.FirstOrDefault(p => p.Time_id == timing.Timing_Id && p.Day_id == day.Id);
+
+                                                                <td>
+                                                                    @if (obtainedMeal != null)
+                                                                    {
+                                                                        @if (selectedDayId == day.Id)
+                                                                        {
+                                                                            <span class="me-2">@obtainedMeal.Meal_Name</span>
+                                                                            <a href="javascript:void(0);" @onclick="() => SelectMealForDelete(obtainedMeal.Diet_Plan_id, obtainedMeal.Meal_id, obtainedMeal.Time_id, obtainedMeal.Day_id)">
+                                                                                <button class="btn btn-outline-danger btn-sm action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Delete">
+                                                                                    <i class="fa fa-trash"></i>
+                                                                                </button>
+                                                                            </a>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <span>@obtainedMeal.Meal_Name</span>
+                                                                            <span>(@obtainedMeal.Meal.Nutritions.Titles)</span>
+                                                                        }
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <!-- Empty cell or edit button if no meal for this day and time -->
+                                                                        @if (selectedDayId == day.Id)
+                                                                        {
+                                                                            <span class="me-2">-</span>
+                                                                            <a href="javascript:void(0);" @onclick="() => OpenAssignMealDialog(timing.Timing_Id, day.Id)">
+                                                                                <button class="btn btn-outline-primary btn-sm action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Edit">
+                                                                                    <i class="fa fa-pen"></i>
+                                                                                </button>
+                                                                            </a>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <span>-</span>
+                                                                        }
+                                                                    }
+                                                                </td>
+                                                            }
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        <button type="submit" class="btn btn-radius-2 btn-primary float-start" @onclick="() => detectTabClick(SubViewDietPlanConfig.Timing)">Back</button>
+                                        <button type="submit" class="btn btn-radius-2 btn-primary float-end" @onclick="() => detectTabClick(SubViewDietPlan.Config)">Assign Diet Plan</button>
+                                    </div>
+                                </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    }
+
+        @if(viewMode == SubViewDietPlanConfig.FoodItems)
+        {
+            <div class="main-content bg-gray">
+                <div class="container-fluid">
+
+                    <div class="card border-0">
+                        <div class="card-body border-0">
+                            <div class="row d-flex">
+                               @*  <div class="col-3">
+                                    <h3 class="profile-img-title me-2">@DietplanName</h3>
+                                </div> *@
+                                <div class="col-3 col-md-4">
+                                    <div class="mb-3">
+                                        <select class="form-control" id="day" @onchange="MealSelection">
+                                            <option value="" disabled selected>~ Select Meal ~</option>
+                                            @foreach (var day in vmMeals.Model)
+                                            {
+                                                <option value="@day.Id">@day.Name</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                <DoubleInputWithLabel Label="false" Col_Nos="col-3 col-md-4 mb-3" ShowCount="false" Alert="false" Placeholder="Serving Size" Property="vmMealFoodItemsEdit.GetPropertyInfo(() => vmMealFoodItemsEdit.Model.Serving_Size)" />
+                            </div>
+                            <div class="row">
+
+                                <div class="col-lg-8">
+                                    <div class="container-fluid">
+                                        <SfGrid DataSource="@vmMealFoodItems.Model" GridLines="GridLine.Default" AllowTextWrap="true" AllowPaging="true" RowHeight="50" AllowFiltering="true" AllowReordering="true" AllowSorting="true" AllowGrouping="false" AllowResizing="true">
+                                            <GridTextWrapSettings WrapMode="Syncfusion.Blazor.Grids.WrapMode.Both"></GridTextWrapSettings>
+                                            <GridPageSettings PageSize="30"></GridPageSettings>
+                                            <GridColumns>
+
+                                                <GridColumn Field=@nameof(Meal_FoodItemsInfo.Meal_Name) HeaderText="Meal Name" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                                                <GridColumn Field=@nameof(Meal_FoodItemsInfo.Food_Item_Name) HeaderText="Food" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                                                
+                                                   
+                                                <GridColumn Field=@nameof(Meal_FoodItemsInfo.Serving_Size) HeaderText="Serving Size" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
+                                                    <Template Context="fee">
+                                                        @{
+                                                            var data = fee as Meal_FoodItemsInfo;
+                                                            if (data != null)
+                                                            {
+                                                                <div>
+                                                                    @if (data.FoodItem_id == SelectedActionIdForEdit)
+                                                                    {
+                                                                        <DoubleInputWithLabel Label="false" Col_Nos="col mb-2 mt-2" ShowCount="true" Alert="false" Property="vmMealFoodItemsEdit.GetPropertyInfo(()=> vmMealFoodItemsEdit.Model.Serving_Size)" />
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <span>@data.Serving_Size </span>
+                                                                    }
+                                                                </div>
+                                                            }
+                                                        }
+                                                    </Template>
+                                                </GridColumn>
+
+
+                                                <GridColumn HeaderText="Action" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
+                                                    <Template Context="fee">
+                                                        @{
+                                                            var data = fee as Meal_FoodItemsInfo;
+                                                            if (data != null)
+                                                            {
+                                                                <div>
+
+                                                                    @if (data.Id == itemRuleIdSelectedForDeletion && data.FoodItem_id == SelectedActionId)
+                                                                    {
+                                                                        <!-- Show Confirm and Cancel buttons only for the selected item -->
+                                                                        <a href="javascript: void(0);" @onclick="() => Delete(data.Id)">
+                                                                            <button class="btn btn-outline-warning btn-sm mr-1 action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Confirm Delete">
+                                                                                <i class="fa fa-check"></i>
+                                                                            </button>
+                                                                        </a>
+
+                                                                        <a href="javascript: void(0);" @onclick="() => CancelDelete()">
+                                                                            <button class="btn btn-outline-success btn-sm action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Cancel">
+                                                                                <i class="fa fa-times"></i>
+                                                                            </button>
+                                                                        </a>
+                                                                    }
+                                                                    else if (data.FoodItem_id == SelectedActionIdForEdit)
+                                                                    {
+                                                                        <!-- Show Confirm and Cancel buttons only for the selected item -->
+                                                                        <a href="javascript: void(0);" @onclick="() => UpdateForm()">
+                                                                            <button class="btn btn-outline-warning btn-sm mr-1 action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Confirm Update">
+                                                                                <i class="fa fa-check"></i>
+                                                                            </button>
+                                                                        </a>
+
+                                                                        <a href="javascript: void(0);" @onclick="() => CancelEdit()">
+                                                                            <button class="btn btn-outline-success btn-sm action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Cancel">
+                                                                                <i class="fa fa-times"></i>
+                                                                            </button>
+                                                                        </a>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <button class="btn btn-outline-primary btn-sm action-btns me-2" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Edit" @onclick="() =>selectforEdit(data.Id)">
+                                                                            <i class="fa fa-edit"></i>
+                                                                        </button>
+                                                                        <!-- Show Delete button for all other items -->
+                                                                        <a href="javascript: void(0);" @onclick="() => SelectForDelete(data.Id,data.FoodItem_id)">
+                                                                            <button class="btn btn-outline-danger btn-sm action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Delete">
+                                                                                <i class="fa fa-trash"></i>
+                                                                            </button>
+                                                                        </a>
+                                                                    }
+                                                                </div>
+                                                            }
+                                                        }
+                                                    </Template>
+                                                </GridColumn>
+
+                                            </GridColumns>
+                                        </SfGrid>
+                                        <button type="submit" class="btn btn-radius-2 btn-primary float-start mt-2" @onclick="() => detectTabClick(SubViewDietPlanConfig.Meals)">Back</button>
+                                        @* <button type="submit" class="btn btn-radius-2 btn-primary float-end" @onclick="() => detectTabClick(SubViewDietPlanConfig.FoodItems)">Next</button> *@
+                                    </div>
+                                </div>
+                                <!-- Available Evaluation List -->
+
+                                <div class="col-4 d-none d-lg-block pe-0">
+
+
+                                    <div class="card">
+                                        <div class="card-header d-flex justify-content-between">
+                                            <h5 class="filter-header-title mb-0 py-2">Available FoodItems</h5>
+                                            <button @onclick="OpenAddFoodItemsDialog" class="btn filterbtn btn-sm" style="border-radius:8px" data-toggle="tooltip" data-placement="top"
+                                                    title="Add Meal">
+                                                <i class="fa fa-plus"> </i>  Add
+                                            </button>
+                                        </div>
+                                        <div class="card-body">
+                                            <ul style="list-style-type: none; padding:0px">
+                                                @foreach (var list in vmFoodItems.Model)
+                                                {
+                                                    <li class="mb-3">
+                                                        @if (selectedFoodItem.ContainsKey(list.Id) || MealIdForMealFoodItems == 0 )
+                                                        {
+                                                            <a href="javascript: void(0);">
+                                                                <button class="btn btn-outline-success btn-sm action-btns @((selectedFoodItem.ContainsKey(list.Id) ? "disabled" : ""))"
+                                                                        style="border-radius:5px; padding:0px 8px; color: @(selectedFoodItem.ContainsKey(list.Id) ? "#A8A8A8" : "inherit"); border-color: @(selectedFoodItem.ContainsKey(list.Id) ? "#A8A8A8" : "inherit");" data-toggle="tooltip" data-placement="top" title="Add">
+                                                                    <i class="fa fa-plus"></i>
+                                                                </button>
+                                                            </a>
+                                                            <span style="margin-left: 0.5rem; color: @(selectedFoodItem.ContainsKey(list.Id) ? "#A8A8A8" : "inherit");"> @list.Name </span>
+                                                        }
+                                                        else
+                                                        {
+                                                            <a href="javascript: void(0);" @onclick="() => ToggleFoodItemsSelection(list.Id)">
+                                                                <button class="btn btn-outline-success btn-sm action-btns"
+                                                                        style="border-radius:5px; padding:0px 8px" data-toggle="tooltip" data-placement="top" title="Add">
+                                                                    <i class="fa fa-plus"></i>
+                                                                </button>
+                                                            </a>
+                                                            <span style="margin-left: 0.5rem;"> @list.Name</span>
+                                                        }
+
+                                                        <hr>
+                                                    </li>
+                                                }
+
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        }
+    </div>
+
+
+    <SfDialog IsModal="true" Width="50%"
+              Height="60%" ShowCloseIcon="false"
+              EnableResize="true" AllowDragging="false"
+              ResizeHandles="@dialogResizeDirections"
+              @bind-Visible="@IsVisibleModal">
+
+
+        <HeadContent>
+            <style>
+                .close-icon {
+                    position: absolute;
+                    top: 10px;
+                    right: 10px;
+                    cursor: pointer;
+                }
+            </style>
+        </HeadContent>
+
+        <DialogTemplates>
+
+            <Header>
+                Meal
+                <span class="close-icon" @onclick="CloseAddRubricDialog">X</span>
+            </Header>
+
+            <Content>
+                <div class="container">
+                    <div class="row mt-1">
+                        <div class="col-sm-12">
+
+                            <div class="row">
+                                <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmMealsEdit.GetPropertyInfo(() => vmMealsEdit.Model.Name)" />
+                                <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmMealsEdit.GetPropertyInfo(() => vmMealsEdit.Model.Description)" />
+                                @if (vm.Model.Active)
+                                {
+                                    <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vmMealsEdit.GetPropertyInfo(() => vmMealsEdit.Model.Active)" Checked="checked" />
+                                }
+                                else
+                                {
+                                    <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vmMealsEdit.GetPropertyInfo(() => vmMealsEdit.Model.Active)" />
+                                }
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row mt-1">
+
+                        <div class="col-sm-12">
+                             <button type="button" class="submit-btn float-end mt-2" @onclick="CreateRubricAndAddTscEval">Save</button> 
+                        </div>
+                    </div>
+
+                </div>
+
+            </Content>
+
+        </DialogTemplates>
+
+        <DialogButtons>
+            <DialogButton Content="Close" OnClick="@CloseAddRubricDialog" />
+        </DialogButtons>
+
+        <DialogAnimationSettings Effect="@AnimationEffect" Duration=10 />
+
+    </SfDialog>
+
+    <SfDialog IsModal="true" Width="50%"
+              Height="80%" ShowCloseIcon="false"
+              EnableResize="true" AllowDragging="false"
+              ResizeHandles="@dialogResizeDirections"
+              @bind-Visible="@IsVisibleFoodItemsModal">
+
+
+        <HeadContent>
+            <style>
+                .close-icon {
+                    position: absolute;
+                    top: 10px;
+                    right: 10px;
+                    cursor: pointer;
+                }
+            </style>
+        </HeadContent>
+
+        <DialogTemplates>
+
+            <Header>
+                Food Items
+                <span class="close-icon" @onclick="CloseAddFoodItemsDialog">X</span>
+            </Header>
+
+            <Content>
+                <div class="container">
+                    <div class="row mt-1">
+                        <div class="col-sm-12">
+
+                            <div class="row">
+                             
+                                    <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Name)" />
+                                    <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Description)" />
+                                    <NumberInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Standard_Quantity)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Standard_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <NumberInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.User_Friendly_Quantity)" />
+                                    <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.User_Friendly_Unit)" />
+                                    @if (vmFoodItemsEdit.Model.Active)
+                                    {
+                                        <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Active)" Checked="checked" />
+                                    }
+                                    else
+                                    {
+                                        <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Active)" />
+                                    }
+
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Calories)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Calories_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Calcium)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Calcium)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Iron)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Iron_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Carbs)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Carb_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Cholesterol)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Cholesterol_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Dietary_Fiber)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Dietary_Fiber_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Saturated_Fat)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Saturated_Fat_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Polyunsaturated_Fat)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Polyunsaturated_Fat_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Monounsaturated_Fat)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Monounsaturated_Fat_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Trans_Fat)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Trans_Fat_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Potassium)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Potassium_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Protein)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Protein_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Sugars)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Sugars_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Sodium)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.Sodium_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.VitaminA)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.VitaminA_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.VitaminC)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vmFoodItemsEdit.GetPropertyInfo(() => vmFoodItemsEdit.Model.Nutritions.VitaminC_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <div>
+                                        <button type="submit" class="btn btn-radius-2 btn-primary float-end" @onclick="SubmitFootItemsForm">@saveButtonTitle</button>
+                                    </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row mt-1">
+
+                        <div class="col-sm-12">
+                            <button type="button" class="submit-btn float-end mt-2" @onclick="CreateRubricAndAddTscEval">Save</button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </Content>
+
+        </DialogTemplates>
+
+        <DialogButtons>
+            <DialogButton Content="Close" OnClick="@CloseAddRubricDialog" />
+        </DialogButtons>
+
+        <DialogAnimationSettings Effect="@AnimationEffect" Duration=10 />
+
+    </SfDialog>
+
+    <SfDialog IsModal="true" Width="50%"
+              Height="80%" ShowCloseIcon="false"
+              EnableResize="true" AllowDragging="false"
+              ResizeHandles="@dialogResizeDirections"
+              @bind-Visible="@IsVisibleAssignMealsModal">
+
+
+        <HeadContent>
+            <style>
+                .close-icon {
+                    position: absolute;
+                    top: 10px;
+                    right: 10px;
+                    cursor: pointer;
+                }
+            </style>
+        </HeadContent>
+
+        <DialogTemplates>
+
+            <Header>
+                Assign Meal
+                <span class="close-icon" @onclick="CloseAssignMealsDialog">X</span>
+            </Header>
+
+            <Content>
+                <div class="container">
+                    <div class="row mt-1">
+                        <div class="col-sm-12">
+
+                            <div class="row">
+                                <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vmDietPlanMeals.GetPropertyInfo(() => vmDietPlanMeals.Model.Meal_id)">
+                                    @foreach (var meal in vmMeals.Model)
+                                    {
+                                        <option value="@meal.Id">@meal.Name (@meal.MealNutritionsFacts.Titles)</option>
+                                    }
+                                </SelectIntWithLabel>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </Content>
+
+        </DialogTemplates>
+
+        <DialogButtons>
+            <DialogButton Content="Close" OnClick="@CloseAssignMealsDialog" />
+            <DialogButton Content="Assign" OnClick="@CloseAndAssignMealsDialog" />
+        </DialogButtons>
+
+        <DialogAnimationSettings Effect="@AnimationEffect" Duration=10 />
+
+    </SfDialog>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; } = 0;
+
+    private int Tid { get; set; }
+    private int DietplanId { get; set; }
+    private string DietplanName { get; set; }
+
+
+    private ResizeDirection[] dialogResizeDirections { get; set; } = new ResizeDirection[] { ResizeDirection.All };
+    private DialogEffect AnimationEffect = DialogEffect.Zoom;
+
+    private bool IsVisibleModal { get; set; } = false;
+    private bool IsVisibleFoodItemsModal { get; set; } = false;
+    private bool IsVisibleAssignMealsModal { get; set; } = false;
+    private SubViewDietPlanConfig viewMode = SubViewDietPlanConfig.DietPlan;
+
+    private bool hasError = false;
+    private string errorType = "warning";
+    private string errorMessage = "";
+    private string saveButtonTitle = "Save";
+
+    private int TimeId = 0;
+    private int MealId = 0;
+    private int SequenceNo = 0;
+    private int SelectedActionIdForEdit = 0;
+    private int MealIdForMealFoodItems = 0;
+
+    private string DefaultSchema;
+
+    private SFNotificationToast ToastComponent = new SFNotificationToast();
+
+    private bool hasChanges = false;
+    private bool showConfirmDialog = false;
+
+    public bool ShowConfirmation = true;
+
+    private int itemRuleIdSelectedForDeletion = 0;
+    private int SelectedActionId = 0;
+
+    private string ToastTitle = "";
+    private string ToastContent = "";
+    private string ToastCssClass = "";
+
+    private int? selectedDayId; // To track which day's column is being edited
+    private Dictionary<(int MealId, int DayId), int?> selectedMealIds = new Dictionary<(int MealId, int DayId), int?>(); // Track selected meals
+
+    // This method will be called when the 'Edit' action is clicked
+    private void EditColumn(int dayId)
+    {
+        selectedDayId = dayId; // Set the selected day for editing
+        StateHasChanged();
+    }
+
+
+    private SubViewDietPlan viewModeTab = SubViewDietPlan.Config;
+
+    private async Task detectTabClick(SubViewDietPlan tabs)
+    {
+
+        httpContextAccessor.HttpContext.Session.SetString("DietPlanTabs", tabs.ToString());
+        viewModeTab = tabs;
+        NavigationManager.NavigateTo("/DietPlan");
+    }
+
+    private async Task ShowToast(string title, string content, string type)
+    {
+        ToastTitle = title;
+        ToastContent = content;
+        ToastCssClass = type;
+
+        await InvokeAsync(() => StateHasChanged());
+
+        await ToastComponent.ShowToastAsync();
+    }
+
+    private List<int> selectedDayIds = new List<int>();
+
+    private async Task DaySelection(ChangeEventArgs e)
+    {
+        // Clear the current selected day IDs
+        selectedDayIds.Clear();
+
+        // Get the selected day ID from the event args
+        int selectedDayId = Convert.ToInt32(e.Value.ToString());
+
+        switch (selectedDayId)
+        {
+            case 100: // All Week
+                selectedDayIds.AddRange(Enumerable.Range(1, 7)); // Add 1 to 7
+                break;
+
+            case 101: // Weekend
+                selectedDayIds.Add(6); // Saturday
+                selectedDayIds.Add(7); // Sunday
+                break;
+
+            case 102: // Weekday
+                selectedDayIds.AddRange(Enumerable.Range(1, 5)); // Add 1 to 5
+                break;
+
+            case 103: // Alternate Days
+                selectedDayIds.Add(1); // Monday
+                selectedDayIds.Add(3); // Wednesday
+                selectedDayIds.Add(5); // Friday
+                selectedDayIds.Add(7); // Saturday
+                break;
+
+            default: // Any specific day selected
+                if (!selectedDayIds.Contains(selectedDayId))
+                {
+                    selectedDayIds.Add(selectedDayId); // Add the specific selected day ID
+                }
+                break;
+        }
+
+        // Optionally, you can also handle any additional logic related to vmDietPlanMeals
+        // vmDietPlanMeals.Model.Day_id = selectedDayId;
+
+        // Notify the UI that the state has changed
+        StateHasChanged();
+    }
+
+    private async Task TimeSelection(ChangeEventArgs e)
+    {
+        TimeId = Convert.ToInt32(e.Value.ToString());
+        SequenceNo = Convert.ToInt32(e.Value.ToString());
+        StateHasChanged();
+    }
+
+    private async Task MealSelection(ChangeEventArgs e)
+    {
+        MealIdForMealFoodItems = Convert.ToInt32(e.Value.ToString());
+        await vmMealFoodItems.RefreshAsync(() => MealFoodItemsListPortal.FetchAsync(MealIdForMealFoodItems,0));
+        foreach(var mealfooditem in vmMealFoodItems.Model)
+        {
+            selectedFoodItem[mealfooditem.FoodItem_id] = 0;
+        }
+        StateHasChanged();
+    }
+    private async Task detectTabClick(SubViewDietPlanConfig tabs)
+    {
+        viewMode = tabs;
+        StateHasChanged();
+    }
+
+    private async void SelectMealForDelete(int Diet_Plan_id,int Meal_id,int Time_id,int Day_id)
+    {
+        await DietPlanMealsPortal.DeleteAsync(Diet_Plan_id, Meal_id, Time_id, Day_id);
+        await OnParametersSetAsync();
+        StateHasChanged();
+    }
+    private void SelectForDelete(int p_Id, int a_Id)
+    {
+        itemRuleIdSelectedForDeletion = p_Id;
+        SelectedActionId = a_Id;
+        StateHasChanged();
+    }
+    public int MealsIdToUpdate = 0;
+    public async void selectforEdit(int Id)
+    {
+        await vmMealFoodItemsEdit.RefreshAsync(() => MealFoodItemsEditPortal.FetchAsync(Id));
+        SelectedActionIdForEdit = vmMealFoodItemsEdit.Model.FoodItem_id;
+        MealsIdToUpdate = vmMealFoodItemsEdit.Model.Meal_id;
+        StateHasChanged();
+    }
+    private void CancelDelete()
+    {
+        itemRuleIdSelectedForDeletion = 0;
+        SelectedActionId = 0;
+        StateHasChanged();
+    }
+    private void CancelEdit()
+    {
+        SelectedActionIdForEdit = 0;
+        StateHasChanged();
+    }
+    private async void Delete(int Id)
+    {
+
+        try
+        {
+            await MealFoodItemsEditPortal.DeleteAsync(Id);
+
+            await vmMealFoodItems.RefreshAsync(() => MealFoodItemsListPortal.FetchAsync(MealIdForMealFoodItems, 0));
+            StateHasChanged();
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+    }
+    private async Task UpdateForm()
+    {
+        vmMealFoodItemsEdit.Model.Meal_id = MealsIdToUpdate;
+        vmMealFoodItemsEdit.Model.FoodItem_id = SelectedActionIdForEdit;
+        await vmMealFoodItemsEdit.SaveAsync();
+        SelectedActionIdForEdit = 0;
+        await vmMealFoodItems.RefreshAsync(() => MealFoodItemsListPortal.FetchAsync(MealIdForMealFoodItems, 0));
+        await vmMealFoodItemsEdit.RefreshAsync(() => MealFoodItemsEditPortal.CreateAsync());
+        StateHasChanged();
+    }
+
+    // public async Task SetGradeID(ChangeEventArgs args)
+    // {
+    //     GradeID = Convert.ToInt32(args.Value);
+    // }
+
+    // public async Task SetTermId(ChangeEventArgs args)
+    // {
+    //     TermId = Convert.ToInt32(args.Value);
+    // }
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        vm.ModelPropertyChanged += async (s, e) =>
+        {
+            hasChanges = true;
+            await InvokeAsync(() => StateHasChanged());
+        };
+
+        DietplanId = httpContextAccessor.HttpContext.Session.GetInt32("DietPlanId") ?? 0;
+        DietplanName = httpContextAccessor.HttpContext.Session.GetString("DietPlanName") ?? "";
+
+    }
+
+
+
+    protected override async Task OnParametersSetAsync()
+    {
+        try
+        {
+            await vmTimings.RefreshAsync(() => TimingListPortal.FetchAsync());
+
+            await vmMeals.RefreshAsync(() => mealsListPortal.FetchAsync());
+            if(Id != 0)
+            {
+                await vm.RefreshAsync(() => DietplanEditPortal.FetchAsync(Id));
+                DietplanId = Id;
+            }
+            else
+            {
+                await vm.RefreshAsync(() => DietplanEditPortal.CreateAsync());
+                DietplanId = httpContextAccessor.HttpContext.Session.GetInt32("DietPlanId") ?? 0;
+
+            }
+            await vmDietPlanListMeals.RefreshAsync(() => DietPlanMealsListPortal.FetchAsync(DietplanId,0,0,0));
+            await vmDietPlanTimingList.RefreshAsync(() => DietPlanTimingListPortal.FetchAsync(DietplanId));
+            await vmFoodItems.RefreshAsync(() => FoodItemsListPortal.FetchAsync());
+            await vmMealFoodItems.RefreshAsync(() => MealFoodItemsListPortal.FetchAsync());
+            await vmDay.RefreshAsync(() => dayListPortal.FetchAsync());
+            await vmTime.RefreshAsync(() => timeListPortal.FetchAsync());
+            await vmDietPlanMeals.RefreshAsync(() => DietPlanMealsPortal.CreateAsync());
+            await vmMealFoodItemsEdit.RefreshAsync(() => MealFoodItemsEditPortal.CreateAsync());
+
+            // DietplanName = httpContextAccessor.HttpContext.Session.GetString("DietPlanName") ?? "";
+            MealId = 0;
+            TimeId = 0;
+            SequenceNo = 0;
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            await ShowToast("Warning!", ex.Message, "e-toast-warning");
+        }
+        catch (Exception ex)
+        {
+            await ShowToast("Warning!", ex.Message, "e-toast-warning");
+        }
+    }
+
+    private async Task SubmitForm()
+    {
+        try
+        {
+
+            await vm.SaveAsync();
+
+            httpContextAccessor.HttpContext.Session.SetInt32("DietPlanId", vm.Model.Id);
+            httpContextAccessor.HttpContext.Session.SetString("DietPlanName", vm.Model.Name);
+            DietplanId = vm.Model.Id;
+            DietplanName = vm.Model.Name;
+            viewMode = SubViewDietPlanConfig.Timing;
+            await vmDietPlanTimingList.RefreshAsync(() => DietPlanTimingListPortal.FetchAsync(DietplanId));
+            StateHasChanged();
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+    }
+
+    private Dictionary<int, int> selectedEvaluation = new Dictionary<int, int>();
+    private async void ToggleEvaluationSelection(int evaId)
+    {
+        var meals = await vmMealFoodItems.RefreshAsync(() => MealFoodItemsListPortal.FetchAsync(evaId, 0));
+
+        if(meals.Count() != 0)
+        {
+            if (selectedEvaluation.ContainsKey(evaId))
+            {
+                selectedEvaluation.Remove(evaId);
+
+                ShowToast("Success!", "Removed Successfully!", "e-toast-success");
+            }
+            else
+            {
+                selectedEvaluation[evaId] = 0;
+
+                ShowToast("Success!", "Added Successfully!", "e-toast-success");
+            }
+
+            MealId = evaId;
+            await addDietPlanMeals();
+        }
+        else
+        {
+            ShowToast("Warning!", "Please Add Food Items to the Meal First", "e-toast-warning");
+        }
+    }
+    public double Servingize = 0;
+    private Dictionary<int, int> selectedFoodItem = new Dictionary<int, int>();
+    private async void ToggleFoodItemsSelection(int evaId)
+    {
+        if (selectedFoodItem.ContainsKey(evaId))
+        {
+            selectedFoodItem.Remove(evaId);
+
+            ShowToast("Success!", "Removed Successfully!", "e-toast-success");
+        }
+        else
+        {
+            selectedFoodItem[evaId] = 0;
+
+            ShowToast("Success!", "Added Successfully!", "e-toast-success");
+        }
+
+        Servingize = vmMealFoodItemsEdit.Model.Serving_Size;
+        // MealId = evaId;
+        await addMealFoodItems(evaId);
+
+    }
+    public async Task addMealFoodItems(int foodId)
+    {
+
+        var MealFoodItem = await vmMealFoodItemsEdit.RefreshAsync(() => MealFoodItemsEditPortal.FetchAsync(MealIdForMealFoodItems,foodId));
+        if (MealFoodItem == null)
+        {
+            await vmMealFoodItemsEdit.RefreshAsync(() => MealFoodItemsEditPortal.CreateAsync());
+            vmMealFoodItemsEdit.Model.FoodItem_id = foodId;
+            vmMealFoodItemsEdit.Model.Serving_Size = Servingize;
+            vmMealFoodItemsEdit.Model.Meal_id = MealIdForMealFoodItems;
+            await vmMealFoodItemsEdit.SaveAsync();
+
+            await vmMealFoodItems.RefreshAsync(() => MealFoodItemsListPortal.FetchAsync(MealIdForMealFoodItems, 0));
+            StateHasChanged();
+        }
+    }
+
+    public async Task addDietPlanMeals()
+    {
+        if (selectedDayIds.Count > 0)
+        {
+            foreach (var day in selectedDayIds)
+            {
+
+                var dietPlanMeal =  await vmDietPlanMeals.RefreshAsync(() => DietPlanMealsPortal.FetchAsync(Id,MealId,TimeId,day));
+                if(dietPlanMeal == null)
+                {
+                    await vmDietPlanMeals.RefreshAsync(() => DietPlanMealsPortal.CreateAsync());
+
+                    if (Id != 0)
+                        vmDietPlanMeals.Model.Diet_Plan_id = Id;
+                    else
+                        vmDietPlanMeals.Model.Diet_Plan_id = DietplanId;
+
+
+                    vmDietPlanMeals.Model.Day_id = day;
+                    vmDietPlanMeals.Model.Time_id = TimeId;
+                    vmDietPlanMeals.Model.Meal_id = MealId;
+                    vmDietPlanMeals.Model.Sequence_no = SequenceNo;
+                    await vmDietPlanMeals.SaveAsync();
+                }
+            }
+            await OnParametersSetAsync();
+            StateHasChanged();
+        }
+    }
+
+
+
+    public async Task OpenAddRubricDialog()
+    {
+
+        await vmMealsEdit.RefreshAsync(() => mealsEditPortal.CreateAsync());
+        this.IsVisibleModal = true;
+        // display = "block";
+        StateHasChanged();
+    }
+
+    public async Task OpenAssignMealDialog(int time_Id , int day_Id)
+    {
+
+        await vmMeals.RefreshAsync(() => mealsListPortal.FetchAsync(time_Id));
+        await vmDietPlanMeals.RefreshAsync(()=> DietPlanMealsPortal.CreateAsync());
+        vmDietPlanMeals.Model.Time_id = time_Id;
+        vmDietPlanMeals.Model.Day_id = day_Id;
+        vmDietPlanMeals.Model.Diet_Plan_id = DietplanId;
+        this.IsVisibleAssignMealsModal = true;
+        StateHasChanged();
+    }
+    public async Task OpenAddFoodItemsDialog()
+    {
+
+        await vmFoodItemsEdit.RefreshAsync(() => FoodItemsEditPortal.CreateAsync());
+        this.IsVisibleFoodItemsModal = true;
+        // display = "block";
+        StateHasChanged();
+    }
+
+    private async Task CloseAddRubricDialog()
+    {
+        this.IsVisibleModal = false;
+        // tscScoreID = 0;
+        StateHasChanged();
+        // await UpdateLists();
+    }
+
+
+    private async Task CloseAddFoodItemsDialog()
+    {
+        this.IsVisibleFoodItemsModal = false;
+        // tscScoreID = 0;
+        StateHasChanged();
+        // await UpdateLists();
+    }
+
+    private async Task CloseAssignMealsDialog()
+    {
+        this.IsVisibleAssignMealsModal = false;
+        // tscScoreID = 0;
+        StateHasChanged();
+        // await UpdateLists();
+    }
+    private async Task CloseAndAssignMealsDialog()
+    {
+        vmDietPlanMeals.SaveAsync();
+        await OnParametersSetAsync();
+        // await vmDietPlanTimingList.RefreshAsync(() => DietPlanTimingListPortal.FetchAsync(DietplanId));
+        this.IsVisibleAssignMealsModal = false;
+        StateHasChanged();
+    }
+    private async Task CreateRubricAndAddTscEval()
+    {
+        try
+        {
+            await vmMealsEdit.SaveAsync();
+            this.IsVisibleModal = false;
+            await OnParametersSetAsync();
+            StateHasChanged();
+
+            await ShowToast("Success!", "Added Successfully", "e-toast-success");
+
+
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            await ShowToast("Warning!", ex.Message, "e-toast-warning");
+        }
+        catch (Exception ex)
+        {
+
+            await ShowToast("Warning!", ex.Message, "e-toast-warning");
+        }
+    }
+    private async Task SubmitFootItemsForm()
+    {
+        try
+        {
+            if (vmFoodItemsEdit.Model.Standard_Unit_Id != 0 || vmFoodItemsEdit.Model.Standard_Unit_Id != null)
+            {
+                await vmUnitEdit.RefreshAsync(() => UnitEditPortal.FetchAsync(vmFoodItemsEdit.Model.Standard_Unit_Id));
+                vmFoodItemsEdit.Model.Standard_Unit = vmUnitEdit.Model.Name;
+            }
+            // vm.Model.Active = 1;
+            await vmFoodItemsEdit.SaveAsync();
+
+            NavigationManager.NavigateTo("/DietPlan");
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+    }
+
+
+    // List to hold the selected timing IDs
+    private List<int> SelectedTimingIds = new();
+
+    // Method to toggle selection of a timing ID
+    private void ToggleSelection(int timingId)
+    {
+        if (!SelectedTimingIds.Contains(timingId))
+        {
+            SelectedTimingIds.Add(timingId);
+        }
+        else
+        {
+            SelectedTimingIds.Remove(timingId);
+        }
+    }
+    // Method to handle Save & Next button click
+    private async void SaveSelectedTimings()
+    {
+        if (SelectedTimingIds.Count() > 0)
+        {  
+            foreach(var timing in SelectedTimingIds)
+            {
+                
+                var result = await vmDietPlanTiming.RefreshAsync(() => DietPlanTimingEditPortal.FetchAsync(DietplanId, timing));
+                if(result == null)
+                {
+
+             
+                    await vmDietPlanTiming.RefreshAsync(() => DietPlanTimingEditPortal.CreateAsync());
+
+                    vmDietPlanTiming.Model.Diet_Plan_Id = DietplanId;
+
+                    vmDietPlanTiming.Model.Timing_Id = timing;
+
+                    await vmDietPlanTiming.SaveAsync();
+                }
+            }
+
+        }
+        detectTabClick(SubViewDietPlanConfig.Meals);
+    }
+}

@@ -32,7 +32,7 @@ namespace Rule.Library
 
         public static readonly PropertyInfo<int> Diet_Plan_idProperty =
 RegisterProperty<int>(nameof(Diet_Plan_id));
-        [Display(Name = "Diet_Plan_id")]
+        [Display(Name = "Diet Plan")]
         public int Diet_Plan_id
         {
             get { return GetProperty(Diet_Plan_idProperty); }
@@ -41,7 +41,7 @@ RegisterProperty<int>(nameof(Diet_Plan_id));
 
         public static readonly PropertyInfo<int> Meal_idProperty =
 RegisterProperty<int>(nameof(Meal_id));
-        [Display(Name = "Meal_id")]
+        [Display(Name = "Meal")]
         public int Meal_id
         {
             get { return GetProperty(Meal_idProperty); }
@@ -50,7 +50,7 @@ RegisterProperty<int>(nameof(Meal_id));
 
         public static readonly PropertyInfo<int> Time_idProperty =
 RegisterProperty<int>(nameof(Time_id));
-        [Display(Name = "Time_id")]
+        [Display(Name = "Time")]
         public int Time_id
         {
             get { return GetProperty(Time_idProperty); }
@@ -59,7 +59,7 @@ RegisterProperty<int>(nameof(Time_id));
 
         public static readonly PropertyInfo<int> Day_idProperty =
 RegisterProperty<int>(nameof(Day_id));
-        [Display(Name = "Day_id")]
+        [Display(Name = "Day")]
         public int Day_id
         {
             get { return GetProperty(Day_idProperty); }
@@ -68,7 +68,7 @@ RegisterProperty<int>(nameof(Day_id));
 
         public static readonly PropertyInfo<int> Sequence_noProperty =
 RegisterProperty<int>(nameof(Sequence_no));
-        [Display(Name = "Sequence_no")]
+        [Display(Name = "Sequence")]
         public int Sequence_no
         {
             get { return GetProperty(Sequence_noProperty); }

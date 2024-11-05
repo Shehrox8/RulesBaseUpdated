@@ -28,7 +28,7 @@ namespace Rule.DalEfCore
         public List<Food_ItemDto> Fetch()
         {
             var result = from r in db.Food_Item
-                         where r.Active == 1
+                         //where r.Active == 1
                          select new Food_ItemDto
                          {
                              Id = r.Id,
@@ -44,41 +44,44 @@ namespace Rule.DalEfCore
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
                              Standard_Unit_Id = r.Standard_Unit_Id,
-                             Calcium = r.Calcium,
-                             Calcium_Unit_Id = r.Calcium_Unit_Id,
-                             Calories = r.Calories,
-                             Calories_Unit_Id = r.Calories_Unit_Id,
-                             Carbs = r.Carbs,
-                             Carb_Unit_Id = r.Carb_Unit_Id,
-                             Cholesterol = r.Cholesterol,
-                             Cholesterol_Unit_Id = r.Cholesterol_Unit_Id,
-                             VitaminC = r.VitaminC,
-                             VitaminA = r.VitaminA,
-                             VitaminA_Unit_Id = r.VitaminA_Unit_Id,
-                             Dietary_Fiber = r.Dietary_Fiber,
-                             Dietary_Fiber_Unit_Id = r.Dietary_Fiber_Unit_Id,
-                             Iron = r.Iron,
-                             Iron_Unit_Id = r.Iron_Unit_Id,
-                             Monounsaturated_Fat_Unit_Id = r.Monounsaturated_Fat_Unit_Id,
-                             Monounsaturated_Fat = r.Monounsaturated_Fat,
-                             Polyunsaturated_Fat = r.Polyunsaturated_Fat,
-                             Polyunsaturated_Fat_Unit_Id = r.Polyunsaturated_Fat_Unit_Id,
-                             Potassium = r.Potassium,
-                             Potassium_Unit_Id = r.Potassium_Unit_Id,
-                             Protein = r.Protein,
-                             Protein_Unit_Id = r.Protein_Unit_Id,
-                             Saturated_Fat = r.Saturated_Fat,
-                             Saturated_Fat_Unit_Id = r.Saturated_Fat_Unit_Id,
-                             Sodium = r.Sodium,
-                             Sodium_Unit_Id = r.Sodium_Unit_Id,
-                             Sugars = r.Sugars,
-                             Sugars_Unit_Id  = r.Sugars_Unit_Id,
-                             Total_Fat = r.Total_Fat,
-                             Total_Fat_Unit_Id = r.Total_Fat_Unit_Id,
-                             Trans_Fat = r.Trans_Fat,
-                             Trans_Fat_Unit_Id = r.Trans_Fat_Unit_Id,
-                             VitaminC_Unit_Id = r.VitaminC_Unit_Id,
-                             
+                             Category_Id = r.Category_Id,
+                             Nutritions = new Nutrition_FactsDto
+                             {
+                                 Calcium = r.Calcium,
+                                 Calcium_Unit_Id = r.Calcium_Unit_Id,
+                                 Calories = r.Calories,
+                                 Calories_Unit_Id = r.Calories_Unit_Id,
+                                 Carbs = r.Carbs,
+                                 Carb_Unit_Id = r.Carb_Unit_Id,
+                                 Cholesterol = r.Cholesterol,
+                                 Cholesterol_Unit_Id = r.Cholesterol_Unit_Id,
+                                 VitaminC = r.VitaminC,
+                                 VitaminA = r.VitaminA,
+                                 VitaminA_Unit_Id = r.VitaminA_Unit_Id,
+                                 Dietary_Fiber = r.Dietary_Fiber,
+                                 Dietary_Fiber_Unit_Id = r.Dietary_Fiber_Unit_Id,
+                                 Iron = r.Iron,
+                                 Iron_Unit_Id = r.Iron_Unit_Id,
+                                 Monounsaturated_Fat_Unit_Id = r.Monounsaturated_Fat_Unit_Id,
+                                 Monounsaturated_Fat = r.Monounsaturated_Fat,
+                                 Polyunsaturated_Fat = r.Polyunsaturated_Fat,
+                                 Polyunsaturated_Fat_Unit_Id = r.Polyunsaturated_Fat_Unit_Id,
+                                 Potassium = r.Potassium,
+                                 Potassium_Unit_Id = r.Potassium_Unit_Id,
+                                 Protein = r.Protein,
+                                 Protein_Unit_Id = r.Protein_Unit_Id,
+                                 Saturated_Fat = r.Saturated_Fat,
+                                 Saturated_Fat_Unit_Id = r.Saturated_Fat_Unit_Id,
+                                 Sodium = r.Sodium,
+                                 Sodium_Unit_Id = r.Sodium_Unit_Id,
+                                 Sugars = r.Sugars,
+                                 Sugars_Unit_Id = r.Sugars_Unit_Id,
+                                 Total_Fat = r.Total_Fat,
+                                 Total_Fat_Unit_Id = r.Total_Fat_Unit_Id,
+                                 Trans_Fat = r.Trans_Fat,
+                                 Trans_Fat_Unit_Id = r.Trans_Fat_Unit_Id,
+                                 VitaminC_Unit_Id = r.VitaminC_Unit_Id,
+                             }
                          };
 
             return result.ToList();
@@ -87,7 +90,7 @@ namespace Rule.DalEfCore
         {
             int StartIndex = (currentPage - 1) * pageSize;
             var result = from r in db.Food_Item
-                         where r.Active == 1
+                         where r.Active == true
                          select new Food_ItemDto
                          {
                              Id = r.Id,
@@ -103,40 +106,44 @@ namespace Rule.DalEfCore
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
                              Standard_Unit_Id = r.Standard_Unit_Id,
-                             Calcium = r.Calcium,
-                             Calcium_Unit_Id = r.Calcium_Unit_Id,
-                             Calories = r.Calories,
-                             Calories_Unit_Id = r.Calories_Unit_Id,
-                             Carbs = r.Carbs,
-                             Carb_Unit_Id = r.Carb_Unit_Id,
-                             Cholesterol = r.Cholesterol,
-                             Cholesterol_Unit_Id = r.Cholesterol_Unit_Id,
-                             VitaminC = r.VitaminC,
-                             VitaminA = r.VitaminA,
-                             VitaminA_Unit_Id = r.VitaminA_Unit_Id,
-                             Dietary_Fiber = r.Dietary_Fiber,
-                             Dietary_Fiber_Unit_Id = r.Dietary_Fiber_Unit_Id,
-                             Iron = r.Iron,
-                             Iron_Unit_Id = r.Iron_Unit_Id,
-                             Monounsaturated_Fat_Unit_Id = r.Monounsaturated_Fat_Unit_Id,
-                             Monounsaturated_Fat = r.Monounsaturated_Fat,
-                             Polyunsaturated_Fat = r.Polyunsaturated_Fat,
-                             Polyunsaturated_Fat_Unit_Id = r.Polyunsaturated_Fat_Unit_Id,
-                             Potassium = r.Potassium,
-                             Potassium_Unit_Id = r.Potassium_Unit_Id,
-                             Protein = r.Protein,
-                             Protein_Unit_Id = r.Protein_Unit_Id,
-                             Saturated_Fat = r.Saturated_Fat,
-                             Saturated_Fat_Unit_Id = r.Saturated_Fat_Unit_Id,
-                             Sodium = r.Sodium,
-                             Sodium_Unit_Id = r.Sodium_Unit_Id,
-                             Sugars = r.Sugars,
-                             Sugars_Unit_Id = r.Sugars_Unit_Id,
-                             Total_Fat = r.Total_Fat,
-                             Total_Fat_Unit_Id = r.Total_Fat_Unit_Id,
-                             Trans_Fat = r.Trans_Fat,
-                             Trans_Fat_Unit_Id = r.Trans_Fat_Unit_Id,
-                             VitaminC_Unit_Id = r.VitaminC_Unit_Id,
+                             Category_Id = r.Category_Id,
+                             Nutritions = new Nutrition_FactsDto
+                             {
+                                 Calcium = r.Calcium,
+                                 Calcium_Unit_Id = r.Calcium_Unit_Id,
+                                 Calories = r.Calories,
+                                 Calories_Unit_Id = r.Calories_Unit_Id,
+                                 Carbs = r.Carbs,
+                                 Carb_Unit_Id = r.Carb_Unit_Id,
+                                 Cholesterol = r.Cholesterol,
+                                 Cholesterol_Unit_Id = r.Cholesterol_Unit_Id,
+                                 VitaminC = r.VitaminC,
+                                 VitaminA = r.VitaminA,
+                                 VitaminA_Unit_Id = r.VitaminA_Unit_Id,
+                                 Dietary_Fiber = r.Dietary_Fiber,
+                                 Dietary_Fiber_Unit_Id = r.Dietary_Fiber_Unit_Id,
+                                 Iron = r.Iron,
+                                 Iron_Unit_Id = r.Iron_Unit_Id,
+                                 Monounsaturated_Fat_Unit_Id = r.Monounsaturated_Fat_Unit_Id,
+                                 Monounsaturated_Fat = r.Monounsaturated_Fat,
+                                 Polyunsaturated_Fat = r.Polyunsaturated_Fat,
+                                 Polyunsaturated_Fat_Unit_Id = r.Polyunsaturated_Fat_Unit_Id,
+                                 Potassium = r.Potassium,
+                                 Potassium_Unit_Id = r.Potassium_Unit_Id,
+                                 Protein = r.Protein,
+                                 Protein_Unit_Id = r.Protein_Unit_Id,
+                                 Saturated_Fat = r.Saturated_Fat,
+                                 Saturated_Fat_Unit_Id = r.Saturated_Fat_Unit_Id,
+                                 Sodium = r.Sodium,
+                                 Sodium_Unit_Id = r.Sodium_Unit_Id,
+                                 Sugars = r.Sugars,
+                                 Sugars_Unit_Id = r.Sugars_Unit_Id,
+                                 Total_Fat = r.Total_Fat,
+                                 Total_Fat_Unit_Id = r.Total_Fat_Unit_Id,
+                                 Trans_Fat = r.Trans_Fat,
+                                 Trans_Fat_Unit_Id = r.Trans_Fat_Unit_Id,
+                                 VitaminC_Unit_Id = r.VitaminC_Unit_Id,
+                             }
 
                          };
             totalCount = result.Count();
@@ -162,41 +169,44 @@ namespace Rule.DalEfCore
                               Updated_by = r.Updated_by,
                               Updated_dt = r.Updated_dt,
                               Standard_Unit_Id = r.Standard_Unit_Id,
-                              Calcium = r.Calcium,
-                              Calcium_Unit_Id = r.Calcium_Unit_Id,
-                              Calories = r.Calories,
-                              Calories_Unit_Id = r.Calories_Unit_Id,
-                              Carbs = r.Carbs,
-                              Carb_Unit_Id = r.Carb_Unit_Id,
-                              Cholesterol = r.Cholesterol,
-                              Cholesterol_Unit_Id = r.Cholesterol_Unit_Id,
-                              VitaminC = r.VitaminC,
-                              VitaminA = r.VitaminA,
-                              VitaminA_Unit_Id = r.VitaminA_Unit_Id,
-                              Dietary_Fiber = r.Dietary_Fiber,
-                              Dietary_Fiber_Unit_Id = r.Dietary_Fiber_Unit_Id,
-                              Iron = r.Iron,
-                              Iron_Unit_Id = r.Iron_Unit_Id,
-                              Monounsaturated_Fat_Unit_Id = r.Monounsaturated_Fat_Unit_Id,
-                              Monounsaturated_Fat = r.Monounsaturated_Fat,
-                              Polyunsaturated_Fat = r.Polyunsaturated_Fat,
-                              Polyunsaturated_Fat_Unit_Id = r.Polyunsaturated_Fat_Unit_Id,
-                              Potassium = r.Potassium,
-                              Potassium_Unit_Id = r.Potassium_Unit_Id,
-                              Protein = r.Protein,
-                              Protein_Unit_Id = r.Protein_Unit_Id,
-                              Saturated_Fat = r.Saturated_Fat,
-                              Saturated_Fat_Unit_Id = r.Saturated_Fat_Unit_Id,
-                              Sodium = r.Sodium,
-                              Sodium_Unit_Id = r.Sodium_Unit_Id,
-                              Sugars = r.Sugars,
-                              Sugars_Unit_Id = r.Sugars_Unit_Id,
-                              Total_Fat = r.Total_Fat,
-                              Total_Fat_Unit_Id = r.Total_Fat_Unit_Id,
-                              Trans_Fat = r.Trans_Fat,
-                              Trans_Fat_Unit_Id = r.Trans_Fat_Unit_Id,
-                              VitaminC_Unit_Id = r.VitaminC_Unit_Id,
-
+                              Category_Id = r.Category_Id,
+                              Nutritions = new Nutrition_FactsDto
+                              {
+                                  Calcium = r.Calcium,
+                                  Calcium_Unit_Id = r.Calcium_Unit_Id,
+                                  Calories = r.Calories,
+                                  Calories_Unit_Id = r.Calories_Unit_Id,
+                                  Carbs = r.Carbs,
+                                  Carb_Unit_Id = r.Carb_Unit_Id,
+                                  Cholesterol = r.Cholesterol,
+                                  Cholesterol_Unit_Id = r.Cholesterol_Unit_Id,
+                                  VitaminC = r.VitaminC,
+                                  VitaminA = r.VitaminA,
+                                  VitaminA_Unit_Id = r.VitaminA_Unit_Id,
+                                  Dietary_Fiber = r.Dietary_Fiber,
+                                  Dietary_Fiber_Unit_Id = r.Dietary_Fiber_Unit_Id,
+                                  Iron = r.Iron,
+                                  Iron_Unit_Id = r.Iron_Unit_Id,
+                                  Monounsaturated_Fat_Unit_Id = r.Monounsaturated_Fat_Unit_Id,
+                                  Monounsaturated_Fat = r.Monounsaturated_Fat,
+                                  Polyunsaturated_Fat = r.Polyunsaturated_Fat,
+                                  Polyunsaturated_Fat_Unit_Id = r.Polyunsaturated_Fat_Unit_Id,
+                                  Potassium = r.Potassium,
+                                  Potassium_Unit_Id = r.Potassium_Unit_Id,
+                                  Protein = r.Protein,
+                                  Protein_Unit_Id = r.Protein_Unit_Id,
+                                  Saturated_Fat = r.Saturated_Fat,
+                                  Saturated_Fat_Unit_Id = r.Saturated_Fat_Unit_Id,
+                                  Sodium = r.Sodium,
+                                  Sodium_Unit_Id = r.Sodium_Unit_Id,
+                                  Sugars = r.Sugars,
+                                  Sugars_Unit_Id = r.Sugars_Unit_Id,
+                                  Total_Fat = r.Total_Fat,
+                                  Total_Fat_Unit_Id = r.Total_Fat_Unit_Id,
+                                  Trans_Fat = r.Trans_Fat,
+                                  Trans_Fat_Unit_Id = r.Trans_Fat_Unit_Id,
+                                  VitaminC_Unit_Id = r.VitaminC_Unit_Id,
+                              }
 
                           }).FirstOrDefault();
             if (result == null)
@@ -223,40 +233,44 @@ namespace Rule.DalEfCore
                               Updated_by = r.Updated_by,
                               Updated_dt = r.Updated_dt,
                               Standard_Unit_Id = r.Standard_Unit_Id,
-                              Calcium = r.Calcium,
-                              Calcium_Unit_Id = r.Calcium_Unit_Id,
-                              Calories = r.Calories,
-                              Calories_Unit_Id = r.Calories_Unit_Id,
-                              Carbs = r.Carbs,
-                              Carb_Unit_Id = r.Carb_Unit_Id,
-                              Cholesterol = r.Cholesterol,
-                              Cholesterol_Unit_Id = r.Cholesterol_Unit_Id,
-                              VitaminC = r.VitaminC,
-                              VitaminA = r.VitaminA,
-                              VitaminA_Unit_Id = r.VitaminA_Unit_Id,
-                              Dietary_Fiber = r.Dietary_Fiber,
-                              Dietary_Fiber_Unit_Id = r.Dietary_Fiber_Unit_Id,
-                              Iron = r.Iron,
-                              Iron_Unit_Id = r.Iron_Unit_Id,
-                              Monounsaturated_Fat_Unit_Id = r.Monounsaturated_Fat_Unit_Id,
-                              Monounsaturated_Fat = r.Monounsaturated_Fat,
-                              Polyunsaturated_Fat = r.Polyunsaturated_Fat,
-                              Polyunsaturated_Fat_Unit_Id = r.Polyunsaturated_Fat_Unit_Id,
-                              Potassium = r.Potassium,
-                              Potassium_Unit_Id = r.Potassium_Unit_Id,
-                              Protein = r.Protein,
-                              Protein_Unit_Id = r.Protein_Unit_Id,
-                              Saturated_Fat = r.Saturated_Fat,
-                              Saturated_Fat_Unit_Id = r.Saturated_Fat_Unit_Id,
-                              Sodium = r.Sodium,
-                              Sodium_Unit_Id = r.Sodium_Unit_Id,
-                              Sugars = r.Sugars,
-                              Sugars_Unit_Id = r.Sugars_Unit_Id,
-                              Total_Fat = r.Total_Fat,
-                              Total_Fat_Unit_Id = r.Total_Fat_Unit_Id,
-                              Trans_Fat = r.Trans_Fat,
-                              Trans_Fat_Unit_Id = r.Trans_Fat_Unit_Id,
-                              VitaminC_Unit_Id = r.VitaminC_Unit_Id,
+                              Category_Id = r.Category_Id,
+                              Nutritions = new Nutrition_FactsDto
+                              {
+                                  Calcium = r.Calcium,
+                                  Calcium_Unit_Id = r.Calcium_Unit_Id,
+                                  Calories = r.Calories,
+                                  Calories_Unit_Id = r.Calories_Unit_Id,
+                                  Carbs = r.Carbs,
+                                  Carb_Unit_Id = r.Carb_Unit_Id,
+                                  Cholesterol = r.Cholesterol,
+                                  Cholesterol_Unit_Id = r.Cholesterol_Unit_Id,
+                                  VitaminC = r.VitaminC,
+                                  VitaminA = r.VitaminA,
+                                  VitaminA_Unit_Id = r.VitaminA_Unit_Id,
+                                  Dietary_Fiber = r.Dietary_Fiber,
+                                  Dietary_Fiber_Unit_Id = r.Dietary_Fiber_Unit_Id,
+                                  Iron = r.Iron,
+                                  Iron_Unit_Id = r.Iron_Unit_Id,
+                                  Monounsaturated_Fat_Unit_Id = r.Monounsaturated_Fat_Unit_Id,
+                                  Monounsaturated_Fat = r.Monounsaturated_Fat,
+                                  Polyunsaturated_Fat = r.Polyunsaturated_Fat,
+                                  Polyunsaturated_Fat_Unit_Id = r.Polyunsaturated_Fat_Unit_Id,
+                                  Potassium = r.Potassium,
+                                  Potassium_Unit_Id = r.Potassium_Unit_Id,
+                                  Protein = r.Protein,
+                                  Protein_Unit_Id = r.Protein_Unit_Id,
+                                  Saturated_Fat = r.Saturated_Fat,
+                                  Saturated_Fat_Unit_Id = r.Saturated_Fat_Unit_Id,
+                                  Sodium = r.Sodium,
+                                  Sodium_Unit_Id = r.Sodium_Unit_Id,
+                                  Sugars = r.Sugars,
+                                  Sugars_Unit_Id = r.Sugars_Unit_Id,
+                                  Total_Fat = r.Total_Fat,
+                                  Total_Fat_Unit_Id = r.Total_Fat_Unit_Id,
+                                  Trans_Fat = r.Trans_Fat,
+                                  Trans_Fat_Unit_Id = r.Trans_Fat_Unit_Id,
+                                  VitaminC_Unit_Id = r.VitaminC_Unit_Id,
+                              }
                           }).FirstOrDefault();
             if (result == null)
                 throw new DataNotFoundException("Food_Item");
@@ -266,7 +280,7 @@ namespace Rule.DalEfCore
         public List<Food_ItemDto> FetchForName(string Name)
         {
             var result = from r in db.Food_Item
-                         where r.Name.Contains(Name)
+                         where r.Name.Contains(Name) && r.Active == true
                          select new Food_ItemDto
                          {
                              Id = r.Id,
@@ -282,40 +296,105 @@ namespace Rule.DalEfCore
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
                              Standard_Unit_Id = r.Standard_Unit_Id,
-                             Calcium = r.Calcium,
-                             Calcium_Unit_Id = r.Calcium_Unit_Id,
-                             Calories = r.Calories,
-                             Calories_Unit_Id = r.Calories_Unit_Id,
-                             Carbs = r.Carbs,
-                             Carb_Unit_Id = r.Carb_Unit_Id,
-                             Cholesterol = r.Cholesterol,
-                             Cholesterol_Unit_Id = r.Cholesterol_Unit_Id,
-                             VitaminC = r.VitaminC,
-                             VitaminA = r.VitaminA,
-                             VitaminA_Unit_Id = r.VitaminA_Unit_Id,
-                             Dietary_Fiber = r.Dietary_Fiber,
-                             Dietary_Fiber_Unit_Id = r.Dietary_Fiber_Unit_Id,
-                             Iron = r.Iron,
-                             Iron_Unit_Id = r.Iron_Unit_Id,
-                             Monounsaturated_Fat_Unit_Id = r.Monounsaturated_Fat_Unit_Id,
-                             Monounsaturated_Fat = r.Monounsaturated_Fat,
-                             Polyunsaturated_Fat = r.Polyunsaturated_Fat,
-                             Polyunsaturated_Fat_Unit_Id = r.Polyunsaturated_Fat_Unit_Id,
-                             Potassium = r.Potassium,
-                             Potassium_Unit_Id = r.Potassium_Unit_Id,
-                             Protein = r.Protein,
-                             Protein_Unit_Id = r.Protein_Unit_Id,
-                             Saturated_Fat = r.Saturated_Fat,
-                             Saturated_Fat_Unit_Id = r.Saturated_Fat_Unit_Id,
-                             Sodium = r.Sodium,
-                             Sodium_Unit_Id = r.Sodium_Unit_Id,
-                             Sugars = r.Sugars,
-                             Sugars_Unit_Id = r.Sugars_Unit_Id,
-                             Total_Fat = r.Total_Fat,
-                             Total_Fat_Unit_Id = r.Total_Fat_Unit_Id,
-                             Trans_Fat = r.Trans_Fat,
-                             Trans_Fat_Unit_Id = r.Trans_Fat_Unit_Id,
-                             VitaminC_Unit_Id = r.VitaminC_Unit_Id,
+                             Category_Id = r.Category_Id,
+                             Nutritions = new Nutrition_FactsDto
+                             {
+                                 Calcium = r.Calcium,
+                                 Calcium_Unit_Id = r.Calcium_Unit_Id,
+                                 Calories = r.Calories,
+                                 Calories_Unit_Id = r.Calories_Unit_Id,
+                                 Carbs = r.Carbs,
+                                 Carb_Unit_Id = r.Carb_Unit_Id,
+                                 Cholesterol = r.Cholesterol,
+                                 Cholesterol_Unit_Id = r.Cholesterol_Unit_Id,
+                                 VitaminC = r.VitaminC,
+                                 VitaminA = r.VitaminA,
+                                 VitaminA_Unit_Id = r.VitaminA_Unit_Id,
+                                 Dietary_Fiber = r.Dietary_Fiber,
+                                 Dietary_Fiber_Unit_Id = r.Dietary_Fiber_Unit_Id,
+                                 Iron = r.Iron,
+                                 Iron_Unit_Id = r.Iron_Unit_Id,
+                                 Monounsaturated_Fat_Unit_Id = r.Monounsaturated_Fat_Unit_Id,
+                                 Monounsaturated_Fat = r.Monounsaturated_Fat,
+                                 Polyunsaturated_Fat = r.Polyunsaturated_Fat,
+                                 Polyunsaturated_Fat_Unit_Id = r.Polyunsaturated_Fat_Unit_Id,
+                                 Potassium = r.Potassium,
+                                 Potassium_Unit_Id = r.Potassium_Unit_Id,
+                                 Protein = r.Protein,
+                                 Protein_Unit_Id = r.Protein_Unit_Id,
+                                 Saturated_Fat = r.Saturated_Fat,
+                                 Saturated_Fat_Unit_Id = r.Saturated_Fat_Unit_Id,
+                                 Sodium = r.Sodium,
+                                 Sodium_Unit_Id = r.Sodium_Unit_Id,
+                                 Sugars = r.Sugars,
+                                 Sugars_Unit_Id = r.Sugars_Unit_Id,
+                                 Total_Fat = r.Total_Fat,
+                                 Total_Fat_Unit_Id = r.Total_Fat_Unit_Id,
+                                 Trans_Fat = r.Trans_Fat,
+                                 Trans_Fat_Unit_Id = r.Trans_Fat_Unit_Id,
+                                 VitaminC_Unit_Id = r.VitaminC_Unit_Id,
+                             }
+                         };
+            return result.ToList();
+        }
+
+        public List<Food_ItemDto> FetchForCategoryId(int CategoryId)
+        {
+            var result = from r in db.Food_Item
+                         where r.Category_Id == CategoryId && r.Active == true
+                         select new Food_ItemDto
+                         {
+                             Id = r.Id,
+                             Name = r.Name,
+                             Description = r.Description,
+                             Standard_Quantity = r.Standard_Quantity,
+                             Standard_Unit = r.Standard_Unit,
+                             User_Friendly_Quantity = r.User_Friendly_Quantity,
+                             User_Friendly_Unit = r.User_Friendly_Unit,
+                             Active = r.Active,
+                             Created_by = r.Created_by,
+                             Created_dt = r.Created_dt,
+                             Updated_by = r.Updated_by,
+                             Updated_dt = r.Updated_dt,
+                             Standard_Unit_Id = r.Standard_Unit_Id,
+                             Category_Id = r.Category_Id,
+                             Nutritions = new Nutrition_FactsDto
+                             {
+                                 Calcium = r.Calcium,
+                                 Calcium_Unit_Id = r.Calcium_Unit_Id,
+                                 Calories = r.Calories,
+                                 Calories_Unit_Id = r.Calories_Unit_Id,
+                                 Carbs = r.Carbs,
+                                 Carb_Unit_Id = r.Carb_Unit_Id,
+                                 Cholesterol = r.Cholesterol,
+                                 Cholesterol_Unit_Id = r.Cholesterol_Unit_Id,
+                                 VitaminC = r.VitaminC,
+                                 VitaminA = r.VitaminA,
+                                 VitaminA_Unit_Id = r.VitaminA_Unit_Id,
+                                 Dietary_Fiber = r.Dietary_Fiber,
+                                 Dietary_Fiber_Unit_Id = r.Dietary_Fiber_Unit_Id,
+                                 Iron = r.Iron,
+                                 Iron_Unit_Id = r.Iron_Unit_Id,
+                                 Monounsaturated_Fat_Unit_Id = r.Monounsaturated_Fat_Unit_Id,
+                                 Monounsaturated_Fat = r.Monounsaturated_Fat,
+                                 Polyunsaturated_Fat = r.Polyunsaturated_Fat,
+                                 Polyunsaturated_Fat_Unit_Id = r.Polyunsaturated_Fat_Unit_Id,
+                                 Potassium = r.Potassium,
+                                 Potassium_Unit_Id = r.Potassium_Unit_Id,
+                                 Protein = r.Protein,
+                                 Protein_Unit_Id = r.Protein_Unit_Id,
+                                 Saturated_Fat = r.Saturated_Fat,
+                                 Saturated_Fat_Unit_Id = r.Saturated_Fat_Unit_Id,
+                                 Sodium = r.Sodium,
+                                 Sodium_Unit_Id = r.Sodium_Unit_Id,
+                                 Sugars = r.Sugars,
+                                 Sugars_Unit_Id = r.Sugars_Unit_Id,
+                                 Total_Fat = r.Total_Fat,
+                                 Total_Fat_Unit_Id = r.Total_Fat_Unit_Id,
+                                 Trans_Fat = r.Trans_Fat,
+                                 Trans_Fat_Unit_Id = r.Trans_Fat_Unit_Id,
+                                 VitaminC_Unit_Id = r.VitaminC_Unit_Id,
+                             }
                          };
             return result.ToList();
         }
@@ -340,40 +419,44 @@ namespace Rule.DalEfCore
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
                              Standard_Unit_Id = r.Standard_Unit_Id,
-                             Calcium = r.Calcium,
-                             Calcium_Unit_Id = r.Calcium_Unit_Id,
-                             Calories = r.Calories,
-                             Calories_Unit_Id = r.Calories_Unit_Id,
-                             Carbs = r.Carbs,
-                             Carb_Unit_Id = r.Carb_Unit_Id,
-                             Cholesterol = r.Cholesterol,
-                             Cholesterol_Unit_Id = r.Cholesterol_Unit_Id,
-                             VitaminC = r.VitaminC,
-                             VitaminA = r.VitaminA,
-                             VitaminA_Unit_Id = r.VitaminA_Unit_Id,
-                             Dietary_Fiber = r.Dietary_Fiber,
-                             Dietary_Fiber_Unit_Id = r.Dietary_Fiber_Unit_Id,
-                             Iron = r.Iron,
-                             Iron_Unit_Id = r.Iron_Unit_Id,
-                             Monounsaturated_Fat_Unit_Id = r.Monounsaturated_Fat_Unit_Id,
-                             Monounsaturated_Fat = r.Monounsaturated_Fat,
-                             Polyunsaturated_Fat = r.Polyunsaturated_Fat,
-                             Polyunsaturated_Fat_Unit_Id = r.Polyunsaturated_Fat_Unit_Id,
-                             Potassium = r.Potassium,
-                             Potassium_Unit_Id = r.Potassium_Unit_Id,
-                             Protein = r.Protein,
-                             Protein_Unit_Id = r.Protein_Unit_Id,
-                             Saturated_Fat = r.Saturated_Fat,
-                             Saturated_Fat_Unit_Id = r.Saturated_Fat_Unit_Id,
-                             Sodium = r.Sodium,
-                             Sodium_Unit_Id = r.Sodium_Unit_Id,
-                             Sugars = r.Sugars,
-                             Sugars_Unit_Id = r.Sugars_Unit_Id,
-                             Total_Fat = r.Total_Fat,
-                             Total_Fat_Unit_Id = r.Total_Fat_Unit_Id,
-                             Trans_Fat = r.Trans_Fat,
-                             Trans_Fat_Unit_Id = r.Trans_Fat_Unit_Id,
-                             VitaminC_Unit_Id = r.VitaminC_Unit_Id,
+                             Category_Id = r.Category_Id,
+                             Nutritions = new Nutrition_FactsDto
+                             {
+                                 Calcium = r.Calcium,
+                                 Calcium_Unit_Id = r.Calcium_Unit_Id,
+                                 Calories = r.Calories,
+                                 Calories_Unit_Id = r.Calories_Unit_Id,
+                                 Carbs = r.Carbs,
+                                 Carb_Unit_Id = r.Carb_Unit_Id,
+                                 Cholesterol = r.Cholesterol,
+                                 Cholesterol_Unit_Id = r.Cholesterol_Unit_Id,
+                                 VitaminC = r.VitaminC,
+                                 VitaminA = r.VitaminA,
+                                 VitaminA_Unit_Id = r.VitaminA_Unit_Id,
+                                 Dietary_Fiber = r.Dietary_Fiber,
+                                 Dietary_Fiber_Unit_Id = r.Dietary_Fiber_Unit_Id,
+                                 Iron = r.Iron,
+                                 Iron_Unit_Id = r.Iron_Unit_Id,
+                                 Monounsaturated_Fat_Unit_Id = r.Monounsaturated_Fat_Unit_Id,
+                                 Monounsaturated_Fat = r.Monounsaturated_Fat,
+                                 Polyunsaturated_Fat = r.Polyunsaturated_Fat,
+                                 Polyunsaturated_Fat_Unit_Id = r.Polyunsaturated_Fat_Unit_Id,
+                                 Potassium = r.Potassium,
+                                 Potassium_Unit_Id = r.Potassium_Unit_Id,
+                                 Protein = r.Protein,
+                                 Protein_Unit_Id = r.Protein_Unit_Id,
+                                 Saturated_Fat = r.Saturated_Fat,
+                                 Saturated_Fat_Unit_Id = r.Saturated_Fat_Unit_Id,
+                                 Sodium = r.Sodium,
+                                 Sodium_Unit_Id = r.Sodium_Unit_Id,
+                                 Sugars = r.Sugars,
+                                 Sugars_Unit_Id = r.Sugars_Unit_Id,
+                                 Total_Fat = r.Total_Fat,
+                                 Total_Fat_Unit_Id = r.Total_Fat_Unit_Id,
+                                 Trans_Fat = r.Trans_Fat,
+                                 Trans_Fat_Unit_Id = r.Trans_Fat_Unit_Id,
+                                 VitaminC_Unit_Id = r.VitaminC_Unit_Id,
+                             }
                          };
             totalCount = result.Count();
             return result.Skip(StartIndex).Take(pageSize).ToList();
@@ -403,41 +486,42 @@ namespace Rule.DalEfCore
                 Created_dt = item.Created_dt,
                 Updated_by = item.Updated_by,
                 Updated_dt = item.Updated_dt,
+                Category_Id = item.Category_Id,
                 Standard_Unit_Id = item.Standard_Unit_Id,
-                Calcium = item.Calcium,
-                Calcium_Unit_Id = item.Calcium_Unit_Id,
-                Calories = item.Calories,
-                Calories_Unit_Id = item.Calories_Unit_Id,
-                Carbs = item.Carbs,
-                Carb_Unit_Id = item.Carb_Unit_Id,
-                Cholesterol = item.Cholesterol,
-                Cholesterol_Unit_Id = item.Cholesterol_Unit_Id,
-                VitaminC = item.VitaminC,
-                VitaminA = item.VitaminA,
-                VitaminA_Unit_Id = item.VitaminA_Unit_Id,
-                Dietary_Fiber = item.Dietary_Fiber,
-                Dietary_Fiber_Unit_Id = item.Dietary_Fiber_Unit_Id,
-                Iron = item.Iron,
-                Iron_Unit_Id = item.Iron_Unit_Id,
-                Monounsaturated_Fat_Unit_Id = item.Monounsaturated_Fat_Unit_Id,
-                Monounsaturated_Fat = item.Monounsaturated_Fat,
-                Polyunsaturated_Fat = item.Polyunsaturated_Fat,
-                Polyunsaturated_Fat_Unit_Id = item.Polyunsaturated_Fat_Unit_Id,
-                Potassium = item.Potassium,
-                Potassium_Unit_Id = item.Potassium_Unit_Id,
-                Protein = item.Protein,
-                Protein_Unit_Id = item.Protein_Unit_Id,
-                Saturated_Fat = item.Saturated_Fat,
-                Saturated_Fat_Unit_Id = item.Saturated_Fat_Unit_Id,
-                Sodium = item.Sodium,
-                Sodium_Unit_Id = item.Sodium_Unit_Id,
-                Sugars = item.Sugars,
-                Sugars_Unit_Id = item.Sugars_Unit_Id,
-                Total_Fat = item.Total_Fat,
-                Total_Fat_Unit_Id = item.Total_Fat_Unit_Id,
-                Trans_Fat = item.Trans_Fat,
-                Trans_Fat_Unit_Id = item.Trans_Fat_Unit_Id,
-                VitaminC_Unit_Id = item.VitaminC_Unit_Id,
+                Calcium = item.Nutritions.Calcium,
+                Calcium_Unit_Id = item.Nutritions.Calcium_Unit_Id,
+                Calories = item.Nutritions.Calories,
+                Calories_Unit_Id = item.Nutritions.Calories_Unit_Id,
+                Carbs = item.Nutritions.Carbs,
+                Carb_Unit_Id = item.Nutritions.Carb_Unit_Id,
+                Cholesterol = item.Nutritions.Cholesterol,
+                Cholesterol_Unit_Id = item.Nutritions.Cholesterol_Unit_Id,
+                VitaminC = item.Nutritions.VitaminC,
+                VitaminA = item.Nutritions.VitaminA,
+                VitaminA_Unit_Id = item.Nutritions.VitaminA_Unit_Id,
+                Dietary_Fiber = item.Nutritions.Dietary_Fiber,
+                Dietary_Fiber_Unit_Id = item.Nutritions.Dietary_Fiber_Unit_Id,
+                Iron = item.Nutritions.Iron,
+                Iron_Unit_Id = item.Nutritions.Iron_Unit_Id,
+                Monounsaturated_Fat_Unit_Id = item.Nutritions.Monounsaturated_Fat_Unit_Id,
+                Monounsaturated_Fat = item.Nutritions.Monounsaturated_Fat,
+                Polyunsaturated_Fat = item.Nutritions.Polyunsaturated_Fat,
+                Polyunsaturated_Fat_Unit_Id = item.Nutritions.Polyunsaturated_Fat_Unit_Id,
+                Potassium = item.Nutritions.Potassium,
+                Potassium_Unit_Id = item.Nutritions.Potassium_Unit_Id,
+                Protein = item.Nutritions.Protein,
+                Protein_Unit_Id = item.Nutritions.Protein_Unit_Id,
+                Saturated_Fat = item.Nutritions.Saturated_Fat,
+                Saturated_Fat_Unit_Id = item.Nutritions.Saturated_Fat_Unit_Id,
+                Sodium = item.Nutritions.Sodium,
+                Sodium_Unit_Id = item.Nutritions.Sodium_Unit_Id,
+                Sugars = item.Nutritions.Sugars,
+                Sugars_Unit_Id = item.Nutritions.Sugars_Unit_Id,
+                Total_Fat = item.Nutritions.Total_Fat,
+                Total_Fat_Unit_Id = item.Nutritions.Total_Fat_Unit_Id,
+                Trans_Fat = item.Nutritions.Trans_Fat,
+                Trans_Fat_Unit_Id = item.Nutritions.Trans_Fat_Unit_Id,
+                VitaminC_Unit_Id = item.Nutritions.VitaminC_Unit_Id,
             };
 
             db.Food_Item.Add(newItem);
@@ -465,41 +549,42 @@ namespace Rule.DalEfCore
             data.Created_dt = item.Created_dt;
             data.Updated_by = item.Updated_by;
             data.Updated_dt = item.Updated_dt;
+            data.Category_Id = item.Category_Id;
             data.Standard_Unit_Id = item.Standard_Unit_Id;
-            data.Calcium = item.Calcium;
-            data.Calcium_Unit_Id = item.Calcium_Unit_Id;
-            data.Calories = item.Calories;
-            data.Calories_Unit_Id = item.Calories_Unit_Id;
-            data.Carbs = item.Carbs;
-            data.Carb_Unit_Id = item.Carb_Unit_Id;
-            data.Cholesterol = item.Cholesterol;
-            data.Cholesterol_Unit_Id = item.Cholesterol_Unit_Id;
-            data.VitaminC = item.VitaminC;
-            data.VitaminA = item.VitaminA;
-            data.VitaminA_Unit_Id = item.VitaminA_Unit_Id;
-            data.Dietary_Fiber = item.Dietary_Fiber;
-            data.Dietary_Fiber_Unit_Id = item.Dietary_Fiber_Unit_Id;
-            data.Iron = item.Iron;
-            data.Iron_Unit_Id = item.Iron_Unit_Id;
-            data.Monounsaturated_Fat_Unit_Id = item.Monounsaturated_Fat_Unit_Id;
-            data.Monounsaturated_Fat = item.Monounsaturated_Fat;
-            data.Polyunsaturated_Fat = item.Polyunsaturated_Fat;
-            data.Polyunsaturated_Fat_Unit_Id = item.Polyunsaturated_Fat_Unit_Id;
-            data.Potassium = item.Potassium;
-            data.Potassium_Unit_Id = item.Potassium_Unit_Id;
-            data.Protein = item.Protein;
-            data.Protein_Unit_Id = item.Protein_Unit_Id;
-            data.Saturated_Fat = item.Saturated_Fat;
-            data.Saturated_Fat_Unit_Id = item.Saturated_Fat_Unit_Id;
-            data.Sodium = item.Sodium;
-            data.Sodium_Unit_Id = item.Sodium_Unit_Id;
-            data.Sugars = item.Sugars;
-            data.Sugars_Unit_Id = item.Sugars_Unit_Id;
-            data.Total_Fat = item.Total_Fat;
-            data.Total_Fat_Unit_Id = item.Total_Fat_Unit_Id;
-            data.Trans_Fat = item.Trans_Fat;
-            data.Trans_Fat_Unit_Id = item.Trans_Fat_Unit_Id;
-            data.VitaminC_Unit_Id = item.VitaminC_Unit_Id;
+            data.Calcium = item.Nutritions.Calcium;
+            data.Calcium_Unit_Id = item.Nutritions.Calcium_Unit_Id;
+            data.Calories = item.Nutritions.Calories;
+            data.Calories_Unit_Id = item.Nutritions.Calories_Unit_Id;
+            data.Carbs = item.Nutritions.Carbs;
+            data.Carb_Unit_Id = item.Nutritions.Carb_Unit_Id;
+            data.Cholesterol = item.Nutritions.Cholesterol;
+            data.Cholesterol_Unit_Id = item.Nutritions.Cholesterol_Unit_Id;
+            data.VitaminC = item.Nutritions.VitaminC;
+            data.VitaminA = item.Nutritions.VitaminA;
+            data.VitaminA_Unit_Id = item.Nutritions.VitaminA_Unit_Id;
+            data.Dietary_Fiber = item.Nutritions.Dietary_Fiber;
+            data.Dietary_Fiber_Unit_Id = item.Nutritions.Dietary_Fiber_Unit_Id;
+            data.Iron = item.Nutritions.Iron;
+            data.Iron_Unit_Id = item.Nutritions.Iron_Unit_Id;
+            data.Monounsaturated_Fat_Unit_Id = item.Nutritions.Monounsaturated_Fat_Unit_Id;
+            data.Monounsaturated_Fat = item.Nutritions.Monounsaturated_Fat;
+            data.Polyunsaturated_Fat = item.Nutritions.Polyunsaturated_Fat;
+            data.Polyunsaturated_Fat_Unit_Id = item.Nutritions.Polyunsaturated_Fat_Unit_Id;
+            data.Potassium = item.Nutritions.Potassium;
+            data.Potassium_Unit_Id = item.Nutritions.Potassium_Unit_Id;
+            data.Protein = item.Nutritions.Protein;
+            data.Protein_Unit_Id = item.Nutritions.Protein_Unit_Id;
+            data.Saturated_Fat = item.Nutritions.Saturated_Fat;
+            data.Saturated_Fat_Unit_Id = item.Nutritions.Saturated_Fat_Unit_Id;
+            data.Sodium = item.Nutritions.Sodium;
+            data.Sodium_Unit_Id = item.Nutritions.Sodium_Unit_Id;
+            data.Sugars = item.Nutritions.Sugars;
+            data.Sugars_Unit_Id = item.Nutritions.Sugars_Unit_Id;
+            data.Total_Fat = item.Nutritions.Total_Fat;
+            data.Total_Fat_Unit_Id = item.Nutritions.Total_Fat_Unit_Id;
+            data.Trans_Fat = item.Nutritions.Trans_Fat;
+            data.Trans_Fat_Unit_Id = item.Nutritions.Trans_Fat_Unit_Id;
+            data.VitaminC_Unit_Id = item.Nutritions.VitaminC_Unit_Id;
             var count = db.SaveChanges();
         }
 

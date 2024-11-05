@@ -61,15 +61,15 @@ namespace Rule.Library
         }
 
         [Fetch]
-        private void Fetch(bool child,[Inject] IRuleActions_CategoryDal dal, [Inject] IChildDataPortal<RuleActions_CategoryInfo> childDataPortal)
+        private void Fetch(bool child,string Type,[Inject] IRuleActions_CategoryDal dal, [Inject] IChildDataPortal<RuleActions_CategoryInfo> childDataPortal)
         {
             using (LoadListMode)
             {
              
                  
-                 if (child)
+                 if (child && !string.IsNullOrEmpty(Type))
                 {
-                    var categoriess = dal.FetchForMenu();
+                    var categoriess = dal.FetchForType(Type);
                     // Build the tree structure
                     var categoryTree = BuildCategoryTree(categoriess, childDataPortal);
 
@@ -81,7 +81,7 @@ namespace Rule.Library
                 }
                 else
                 {
-                    var categories = dal.Fetch();
+                    var categories = dal.FetchAllForType(Type);
                     foreach (var item in categories)
                     {
                         Add(childDataPortal.FetchChild(item));

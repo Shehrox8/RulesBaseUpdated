@@ -2,6 +2,8 @@ using System;
 using System.ComponentModel.DataAnnotations;
 using Csla;
 using Rule.Dal;
+using Rule.DalEfCore.Configuration;
+using Rule.Library.Utility;
 
 namespace Rule.Library
 {
@@ -26,6 +28,14 @@ namespace Rule.Library
             private set { LoadProperty(NameProperty, value); }
         }
 
+        public static readonly PropertyInfo<int?> Meal_Time_IdProperty =
+      RegisterProperty<int?>(c => c.Meal_Time_Id);
+        [Display(Name = "Meal Time")]
+        public int? Meal_Time_Id
+        {
+            get { return GetProperty(Meal_Time_IdProperty); }
+            private set { LoadProperty(Meal_Time_IdProperty, value); }
+        }
 
         public static readonly PropertyInfo<string?> DescriptionProperty = RegisterProperty<string?>(c => c.Description);
         [Display(Name = "Description")]
@@ -35,28 +45,12 @@ namespace Rule.Library
             private set { LoadProperty(DescriptionProperty, value); }
         }
 
-        public static readonly PropertyInfo<double?> CaloriesProperty = RegisterProperty<double?>(c => c.Calories);
-        [Display(Name = "Calories")]
-        public double? Calories
-        {
-            get { return GetProperty(CaloriesProperty); }
-            private set { LoadProperty(CaloriesProperty, value); }
-        }
-
         public static readonly PropertyInfo<bool> ActiveProperty = RegisterProperty<bool>(c => c.Active);
         [Display(Name = "Active")]
         public bool Active
         {
             get { return GetProperty(ActiveProperty); }
             private set { LoadProperty(ActiveProperty, value); }
-        }
-
-        public static readonly PropertyInfo<int> Catagory_idProperty = RegisterProperty<int>(c => c.Catagory_id);
-        [Display(Name = "Catagory_id")]
-        public int Catagory_id
-        {
-            get { return GetProperty(Catagory_idProperty); }
-            private set { LoadProperty(Catagory_idProperty, value); }
         }
 
         public static readonly PropertyInfo<bool> DeletedProperty = RegisterProperty<bool>(c => c.Deleted);
@@ -103,7 +97,31 @@ namespace Rule.Library
             private set { LoadProperty(Updated_dtProperty, value); }
         }
 
-       
+        public static readonly PropertyInfo<Nutrition_FactsDto> NutritionsProperty =
+ RegisterProperty<Nutrition_FactsDto>(c => c.MealNutritionsFacts);
+        [Display(Name = "Nutritions")]
+        public Nutrition_FactsDto MealNutritionsFacts
+        {
+            get { return GetProperty(NutritionsProperty); }
+            private set { LoadProperty(NutritionsProperty, value); }
+        }
+
+        public static readonly PropertyInfo<List<Meal_FoodItemsDto>> MealFoodItemssProperty =
+RegisterProperty<List<Meal_FoodItemsDto>>(c => c.MealFoodItems);
+        [Display(Name = "MealFoodItems")]
+        public List<Meal_FoodItemsDto> MealFoodItems
+        {
+            get { return GetProperty(MealFoodItemssProperty); }
+            set { LoadProperty(MealFoodItemssProperty, value); }
+        }
+
+        //declare and populate mealfooditems
+        // property coma separated titles of fooditems
+
+        public MealsInfo()
+        {
+            MealNutritionsFacts = new Nutrition_FactsDto();
+        }
 
         public override string ToString()
         {
@@ -111,21 +129,22 @@ namespace Rule.Library
         }
 
         [FetchChild]
-        private void Fetch(MealsDto item)
+        private async void Fetch(MealsDto item, [Inject] Meal_FoodItemsList.Factory dataPortal)
         {
-
             Id = item.Id;
             Name = item.Name;
             Description = item.Description;
-            Calories = item.Calories;
             Active = item.Active;
-            Catagory_id = item.Catagory_id;
+            Meal_Time_Id = item.Meal_Time_Id;
             Deleted = item.Deleted;
             Created_by = item.Created_by;
             Created_dt = item.Created_dt;
             Updated_by = item.Updated_by;
             Updated_dt = item.Updated_dt;
-           
+            MealFoodItems = dataPortal.GetMeal_FoodItemsList(item.Id);
+            MealNutritionsFacts = NutritionCalculator.CalculateNutritionFacts(MealFoodItems);
+
+            // utility class will be called and passed mealfooditems as collection and assign it to nutrition facts of this item
         }
     }
 }

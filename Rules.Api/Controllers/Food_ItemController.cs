@@ -16,15 +16,7 @@ namespace RuleAPI.Controllers
     [ApiController]
     public class Food_ItemController : Controller//Csla.Server.Hosts.HttpPortalController
     {
-        //  private Rule_AlertEdit Rule_AlertEdit;
-
-        /* public AccommodationAgreementController(Rule_AlertEdit _Rule_AlertEdit)
-         {
-             Rule_AlertEdit = _Rule_AlertEdit;
-         }
-         */
-        //Food_ItemList.Factory _Food_ItemList;
-
+       
         private IDataPortal<Food_ItemEdit> _dataPortaEdit;
 
         private readonly Food_ItemList.Factory _Food_ItemList;
@@ -89,7 +81,7 @@ namespace RuleAPI.Controllers
             }
             return Ok(obj);
         }
-        [HttpGet("{id}")]
+        [HttpGet("GetFoodItemsById/{id}")]
         public async Task<IActionResult> GetFoodItems(int Id)
         {
             if (Id == 0)
@@ -164,40 +156,41 @@ namespace RuleAPI.Controllers
             data.Updated_by = item.Updated_by;
             data.Updated_dt = item.Updated_dt;
             data.Standard_Unit_Id = item.Standard_Unit_Id;
-            data.Calcium = item.Calcium;
-            data.Calcium_Unit_Id = item.Calcium_Unit_Id;
-            data.Calories = item.Calories;
-            data.Calories_Unit_Id = item.Calories_Unit_Id;
-            data.Carbs = item.Carbs;
-            data.Carb_Unit_Id = item.Carb_Unit_Id;
-            data.Cholesterol = item.Cholesterol;
-            data.Cholesterol_Unit_Id = item.Cholesterol_Unit_Id;
-            data.VitaminC = item.VitaminC;
-            data.VitaminA = item.VitaminA;
-            data.VitaminA_Unit_Id = item.VitaminA_Unit_Id;
-            data.Dietary_Fiber = item.Dietary_Fiber;
-            data.Dietary_Fiber_Unit_Id = item.Dietary_Fiber_Unit_Id;
-            data.Iron = item.Iron;
-            data.Iron_Unit_Id = item.Iron_Unit_Id;
-            data.Monounsaturated_Fat_Unit_Id = item.Monounsaturated_Fat_Unit_Id;
-            data.Monounsaturated_Fat = item.Monounsaturated_Fat;
-            data.Polyunsaturated_Fat = item.Polyunsaturated_Fat;
-            data.Polyunsaturated_Fat_Unit_Id = item.Polyunsaturated_Fat_Unit_Id;
-            data.Potassium = item.Potassium;
-            data.Potassium_Unit_Id = item.Potassium_Unit_Id;
-            data.Protein = item.Protein;
-            data.Protein_Unit_Id = item.Protein_Unit_Id;
-            data.Saturated_Fat = item.Saturated_Fat;
-            data.Saturated_Fat_Unit_Id = item.Saturated_Fat_Unit_Id;
-            data.Sodium = item.Sodium;
-            data.Sodium_Unit_Id = item.Sodium_Unit_Id;
-            data.Sugars = item.Sugars;
-            data.Sugars_Unit_Id = item.Sugars_Unit_Id;
-            data.Total_Fat = item.Total_Fat;
-            data.Total_Fat_Unit_Id = item.Total_Fat_Unit_Id;
-            data.Trans_Fat = item.Trans_Fat;
-            data.Trans_Fat_Unit_Id = item.Trans_Fat_Unit_Id;
-            data.VitaminC_Unit_Id = item.VitaminC_Unit_Id;
+            data.Nutritions = item.Nutritions;
+            //data.Nutritions.Calcium = item.Nutritions.Calcium;
+            //data.Nutritions.Calcium_Unit_Id = item.Nutritions.Calcium_Unit_Id;
+            //data.Nutritions.Calories = item.Nutritions.Calories;
+            //data.Nutritions.Calories_Unit_Id = item.Nutritions.Calories_Unit_Id;
+            //data.Nutritions.Carbs = item.Nutritions.Carbs;
+            //data.Nutritions.Carb_Unit_Id = item.Nutritions.Carb_Unit_Id;
+            //data.Nutritions.Cholesterol = item.Nutritions.Cholesterol;
+            //data.Nutritions.Cholesterol_Unit_Id = item.Nutritions.Cholesterol_Unit_Id;
+            //data.Nutritions.VitaminC = item.Nutritions.VitaminC;
+            //data.Nutritions.VitaminA = item.Nutritions.VitaminA;
+            //data.Nutritions.VitaminA_Unit_Id = item.Nutritions.VitaminA_Unit_Id;
+            //data.Nutritions.Dietary_Fiber = item.Nutritions.Dietary_Fiber;
+            //data.Nutritions.Dietary_Fiber_Unit_Id = item.Nutritions.Dietary_Fiber_Unit_Id;
+            //data.Nutritions.Iron = item.Nutritions.Iron;
+            //data.Nutritions.Iron_Unit_Id = item.Nutritions.Iron_Unit_Id;
+            //data.Nutritions.Monounsaturated_Fat_Unit_Id = item.Nutritions.Monounsaturated_Fat_Unit_Id;
+            //data.Nutritions.Monounsaturated_Fat = item.Nutritions.Monounsaturated_Fat;
+            //data.Nutritions.Polyunsaturated_Fat = item.Nutritions.Polyunsaturated_Fat;
+            //data.Nutritions.Polyunsaturated_Fat_Unit_Id = item.Nutritions.Polyunsaturated_Fat_Unit_Id;
+            //data.Nutritions.Potassium = item.Nutritions.Potassium;
+            //data.Nutritions.Potassium_Unit_Id = item.Nutritions.Potassium_Unit_Id;
+            //data.Nutritions.Protein = item.Nutritions.Protein;
+            //data.Nutritions.Protein_Unit_Id = item.Nutritions.Protein_Unit_Id;
+            //data.Nutritions.Saturated_Fat = item.Nutritions.Saturated_Fat;
+            //data.Nutritions.Saturated_Fat_Unit_Id = item.Nutritions.Saturated_Fat_Unit_Id;
+            //data.Nutritions.Sodium = item.Nutritions.Sodium;
+            //data.Nutritions.Sodium_Unit_Id = item.Nutritions.Sodium_Unit_Id;
+            //data.Nutritions.Sugars = item.Nutritions.Sugars;
+            //data.Nutritions.Sugars_Unit_Id = item.Nutritions.Sugars_Unit_Id;
+            //data.Nutritions.Total_Fat = item.Nutritions.Total_Fat;
+            //data.Nutritions.Total_Fat_Unit_Id = item.Nutritions.Total_Fat_Unit_Id;
+            //data.Nutritions.Trans_Fat = item.Nutritions.Trans_Fat;
+            //data.Nutritions.Trans_Fat_Unit_Id = item.Nutritions.Trans_Fat_Unit_Id;
+            //data.Nutritions.VitaminC_Unit_Id = item.Nutritions.VitaminC_Unit_Id;
         }
         [HttpGet("GetForName/{Name}")]
         public async Task<IActionResult> GetForName(string name)

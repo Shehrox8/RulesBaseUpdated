@@ -17,7 +17,42 @@ namespace Rule.Blazor.Data
         Setup = 3,
 
     }
+    public enum SubViewDietPlanDashboard
+    {
 
+        FoodItems = 0,
+        Meals = 1,
+        DietPlan = 2,
+        Setup = 3,
+
+    }
+    public enum SubViewDietPlanConfig
+    {
+
+        DietPlan = 0,
+        Meals = 1,
+        FoodItems = 2,
+        Timing = 3,
+
+    }
+    public enum SubViewDietPlan
+    {
+
+        Basic = 0,
+        Config = 1,
+        Setup = 2,
+
+    }
+    public enum SubViewFoodItemForm
+    {
+        Information = 0,
+        Nutrations = 1
+    }
+    public enum SubViewMealsForm
+    {
+        Information = 0,
+        MealFootItems = 1
+    }
     public enum SubViewRuleForm
     {
         Information = 0,

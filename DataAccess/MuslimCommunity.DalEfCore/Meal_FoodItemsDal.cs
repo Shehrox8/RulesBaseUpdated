@@ -27,7 +27,8 @@ namespace Rule.DalEfCore
         public List<Meal_FoodItemsDto> Fetch()
         {
             var result = from r in db.Meal_FoodItems
-                        
+                        join m in db.Meals on r.Meal_id equals m.Id
+                        join f in db.Food_Item on r.FoodItem_id equals f.Id
                          select new Meal_FoodItemsDto
                          {
                              Id = r.Id,
@@ -75,6 +76,9 @@ namespace Rule.DalEfCore
                              Trans_Fat = r.Trans_Fat,
                              Trans_Fat_Unit_Id = r.Trans_Fat_Unit_Id,
                              VitaminC_Unit_Id = r.VitaminC_Unit_Id,
+                             Meal_Name = m.Name,
+                             Food_item_Name = f.Name,
+                             Food_item_Description = f.Description,
                          };
             
             return result.ToList();
@@ -141,6 +145,7 @@ namespace Rule.DalEfCore
         public List<Meal_FoodItemsDto> FetchForMeal(int Meal_id)
         {
             var result = from r in db.Meal_FoodItems
+                         join m in db.Meals on r.Meal_id equals m.Id
                          join f in db.Food_Item on r.FoodItem_id equals f.Id
                          where r.Meal_id == Meal_id
 
@@ -157,42 +162,43 @@ namespace Rule.DalEfCore
                              Updated_by = r.Updated_by,
                              Updated_dt = r.Updated_dt,
                              Serving_Unit_Id = r.Serving_Unit_Id,
-                             Calcium = r.Calcium,
-                             Calcium_Unit_Id = r.Calcium_Unit_Id,
-                             Calories = r.Calories,
-                             Calories_Unit_Id = r.Calories_Unit_Id,
-                             Carbs = r.Carbs,
-                             Carb_Unit_Id = r.Carb_Unit_Id,
-                             Cholesterol = r.Cholesterol,
-                             Cholesterol_Unit_Id = r.Cholesterol_Unit_Id,
-                             VitaminC = r.VitaminC,
-                             VitaminA = r.VitaminA,
-                             VitaminA_Unit_Id = r.VitaminA_Unit_Id,
-                             Dietary_Fiber = r.Dietary_Fiber,
-                             Dietary_Fiber_Unit_Id = r.Dietary_Fiber_Unit_Id,
-                             Iron = r.Iron,
-                             Iron_Unit_Id = r.Iron_Unit_Id,
-                             Monounsaturated_Fat_Unit_Id = r.Monounsaturated_Fat_Unit_Id,
-                             Monounsaturated_Fat = r.Monounsaturated_Fat,
-                             Polyunsaturated_Fat = r.Polyunsaturated_Fat,
-                             Polyunsaturated_Fat_Unit_Id = r.Polyunsaturated_Fat_Unit_Id,
-                             Potassium = r.Potassium,
-                             Potassium_Unit_Id = r.Potassium_Unit_Id,
-                             Protein = r.Protein,
-                             Protein_Unit_Id = r.Protein_Unit_Id,
-                             Saturated_Fat = r.Saturated_Fat,
-                             Saturated_Fat_Unit_Id = r.Saturated_Fat_Unit_Id,
-                             Sodium = r.Sodium,
-                             Sodium_Unit_Id = r.Sodium_Unit_Id,
-                             Sugars = r.Sugars,
-                             Sugars_Unit_Id = r.Sugars_Unit_Id,
-                             Total_Fat = r.Total_Fat,
-                             Total_Fat_Unit_Id = r.Total_Fat_Unit_Id,
-                             Trans_Fat = r.Trans_Fat,
-                             Trans_Fat_Unit_Id = r.Trans_Fat_Unit_Id,
-                             VitaminC_Unit_Id = r.VitaminC_Unit_Id,
+                             Calcium = f.Calcium,
+                             Calcium_Unit_Id = f.Calcium_Unit_Id,
+                             Calories = f.Calories,
+                             Calories_Unit_Id = f.Calories_Unit_Id,
+                             Carbs = f.Carbs,
+                             Carb_Unit_Id = f.Carb_Unit_Id,
+                             Cholesterol = f.Cholesterol,
+                             Cholesterol_Unit_Id = f.Cholesterol_Unit_Id,
+                             VitaminC = f.VitaminC,
+                             VitaminA = f.VitaminA,
+                             VitaminA_Unit_Id = f.VitaminA_Unit_Id,
+                             Dietary_Fiber = f.Dietary_Fiber,
+                             Dietary_Fiber_Unit_Id = f.Dietary_Fiber_Unit_Id,
+                             Iron = f.Iron,
+                             Iron_Unit_Id = f.Iron_Unit_Id,
+                             Monounsaturated_Fat_Unit_Id = f.Monounsaturated_Fat_Unit_Id,
+                             Monounsaturated_Fat = f.Monounsaturated_Fat,
+                             Polyunsaturated_Fat = f.Polyunsaturated_Fat,
+                             Polyunsaturated_Fat_Unit_Id = f.Polyunsaturated_Fat_Unit_Id,
+                             Potassium = f.Potassium,
+                             Potassium_Unit_Id = f.Potassium_Unit_Id,
+                             Protein = f.Protein,
+                             Protein_Unit_Id = f.Protein_Unit_Id,
+                             Saturated_Fat = f.Saturated_Fat,
+                             Saturated_Fat_Unit_Id = f.Saturated_Fat_Unit_Id,
+                             Sodium = f.Sodium,
+                             Sodium_Unit_Id = f.Sodium_Unit_Id,
+                             Sugars = f.Sugars,
+                             Sugars_Unit_Id = f.Sugars_Unit_Id,
+                             Total_Fat = f.Total_Fat,
+                             Total_Fat_Unit_Id = f.Total_Fat_Unit_Id,
+                             Trans_Fat = f.Trans_Fat,
+                             Trans_Fat_Unit_Id = f.Trans_Fat_Unit_Id,
+                             VitaminC_Unit_Id = f.VitaminC_Unit_Id,
                              Food_item_Name = f.Name,
                              Food_item_Description = f.Description,
+                             Meal_Name = m.Name,
                          };
 
             return result.ToList();
@@ -201,6 +207,8 @@ namespace Rule.DalEfCore
         public List<Meal_FoodItemsDto> FetchForFood(int Food_id)
         {
             var result = from r in db.Meal_FoodItems
+                         join m in db.Meals on r.Meal_id equals m.Id
+                         join f in db.Food_Item on r.FoodItem_id equals f.Id
                          where r.FoodItem_id == Food_id
 
                          select new Meal_FoodItemsDto
@@ -250,6 +258,9 @@ namespace Rule.DalEfCore
                              Trans_Fat = r.Trans_Fat,
                              Trans_Fat_Unit_Id = r.Trans_Fat_Unit_Id,
                              VitaminC_Unit_Id = r.VitaminC_Unit_Id,
+                             Meal_Name = m.Name,
+                             Food_item_Name = f.Name,
+                             Food_item_Description = f.Description,
                          };
 
             return result.ToList();
@@ -259,6 +270,14 @@ namespace Rule.DalEfCore
         {
             var result = (from r in db.Meal_FoodItems
                           where r.Id == Id
+                          select r.Id).Count() > 0;
+            return result;
+        }
+
+        public bool MealExists(int Id)
+        {
+            var result = (from r in db.Meal_FoodItems
+                          where r.Meal_id == Id
                           select r.Id).Count() > 0;
             return result;
         }

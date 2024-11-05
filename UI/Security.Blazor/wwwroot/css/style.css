@@ -21,7 +21,10 @@
     --orange-color: #F19100;
     --orange-color-light: #F191001A;
 }
-
+html {
+    max-height: 100svh;
+    overflow: hidden;
+}
 .e-grid .e-icon-grightarrow::before,
 .e-grid .e-icon-gdownarrow::before {
     content: "+" !important;
@@ -32,6 +35,10 @@
     display: inline-flex !important;
     align-items: center;
     justify-content: center !important;
+}
+.e-grid .e-gridcontent {
+    max-height: 40svh;
+    overflow-y: scroll;
 }
 .nav-linkTab {
     color: var(--primary-color);
@@ -2322,17 +2329,19 @@ card-detail-title {
 }
 
 
-.row{
-    margin-right: 0 !important;
-}
+
 .selected-category {
     background-color: #00D3EA; /* Light gray background */
     font-weight: bold; /* Bold text */
     border-radius: 4px; /* Rounded corners */
-    padding: 2px 5px; /* Some padding around the text */
+    /*padding: 2px 5px;*/ /* Some padding around the text */
     color: #ffffff;
 }
 .e-grid th.e-headercell[aria-sort=ascending] .e-headertext, .e-grid th.e-headercell[aria-sort=descending] .e-headertext, .e-grid th.e-headercell[aria-sort=ascending] .e-sortfilterdiv, .e-grid th.e-headercell[aria-sort=descending] .e-sortfilterdiv {
     color: #fff !important;
     opacity: 1;
+}
+
+.dropdown>.dropdown-a{
+    color: #fff !important;
 }

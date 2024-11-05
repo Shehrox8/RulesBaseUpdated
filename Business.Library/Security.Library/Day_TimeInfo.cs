@@ -68,7 +68,7 @@ namespace Rule.Library
         }
 
         [FetchChild]
-        private void Fetch(Day_TimeDto item)
+        private void Fetch(Day_Meal_TimeDto item)
         {
 
             Time_id = item.Time_id;

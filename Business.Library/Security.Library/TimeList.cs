@@ -70,7 +70,7 @@ namespace Rule.Library
 
             using (LoadListMode)
             {
-                List<TimeDto> list = null;
+                List<Meal_TimeDto> list = null;
                 //    if (Name == null)
                 if (string.IsNullOrEmpty(Name))
                     list = dal.Fetch();
@@ -96,7 +96,7 @@ namespace Rule.Library
         //{
         //    using (LoadListMode)
         //    {
-        //        List<Dal.TimeDto> list = null;
+        //        List<Dal.Meal_TimeDto> list = null;
         //        if (orgadmin_Id >= 1)
         //            list = dal.FetchForOrgAdmin(orgadmin_Id);
         //        else if (Timeadmin_Id >= 1)

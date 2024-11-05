@@ -14,6 +14,8 @@ using Csla.Rules;
 using Utility.Library;
 using Rule.DalEfCore;
 using Rule.DalEfCore.Configuration;
+using Rule.Library.Utility;
+using Csla.Server;
 
 namespace Rule.Library
 {
@@ -28,6 +30,14 @@ namespace Rule.Library
         {
             get { return GetProperty(TimeStampProperty); }
             set { SetProperty(TimeStampProperty, value); }
+        }
+        public static readonly PropertyInfo<int?> Meal_Time_IdProperty =
+ RegisterProperty<int?>(c => c.Meal_Time_Id);
+        [Display(Name = "Meal Time")]
+        public int? Meal_Time_Id
+        {
+            get { return GetProperty(Meal_Time_IdProperty); }
+            private set { SetProperty(Meal_Time_IdProperty, value); }
         }
 
         public static readonly PropertyInfo<int> IdProperty = RegisterProperty<int>(c => c.Id);
@@ -75,15 +85,6 @@ RegisterProperty<bool>(nameof(Active));
             set { SetProperty(ActiveProperty, value); }
         }
 
-        public static readonly PropertyInfo<int> Catagory_idProperty =
-RegisterProperty<int>(nameof(Catagory_id));
-        [Display(Name = "Catagory_id")]
-        public int Catagory_id
-        {
-            get { return GetProperty(Catagory_idProperty); }
-            set { SetProperty(Catagory_idProperty, value); }
-        }
-
         public static readonly PropertyInfo<bool> DeletedProperty =
 RegisterProperty<bool>(nameof(Deleted));
         [Display(Name = "Deleted")]
@@ -129,20 +130,39 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             set { SetProperty(Updated_dtProperty, value); }
         }
 
-        public static readonly PropertyInfo<Meal_FoodItem> Food_ItemProperty =
-RegisterProperty<Meal_FoodItem>(nameof(Food_Item));
+        public static readonly PropertyInfo<List<Meal_FoodItemsDto>> Food_ItemProperty =
+RegisterProperty<List<Meal_FoodItemsDto>>(nameof(Food_Item));
         [Display(Name = "Food_Item")]
-        public Meal_FoodItem Food_Item
+        public List<Meal_FoodItemsDto> Food_Item
         {
             get { return GetProperty(Food_ItemProperty); }
             set { SetProperty(Food_ItemProperty, value); }
         }
 
+        public static readonly PropertyInfo<Nutrition_FactsDto> NutritionsProperty =
+ RegisterProperty<Nutrition_FactsDto>(nameof(Nutritions));
+        [Display(Name = "Nutritions")]
+        public Nutrition_FactsDto Nutritions
+        {
+            get { return GetProperty(NutritionsProperty); }
+            set { SetProperty(NutritionsProperty, value); }
+        }
+
+
+        //add foodItems list property
+        //add nutritions facts dto property
+        //add String of Fooditem Titles property
+        // write a function to go through meal_fooditems and sum up all nutritions facts for a meal
+        // write a function to comma separated string of list of fooditems of meals
+        // Nurtion_factsDto.Carbs += item.Carbs;
+        // Nurtion_factsDto.Calories += item.Calories;
+
+
         //public override string ToString()
         //{
         //    return Id + ": " + Description;
         //}
-        
+
         public class Factory
         {
             private IDataPortal<MealsEdit> _dataPortal;
@@ -284,50 +304,6 @@ RegisterProperty<Meal_FoodItem>(nameof(Food_Item));
             }
         }
 
-        /* public async static Task<MealsEdit> NewMealsAsync()
-         {
-           return await DataPortal.CreateAsync<MealsEdit>();
-         }
-
-         public async static Task<MealsEdit> GetMealsAsync(int P_Id)
-         {
-           return await DataPortal.FetchAsync<MealsEdit>(P_Id);
-         }
-
-         public static MealsEdit NewMeals()
-         {
-           return DataPortal.Create<MealsEdit>();
-         }
-
-         public static MealsEdit GetMeals(int p_Id)
-         {
-           return DataPortal.Fetch<MealsEdit>(p_Id);
-         }
-
-         public static async Task<POJO> DeleteMealsAsync(int p_Id)
-             {
-                 POJO model = new POJO();
-                 try
-                 {
-                     await DataPortal.DeleteAsync<MealsEdit>(p_Id);
-                     model.Flag = true;
-                     model.Message = "Has been Deleted.";
-                 }
-                 catch (Exception ex)
-                 {
-                     model.Flag = false;
-                     model.Message = ex.ToString();
-                 }
-                 return model;
-             }
-
-         public static async Task<bool> ExistsAsync(int id)
-         {
-           var cmd = await DataPortal.CreateAsync<MealsExistsCommand>(id);
-           cmd = await DataPortal.ExecuteAsync(cmd);
-           return cmd.MealsExists;
-         }*/
-
         [Create]
         [RunLocal]
         private void Create()
@@ -345,10 +321,48 @@ RegisterProperty<Meal_FoodItem>(nameof(Food_Item));
                 throw new Exception("Error Creating: " + ex.Message);
             }
         }
-
+        // Helper method to assign nutrition values
+        //private void AssignNutritionValues(Nutrition_FactsDto nutritions)
+        //{
+        //    if (nutritions == null) return;
+        //    Nutritions = new Nutrition_FactsDto();
+        //    Nutritions.Calcium = nutritions.Calcium;
+        //    Nutritions.Calcium_Unit_Id = nutritions.Calcium_Unit_Id;
+        //    Nutritions.Calories = nutritions.Calories;
+        //    Nutritions.Calories_Unit_Id = nutritions.Calories_Unit_Id;
+        //    Nutritions.Carbs = nutritions.Carbs;
+        //    Nutritions.Carb_Unit_Id = nutritions.Carb_Unit_Id;
+        //    Nutritions.Cholesterol = nutritions.Cholesterol;
+        //    Nutritions.Cholesterol_Unit_Id = nutritions.Cholesterol_Unit_Id;
+        //    Nutritions.VitaminC = nutritions.VitaminC;
+        //    Nutritions.VitaminC_Unit_Id = nutritions.VitaminC_Unit_Id;
+        //    Nutritions.VitaminA = nutritions.VitaminA;
+        //    Nutritions.VitaminA_Unit_Id = nutritions.VitaminA_Unit_Id;
+        //    Nutritions.Dietary_Fiber = nutritions.Dietary_Fiber;
+        //    Nutritions.Dietary_Fiber_Unit_Id = nutritions.Dietary_Fiber_Unit_Id;
+        //    Nutritions.Iron = nutritions.Iron;
+        //    Nutritions.Iron_Unit_Id = nutritions.Iron_Unit_Id;
+        //    Nutritions.Monounsaturated_Fat = nutritions.Monounsaturated_Fat;
+        //    Nutritions.Monounsaturated_Fat_Unit_Id = nutritions.Monounsaturated_Fat_Unit_Id;
+        //    Nutritions.Polyunsaturated_Fat = nutritions.Polyunsaturated_Fat;
+        //    Nutritions.Polyunsaturated_Fat_Unit_Id = nutritions.Polyunsaturated_Fat_Unit_Id;
+        //    Nutritions.Potassium = nutritions.Potassium;
+        //    Nutritions.Potassium_Unit_Id = nutritions.Potassium_Unit_Id;
+        //    Nutritions.Protein = nutritions.Protein;
+        //    Nutritions.Protein_Unit_Id = nutritions.Protein_Unit_Id;
+        //    Nutritions.Saturated_Fat = nutritions.Saturated_Fat;
+        //    Nutritions.Saturated_Fat_Unit_Id = nutritions.Saturated_Fat_Unit_Id;
+        //    Nutritions.Sodium = nutritions.Sodium;
+        //    Nutritions.Sodium_Unit_Id = nutritions.Sodium_Unit_Id;
+        //    Nutritions.Sugars = nutritions.Sugars;
+        //    Nutritions.Sugars_Unit_Id = nutritions.Sugars_Unit_Id;
+        //    Nutritions.Total_Fat = nutritions.Total_Fat;
+        //    Nutritions.Total_Fat_Unit_Id = nutritions.Total_Fat_Unit_Id;
+        //    Nutritions.Trans_Fat = nutritions.Trans_Fat;
+        //    Nutritions.Trans_Fat_Unit_Id = nutritions.Trans_Fat_Unit_Id;
+        //}
         [Fetch]
-        private void Fetch(int p_Id, [Inject] IMealsDal dal,[Inject] IChildDataPortal<Meal_FoodItem> childData
-            )
+        private void Fetch(int p_Id, [Inject] IMealsDal dal,[Inject] Meal_FoodItemsList.Factory dataPortal)
         {
             try
             {
@@ -358,15 +372,20 @@ RegisterProperty<Meal_FoodItem>(nameof(Food_Item));
                     Id = data.Id;
                     Name = data.Name;
                     Description = data.Description;
-                    Calories = data.Calories;
+                    //Calories = data.Calories;
+                    Meal_Time_Id = data.Meal_Time_Id;
                     Active = data.Active;
-                    Catagory_id = data.Catagory_id;
                     Deleted = data.Deleted;
                     Created_by = data.Created_by;
                     Created_dt = data.Created_dt;
                     Updated_by = data.Updated_by;
                     Updated_dt = data.Updated_dt;
-                    Food_Item = childData.FetchChild(p_Id);
+                    Food_Item = dataPortal.GetMeal_FoodItemsList(Id);
+                    Nutritions = NutritionCalculator.CalculateNutritionFacts(Food_Item);
+                    //AssignNutritionValues(data.Nutritions);
+
+                    // call calculate nutrition facts
+
                 }
             }
             catch (Exception ex)
@@ -374,6 +393,43 @@ RegisterProperty<Meal_FoodItem>(nameof(Food_Item));
                 throw new Exception("Error Fetching: " + ex.Message);
             }
         }
+
+        [FetchChild]
+        private void FetchChild(int p_Id, [Inject] IMealsDal dal, [Inject] Meal_FoodItemsList.Factory dataPortal)
+        {
+            MealsDto mealDto = new MealsDto();
+
+            try
+            {
+                var data = dal.Fetch(p_Id);
+                if (data == null)
+                {
+                    throw new Exception("No data found for the provided ID.");
+                }
+
+                using (BypassPropertyChecks)
+                {
+                    // Map primary properties from fetched data
+                    Id = data.Id;
+                    Name = data.Name;
+                    Description = data.Description;
+                    Active = data.Active;
+                    Meal_Time_Id = data.Meal_Time_Id;
+                    Deleted = data.Deleted;
+                    Created_by = data.Created_by;
+                    Created_dt = data.Created_dt;
+                    Updated_by = data.Updated_by;
+                    Updated_dt = data.Updated_dt;
+                    Food_Item = dataPortal.GetMeal_FoodItemsList(Id);
+                    Nutritions = NutritionCalculator.CalculateNutritionFacts(Food_Item);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error fetching data: " + ex.Message, ex);
+            }
+        }
+
 
         [Insert]
         private void Insert([Inject] IMealsDal dal)
@@ -389,9 +445,9 @@ RegisterProperty<Meal_FoodItem>(nameof(Food_Item));
                         Id = Id,
                         Name = Name,
                         Description = Description,
-                        Calories = Calories,
+                        //Calories = Calories,
+                        Meal_Time_Id = Meal_Time_Id,
                         Active = Active,
-                        Catagory_id = Catagory_id,
                         Deleted = Deleted,
                         Created_by = Created_by,
                         Created_dt = Created_dt,
@@ -422,9 +478,9 @@ RegisterProperty<Meal_FoodItem>(nameof(Food_Item));
                         Id = Id,
                         Name = Name,
                         Description = Description,
-                        Calories = Calories,
+                        //Calories = Calories,
+                        Meal_Time_Id = Meal_Time_Id,
                         Active = Active,
-                        Catagory_id = Catagory_id,
                         Deleted = Deleted,
                         Created_by = Created_by,
                         Created_dt = Created_dt,

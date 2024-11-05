@@ -10,8 +10,9 @@ namespace Rule.Dal
 
         public int Id { get; set; }
         public int Meal_id { get; set; }
+        public string? Meal_Name { get; set; }
         public int FoodItem_id { get; set; }
-        public double? Serving_Size { get; set; }
+        public double Serving_Size { get; set; }
         public string? Serving_Unit { get; set; }
         public int? Serving_Unit_Id { get; set; }
         public int Sequence_no { get; set; }

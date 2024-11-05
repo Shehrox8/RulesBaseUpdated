@@ -322,7 +322,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
                 using (BypassPropertyChecks)
                 {
-                    var item = new TimeDto
+                    var item = new Meal_TimeDto
                     {
                         Id = Id,
                         Name = Name,
@@ -350,7 +350,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             {
                 using (BypassPropertyChecks)
                 {
-                    var item = new TimeDto
+                    var item = new Meal_TimeDto
                     {
                         Id = Id,
                         Name = Name,

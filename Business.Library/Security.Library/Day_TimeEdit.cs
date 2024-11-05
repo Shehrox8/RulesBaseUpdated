@@ -319,7 +319,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
                 using (BypassPropertyChecks)
                 {
-                    var item = new Day_TimeDto
+                    var item = new Day_Meal_TimeDto
                     {
                         Time_id = Time_id,
                         Day_id = Day_id,
@@ -348,7 +348,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             {
                 using (BypassPropertyChecks)
                 {
-                    var item = new Day_TimeDto
+                    var item = new Day_Meal_TimeDto
                     {
                         Time_id = Time_id,
                         Day_id = Day_id,

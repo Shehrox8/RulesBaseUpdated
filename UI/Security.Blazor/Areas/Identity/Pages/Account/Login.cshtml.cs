@@ -66,7 +66,8 @@ namespace Security.Blazor.Areas.Identity.Pages.Account
                 {
                     username = UsermailOrUsername,
                     password = Password,
-                    macaddress = "ec:aa:a0:2d:dc:67" // Static MAC address (replace with dynamic value if needed)
+                    //macaddress = "ec:aa:a0:2d:dc:67" // Static MAC address (replace with dynamic value if needed)
+
                 };
 
                 var content = new StringContent(JsonSerializer.Serialize(loginData), Encoding.UTF8, "application/json");
@@ -91,6 +92,7 @@ namespace Security.Blazor.Areas.Identity.Pages.Account
                     {
                         // Store the access token or other required data
                         _httpContextAccessor.HttpContext?.Session?.SetString("SessionToken", loginResponse.AccessToken);
+                        _httpContextAccessor.HttpContext?.Session?.SetInt32("LoginUserId", loginResponse.Data.userID);
 
                         // Redirect to the "rule" page directly
                         return LocalRedirect(Url.Content("~/Ruleengin"));
@@ -129,11 +131,12 @@ namespace Security.Blazor.Areas.Identity.Pages.Account
 
         private class UserData
         {
-            public int Id { get; set; }
-            public string FirstName { get; set; }
-            public string LastName { get; set; }
-            public string Email { get; set; }
-            public string RoleID { get; set; }
+            public int id { get; set; }
+            public string firstName { get; set; }
+            public string lastName { get; set; }
+            public string email { get; set; }
+            public int roleID { get; set; }
+            public int userID { get; set; }
         }
     }
 }

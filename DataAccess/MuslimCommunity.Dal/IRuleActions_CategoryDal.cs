@@ -11,7 +11,7 @@ namespace Rule.Dal
         List<RuleActions_CategoryDto> FetchForMenu();
         List<RuleActions_CategoryDto> FetchForType(string type);
         RuleActions_CategoryDto Fetch(int id);
-
+        List<RuleActions_CategoryDto> FetchAllForType(string Type);
 
         bool Exists(int id);
 

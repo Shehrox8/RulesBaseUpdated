@@ -8,16 +8,42 @@
 @inject Csla.Blazor.ViewModel<RuleActions_CategoryList> vmCategory
 @inject Csla.IDataPortal<RuleActions_CategoryList> ActionsListPortal
 
-    @inject Csla.Blazor.ViewModel<Action_TakerList> vmActionTaker
+@inject Csla.Blazor.ViewModel<Action_TakerList> vmActionTaker
 @inject Csla.IDataPortal<Action_TakerList> ActiontakersListPortal
 
 
 @inject NavigationManager NavigationManager
+@inject IHttpContextAccessor httpContextAccessor
 
-<p class="text-danger">@vm.ViewModelErrorText</p>
+
+<div class="container-fluid bg-gray">
+    <div class="row">
+        <div class="col-lg-12 m-auto">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <ul class="nav nav-tabs nav-tabsTab mt-3" id="myTab" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link nav-linkTab @(viewTab == SubViewAdminDashboard.Rules ? "active-tabTab" : "")" data-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewAdminDashboard.Rules)">Rules</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-linkTab @(viewTab == SubViewAdminDashboard.ActionTakrs ? "active-tabTab" : "")" data-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewAdminDashboard.ActionTakrs)">Action Takers</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-linkTab @(viewTab == SubViewAdminDashboard.Category ? "active-tabTab" : "")" data-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewAdminDashboard.Category)">Category</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-linkTab @(viewTab == SubViewAdminDashboard.Setup ? "active-tabTab" : "")" data-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewAdminDashboard.Setup)">Setup</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<span class="text-danger">@vm.ViewModelErrorText</span>
 
 
-<div class="container-fluid status-bar">
+@* <div class="container-fluid status-bar">
     <div class="top-bar d-flex justify-content-between align-items-center">
         <h4 class="topbar-title">
 
@@ -33,11 +59,11 @@
    
     </div>
 
+</div> *@
     @if (hasError)
     {
         <Alerts message=@errorMessage type=@errorType />
     }
-</div>
 <!-- navbar end -->
 
        
@@ -47,7 +73,7 @@
 else
 {
 
-        <div class="container-fluid main-content bg-gray">
+        <div class="container-fluid main-content bg-gray mt-2">
         <div class="container">
             <div class="row">
                 <div class="col-lg-8 m-auto">
@@ -114,6 +140,17 @@ else
     private bool hasError = false;
     private string errorType = "warning";
     private string errorMessage = "";
+
+    private SubViewAdminDashboard viewTab = SubViewAdminDashboard.Category;
+
+    private async Task detectTabClick(SubViewAdminDashboard tabs)
+    {
+
+        httpContextAccessor.HttpContext.Session.SetString("AdminTabs", tabs.ToString());
+        viewTab = tabs;
+        NavigationManager.NavigateTo("/Ruleengin");
+
+    }
 
     protected override void OnInitialized()
     {

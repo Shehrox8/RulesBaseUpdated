@@ -24,11 +24,11 @@ namespace Rule.DalEfCore
         {
             db = context;
         }
-        public List<TimeDto> Fetch()
+        public List<Meal_TimeDto> Fetch()
         {
-            var result = from r in db.Time
-                        
-                         select new TimeDto
+            var result = from r in db.Meal_Time
+
+                         select new Meal_TimeDto
                          {
                              Id = r.Id,
                              Name = r.Name,
@@ -43,11 +43,11 @@ namespace Rule.DalEfCore
         }
 
 
-        public TimeDto Fetch(int id)
+        public Meal_TimeDto Fetch(int id)
         {
-            var result = (from r in db.Time
+            var result = (from r in db.Meal_Time
                           where r.Id == id
-                          select new TimeDto
+                          select new Meal_TimeDto
                           {
                               Id = r.Id,
                               Name = r.Name,
@@ -64,11 +64,11 @@ namespace Rule.DalEfCore
             return result;
         }
 
-        public List<TimeDto> FetchForName(string Name)
+        public List<Meal_TimeDto> FetchForName(string Name)
         {
-            var result = from r in db.Time
+            var result = from r in db.Meal_Time
                          where r.Name.Contains(Name)
-                         select new TimeDto
+                         select new Meal_TimeDto
                          {
                              Id = r.Id,
                              Name = r.Name,
@@ -84,15 +84,15 @@ namespace Rule.DalEfCore
 
         public bool Exists(int Id)
         {
-            var result = (from r in db.Time
+            var result = (from r in db.Meal_Time
                           where r.Id == Id
                           select r.Id).Count() > 0;
             return result;
         }
 
-        public void Insert(TimeDto item)
+        public void Insert(Meal_TimeDto item)
         {
-            var newItem = new Time
+            var newItem = new Meal_Time
             {
                 Name = item.Name,
                 Created_by = item.Created_by,
@@ -101,15 +101,15 @@ namespace Rule.DalEfCore
                 Updated_dt = item.Updated_dt,
             };
 
-            db.Time.Add(newItem);
+            db.Meal_Time.Add(newItem);
             db.SaveChanges();
             item.Id = newItem.Id;
             //item.LastChanged = newItem.LastChanged;
         }
 
-        public void Update(TimeDto item)
+        public void Update(Meal_TimeDto item)
         {
-            var data = (from r in db.Time
+            var data = (from r in db.Meal_Time
                         where r.Id == item.Id
                         select r).FirstOrDefault();
             if (data == null)
@@ -128,59 +128,15 @@ namespace Rule.DalEfCore
 
         public void Delete(int id)
         {
-            var data = (from r in db.Time
+            var data = (from r in db.Meal_Time
                         where r.Id == id
                         select r).FirstOrDefault();
             if (data != null)
             {
-                db.Time.Remove(data);
+                db.Meal_Time.Remove(data);
                 db.SaveChanges();
             }
         }
     }
 
-    public class TimeData
-    {
-        public int Id { get; set; }
-        public string Timename { get; set; }
-        public string Email { get; set; }
-        public string Password { get; set; }
-        public string? FullName { get; set; }
-        public string? PublicEmail { get; set; }
-        public string? Bio { get; set; }
-        public string? LinkdInProfileURL { get; set; }
-        public string? TwitterTimeName { get; set; }
-        public string? Company { get; set; }
-        public string? Location { get; set; }
-
-        public string? Entered_By { get; set; }
-        public string? Modified_By { get; set; }
-        public int? Default_Role_Id { get; set; }
-        public string Invitation_Code { get; set; }
-        //public int? org_id { get; set; }
-        //public int? masjid_id { get; set; }
-        public string? First_Name { get; set; }
-        public string? Middle_Name { get; set; }
-        public string? Last_Name { get; set; }
-        public string? Phone { get; set; }
-        public string? Street_No { get; set; }
-        public string? StreetName { get; set; }
-        public string? City { get; set; }
-        public string? State { get; set; }
-        public string? Country { get; set; }
-        public string? ZipCode { get; set; }
-        public string? DOB { get; set; }
-        public string? HomePhone { get; set; }
-        public string? WorkPhone { get; set; }
-        public string? StreetAddress { get; set; }
-        public string? AptNo { get; set; }
-        public string? FacebookProfile { get; set; }
-        public string? About { get; set; }
-        public int IsForwardAllowed { get; set; }
-        public int GroupRequest { get; set; }
-        public int AllowGroupJoin { get; set; }
-        public string? TimeToken { get; set; }
-        public string? ImageLink { get; set; }
-        public string[]? Roles { get; set; }
-    }
 }

@@ -10,6 +10,7 @@ namespace Rule.Dal
         List<MealsDto> Fetch();
         MealsDto Fetch(int id);
         List<MealsDto> FetchForName(string Name);
+        List<MealsDto> FetchForTimeId(int TimeId);
 
         bool Exists(int id);
 

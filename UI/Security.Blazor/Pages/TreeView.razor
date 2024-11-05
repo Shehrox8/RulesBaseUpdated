@@ -9,6 +9,7 @@
         {
             <li>
                 <span class="@(node.Id == SelectedCategory ? "selected-category" : "")" @onclick="() => SelectNode(node)">
+                    <span style="padding:3px 5px;">
                     @if (node.Children.Any())
                     {
                         <span>
@@ -27,6 +28,7 @@
                         <i class="fa fa-file"></i> <!-- Leaf node icon -->
                     }
                     @node.Description
+                    </span>
                 </span>
                 @if (node.IsExpanded && node.Children.Any())
                 {

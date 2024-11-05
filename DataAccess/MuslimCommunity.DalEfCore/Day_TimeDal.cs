@@ -24,11 +24,11 @@ namespace Rule.DalEfCore
         {
             db = context;
         }
-        public List<Day_TimeDto> Fetch()
+        public List<Day_Meal_TimeDto> Fetch()
         {
             var result = from r in db.Day_Time
                         
-                         select new Day_TimeDto
+                         select new Day_Meal_TimeDto
                          {
                              Time_id = r.Time_id,
                              Day_id = r.Day_id,
@@ -43,11 +43,11 @@ namespace Rule.DalEfCore
         }
 
 
-        public List<Day_TimeDto> FetchForTime(int Time_id)
+        public List<Day_Meal_TimeDto> FetchForTime(int Time_id)
         {
             var result = from r in db.Day_Time
                          where r.Time_id == Time_id
-                         select new Day_TimeDto
+                         select new Day_Meal_TimeDto
                          {
                              Time_id = r.Time_id,
                              Day_id = r.Day_id,
@@ -61,11 +61,11 @@ namespace Rule.DalEfCore
             return result.ToList();
         }
 
-        public List<Day_TimeDto> FetchForDay(int Day_id)
+        public List<Day_Meal_TimeDto> FetchForDay(int Day_id)
         {
             var result = from r in db.Day_Time
                          where r.Day_id == Day_id
-                         select new Day_TimeDto
+                         select new Day_Meal_TimeDto
                          {
                              Time_id = r.Time_id,
                              Day_id = r.Day_id,
@@ -79,11 +79,11 @@ namespace Rule.DalEfCore
             return result.ToList();
         }
 
-        public List<Day_TimeDto> FetchForDayTime(int Day_id, int Time_id)
+        public List<Day_Meal_TimeDto> FetchForDayTime(int Day_id, int Time_id)
         {
             var result = from r in db.Day_Time
                          where r.Day_id == Day_id && r.Time_id == Time_id
-                         select new Day_TimeDto
+                         select new Day_Meal_TimeDto
                          {
                              Time_id = r.Time_id,
                              Day_id = r.Day_id,
@@ -97,11 +97,11 @@ namespace Rule.DalEfCore
             return result.ToList();
         }
 
-        public Day_TimeDto Fetch(int Day_id, int Time_id)
+        public Day_Meal_TimeDto Fetch(int Day_id, int Time_id)
         {
             var result = (from r in db.Day_Time
                           where r.Day_id == Day_id && r.Time_id == Time_id
-                          select new Day_TimeDto
+                          select new Day_Meal_TimeDto
                           {
                               Time_id = r.Time_id,
                               Day_id = r.Day_id,
@@ -123,7 +123,7 @@ namespace Rule.DalEfCore
             return result;
         }
 
-        public void Insert(Day_TimeDto item)
+        public void Insert(Day_Meal_TimeDto item)
         {
             var newItem = new Day_Time
             {
@@ -140,7 +140,7 @@ namespace Rule.DalEfCore
             //item.LastChanged = newItem.LastChanged;
         }
 
-        public void Update(Day_TimeDto item)
+        public void Update(Day_Meal_TimeDto item)
         {
             var data = (from r in db.Day_Time
                         where r.Time_id == item.Time_id && r.Day_id == item.Day_id

@@ -46,16 +46,17 @@ namespace Rule.DalEfCore.Configuration
             services.AddTransient<IDay_TimeDal, Day_TimeDal>();
             services.AddTransient<IMealsDal, MealsDal>();
             services.AddTransient<IMeal_FoodItemsDal, Meal_FoodItemsDal>();
-            services.AddTransient<INutrition_FactsDal, Nutrition_FactsDal>();
+            //services.AddTransient<INutrition_FactsDal, Nutrition_FactsDal>();
             services.AddTransient<IPatient_Diet_PlanDal, Patient_Diet_PlanDal>();
             services.AddTransient<IPatient_Diet_Plan_MealsDal, Patient_Diet_Plan_MealsDal>();
             services.AddTransient<IPatient_Diet_Plan_NotesDal, Patient_Diet_Plan_NotesDal>();
             services.AddTransient<ISeverityDal, SeverityDal>();
             services.AddTransient<IUnitsDal, UnitsDal>();
+            services.AddTransient<IDiet_Plan_TimingDal, Diet_Plan_TimingDal>();
 
 
 
-         
+
 
         }
     }

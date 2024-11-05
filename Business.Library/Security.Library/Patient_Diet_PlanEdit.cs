@@ -388,7 +388,7 @@ RegisterProperty<Patient_Diet_PlanMeals>(nameof(Patient_Diet_Plan_Meals));
                         Created_dt = data.Created_dt;
                         Updated_by = data.Updated_by;
                         Updated_dt = data.Updated_dt;
-                        Patient_Diet_Plan_Meals = childdatapatient.FetchChild(id);
+                        //Patient_Diet_Plan_Meals = childdatapatient.FetchChild(id);
 
                     }
                 }

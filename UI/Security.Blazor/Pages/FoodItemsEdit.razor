@@ -1,0 +1,420 @@
+﻿@page "/FoodItemEdit"
+@page "/FoodItemEdit/{Id:int}"
+@using  Csla.Blazor
+@using  Csla.Rules
+@inject Csla.Blazor.ViewModel<Food_ItemEdit> vm
+@inject Csla.IDataPortal<Food_ItemEdit> Food_ItemEditPortal
+
+@inject Csla.Blazor.ViewModel<UnitsList> vmUnit
+@inject Csla.IDataPortal<UnitsList> UnitListPortal
+
+@inject Csla.Blazor.ViewModel<UnitsEdit> vmUnitEdit
+@inject Csla.IDataPortal<UnitsEdit> UnitEditPortal
+
+@inject Csla.Blazor.ViewModel<RuleActions_CategoryList> vmCategory
+@inject Csla.IDataPortal<RuleActions_CategoryList> RuleActionCategoryListPortal
+
+@inject NavigationManager NavigationManager
+@inject IHttpContextAccessor httpContextAccessor
+
+
+<div class="container-fluid bg-gray">
+    <div class="row">
+        <div class="col-lg-12 m-auto">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <ul class="nav nav-tabs nav-tabsTab mt-3" id="myTab" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link nav-linkTab @(viewTab == SubViewDietPlan.Basic ? "active-tabTab" : "")" data-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Basic)">Basic</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-linkTab @(viewTab == SubViewDietPlan.Config ? "active-tabTab" : "")" data-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Config)">Config</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-linkTab @(viewTab == SubViewDietPlan.Setup ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Setup)">Setup</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<span class="text-danger">@vm.ViewModelErrorText</span>
+
+
+<div class="container-fluid status-bar mt-2">
+    <div class="top-bar d-flex justify-content-between align-items-center">
+        <h4 class="topbar-title">
+
+            Food Item
+        </h4>
+
+        <a href="/FoodItems" style="text-decoration: none; margin-left: 10px;">
+                    <button class="btn filterbtn btn-sm" style="border-radius:8px" data-toggle="tooltip" data-placement="top"
+                    title="View Food_Item List">
+                        <i class="fa fa-list"> </i> Back to List
+                    </button>
+                </a>
+   
+    </div>
+
+    @if (hasError)
+    {
+        <Alerts message=@errorMessage type=@errorType />
+    }
+</div>
+<!-- navbar end -->
+
+       
+@if (vm.Model == null)
+{
+    <Loading />
+}
+else
+{
+
+    <div class="container-fluid main-content bg-gray mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 m-auto">
+                    <div class="card border-0">
+                        <div class="card-body border-0" >
+                            <div class="d-flex justify-content-center align-items-center mb-3">
+                                @if (Id != 0)
+                                {
+                                    <a @onclick="(() => detectFormTabClick(SubViewFoodItemForm.Information))">
+                                        @if (viewModeForm == SubViewFoodItemForm.Information)
+                                        {
+                                            <i class="fa-regular fa-circle-dot me-md-2 text-color-primary"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-regular fa-circle me-md-2 text-color-primary"></i>
+                                        }
+                                        <span class="login-lead text-color-primary">Information</span>
+                                    </a>
+                                    <hr class="mx-sm-2" width="100px" />
+                                    <a @onclick="(() => detectFormTabClick(SubViewFoodItemForm.Nutrations))">
+                                        @if (viewModeForm == SubViewFoodItemForm.Nutrations)
+                                        {
+                                            <i class="fa-regular fa-circle-dot me-md-2 text-color-primary"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-regular fa-circle me-md-2 text-color-primary"></i>
+                                        }
+                                        <span class="login-lead text-color-primary">Nutrition</span>
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a @onclick="(() => detectFormTabClick(SubViewFoodItemForm.Information))">
+                                        @if (viewModeForm == SubViewFoodItemForm.Information)
+                                        {
+                                            <i class="fa-regular fa-circle-dot me-md-2 text-color-primary"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-regular fa-circle me-md-2 text-color-primary"></i>
+                                        }
+                                        <span class="login-lead text-color-primary">Information</span>
+                                    </a>
+                                    @if(vm.Model.Id != 0)
+                                    {
+                                        <hr class="mx-sm-2" width="100px" />
+                                        <a @onclick="(() => detectFormTabClick(SubViewFoodItemForm.Nutrations))">
+                                            @if (viewModeForm == SubViewFoodItemForm.Nutrations)
+                                            {
+                                                <i class="fa-regular fa-circle-dot me-md-2 text-color-primary"></i>
+                                            }
+                                            else
+                                            {
+                                                <i class="fa-regular fa-circle me-md-2 text-color-primary"></i>
+                                            }
+                                            <span class="login-lead text-color-primary">Nutrition</span>
+                                        </a>
+                                    }
+                                }
+                            </div>
+
+                            <div class="row" style="max-height: 61svh;overflow-y: scroll; overflow-x:hidden;">
+                                @if (viewModeForm == SubViewFoodItemForm.Information)
+                                {
+                                <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Name)" />
+                                <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Description)" />
+                                <NumberInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Standard_Quantity)" />
+                                <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Standard_Unit_Id)">
+                                    @foreach (var unit in vmUnit.Model)
+                                    {
+                                            <option value="@unit.Id" selected="@(unit.Id == vm.Model.Standard_Unit_Id)">@unit.Name</option>
+                                    }
+                                </SelectIntWithLabel>
+                                <NumberInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.User_Friendly_Quantity)" />
+                                <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.User_Friendly_Unit)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Standard_Unit_Id)">
+                                        @foreach (var category in vmCategory.Model)
+                                        {
+                                            <option value="@category.Id" selected="@(category.Id == vm.Model.Category_Id)">@category.Description</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                 @if (vm.Model.Active)
+                                {
+                                    <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Active)" Checked="checked" />
+                                }
+                                else
+                                {
+                                    <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Active)" />
+                                }
+                            <br>
+                            <div>
+                            @if (Id == 0)
+                            {
+                                <button type="submit" class="btn btn-radius-2 btn-primary float-end" @onclick="SubmitForm" disabled="@(!vm.Model.IsSavable)">@saveButtonTitle & Next</button>
+                            }
+                            else
+                            {
+                                <button type="submit" class="btn btn-radius-2 btn-primary float-end" @onclick="SubmitForm">@saveButtonTitle & Next</button>
+                            }
+                            </div>
+                            }
+                                @if (viewModeForm == SubViewFoodItemForm.Nutrations)
+                                {
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Calories)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Calories_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Calcium)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Calcium_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Iron)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Iron_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Carbs)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Carb_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Cholesterol)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Cholesterol_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Dietary_Fiber)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Dietary_Fiber_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Saturated_Fat)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Saturated_Fat_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Polyunsaturated_Fat)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Polyunsaturated_Fat_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Monounsaturated_Fat)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Monounsaturated_Fat_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Trans_Fat)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Trans_Fat_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Potassium)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Potassium_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Protein)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Protein_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Sugars)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Sugars_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Sodium)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Sodium_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.VitaminA)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.VitaminA_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel>
+                                    <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.VitaminC)" />
+                                    <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.VitaminC_Unit_Id)">
+                                        @foreach (var module in vmUnit.Model)
+                                        {
+                                            <option value="@module.Id">@module.Name</option>
+                                        }
+                                    </SelectIntWithLabel> 
+                                    <div>
+                                        <button type="submit" class="btn btn-radius-2 btn-primary float-end" @onclick="SubmitForm">@saveButtonTitle</button>
+                                </div>
+                                    }
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+}
+
+@code {
+    [Parameter]
+
+    public int Id { get; set; }
+
+    private string saveButtonTitle = "Insert";
+    private bool hasError = false;
+    private string errorType = "warning";
+    private string errorMessage = "";
+    private SubViewDietPlan viewTab = SubViewDietPlan.Basic;
+
+    private async Task detectTabClick(SubViewDietPlan tabs)
+    {
+
+        httpContextAccessor.HttpContext.Session.SetString("DietPlanTabs", tabs.ToString());
+        viewTab = tabs;
+        NavigationManager.NavigateTo("/DietPlan");
+
+    }
+    private SubViewFoodItemForm viewModeForm = SubViewFoodItemForm.Information;
+
+    private async Task detectFormTabClick(SubViewFoodItemForm tabs)
+    {
+
+        // httpContextAccessor.HttpContext.Session.SetString("DietPlan", tabs.ToString());
+        viewModeForm = tabs;
+        // NavigationManager.NavigateTo("/DietPlan");
+        await OnParametersSetAsync();
+
+    }
+    protected override void OnInitialized()
+    {
+        // vm.Saved += () => NavigationManager.NavigateTo("/DietPlan");
+        vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+
+        try
+        {
+            await vmCategory.RefreshAsync(() => RuleActionCategoryListPortal.FetchAsync(false, "DietPlan"));
+            await vmUnit.RefreshAsync(() => UnitListPortal.FetchAsync());
+            if (Id == 0)
+            {
+                await vm.RefreshAsync(() => Food_ItemEditPortal.CreateAsync());
+                saveButtonTitle = "Insert";
+            }
+            else
+            {
+                await vm.RefreshAsync(() => Food_ItemEditPortal.FetchAsync(Id));
+                saveButtonTitle = "Update";
+            }
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+    }
+
+
+    private async Task SubmitForm()
+    {
+        try
+        {
+            if(vm.Model.Standard_Unit_Id != null)
+            {
+                await vmUnitEdit.RefreshAsync(() => UnitEditPortal.FetchAsync(vm.Model.Standard_Unit_Id));
+                vm.Model.Standard_Unit = vmUnitEdit.Model.Name;
+            }
+
+            await vm.SaveAsync();
+
+            if(viewModeForm == SubViewFoodItemForm.Nutrations)
+            {
+                NavigationManager.NavigateTo("/FoodItems");
+            }
+            else if (viewModeForm == SubViewFoodItemForm.Information)
+            {
+                viewModeForm = SubViewFoodItemForm.Nutrations;
+                
+            }
+             await vm.RefreshAsync(() => Food_ItemEditPortal.FetchAsync(vm.Model.Id));
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+    }
+
+
+}
