@@ -78,7 +78,7 @@ RegisterProperty<string?>(nameof(Standard_Unit));
 
         public static readonly PropertyInfo<int?> Standard_Unit_IdProperty =
 RegisterProperty<int?>(nameof(Standard_Unit_Id));
-        [Display(Name = "Standard Unit Id")]
+        [Display(Name = "Standard Unit")]
         public int? Standard_Unit_Id
         {
             get { return GetProperty(Standard_Unit_IdProperty); }
@@ -87,7 +87,7 @@ RegisterProperty<int?>(nameof(Standard_Unit_Id));
 
         public static readonly PropertyInfo<int?> Category_IdProperty =
 RegisterProperty<int?>(nameof(Category_Id));
-        [Display(Name = "Category Id")]
+        [Display(Name = "Category")]
         public int? Category_Id
         {
             get { return GetProperty(Category_IdProperty); }

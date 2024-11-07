@@ -8,6 +8,9 @@
 @inject Csla.Blazor.ViewModel<UnitsList> vmUnit
 @inject Csla.IDataPortal<UnitsList> UnitListPortal
 
+@inject Csla.Blazor.ViewModel<TimeList> vmTime
+@inject Csla.IDataPortal<TimeList> TimeListPortal
+
 @inject Csla.Blazor.ViewModel<UnitsEdit> vmUnitEdit
 @inject Csla.IDataPortal<UnitsEdit> UnitEditPortal
 
@@ -99,7 +102,7 @@ else
                                     {
                                         <i class="fa-regular fa-circle me-md-2 text-color-primary"></i>
                                     }
-                                    <span class="login-lead text-color-primary">Nutrition</span>
+                                    <span class="login-lead text-color-primary">Meal FoodItems</span>
                                 </a>
                             }
                             else
@@ -123,6 +126,12 @@ else
                             <div class="row" >
                                 <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Name)" />
                                 <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Description)" />
+                                <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select Time ~" Property="vm.GetPropertyInfo(() => vm.Model.Meal_Time_Id)">
+                                        @foreach (var time in vmTime.Model)
+                                        {
+                                            <option value="@time.Id" selected="@(time.Id == vm.Model.Meal_Time_Id)">@time.Name</option>
+                                        }
+                                </SelectIntWithLabel>
                                 @if (vm.Model.Active)
                                 {
                                     <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Active)" Checked="checked" />
@@ -200,6 +209,7 @@ else
         {
 
             await vmUnit.RefreshAsync(() => UnitListPortal.FetchAsync());
+            await vmTime.RefreshAsync(() => TimeListPortal.FetchAsync());
             if (Id == 0)
             {
                 await vm.RefreshAsync(() => MealsEditPortal.CreateAsync());

@@ -517,7 +517,7 @@ namespace Rule.DalEfCore.Configuration
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }
         public DateTime? Updated_dt { get; set; }
-        public int Show_In_Menu { get; set; }
+        public bool Show_In_Menu { get; set; }
     }
 
     public class Rule_Alert

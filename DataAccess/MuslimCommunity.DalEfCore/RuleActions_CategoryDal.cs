@@ -66,7 +66,7 @@ namespace Rule.DalEfCore
         public List<RuleActions_CategoryDto> FetchForMenu()
         {
             var result = from r in db.RuleActions_Category
-                         where r.Show_In_Menu == 1
+                         where r.Show_In_Menu == true
                          select new RuleActions_CategoryDto
                          {
                              Id = r.Id,
@@ -86,7 +86,7 @@ namespace Rule.DalEfCore
         public List<RuleActions_CategoryDto> FetchForType(string type)
         {
             var result = from r in db.RuleActions_Category
-                         where r.Type == type && r.Show_In_Menu == 1
+                         where r.Type == type && r.Show_In_Menu == true
                          select new RuleActions_CategoryDto
                          {
                              Id = r.Id,

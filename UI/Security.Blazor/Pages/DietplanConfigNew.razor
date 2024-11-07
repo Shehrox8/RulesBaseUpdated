@@ -1314,9 +1314,9 @@ else
     }
     private async Task CloseAndAssignMealsDialog()
     {
-        vmDietPlanMeals.SaveAsync();
-        await OnParametersSetAsync();
-        // await vmDietPlanTimingList.RefreshAsync(() => DietPlanTimingListPortal.FetchAsync(DietplanId));
+        await vmDietPlanMeals.SaveAsync();
+        await vmDietPlanTimingList.RefreshAsync(() => DietPlanTimingListPortal.FetchAsync(DietplanId));
+        await vmDietPlanListMeals.RefreshAsync(() => DietPlanMealsListPortal.FetchAsync(DietplanId, 0, 0, 0));
         this.IsVisibleAssignMealsModal = false;
         StateHasChanged();
     }
@@ -1397,7 +1397,7 @@ else
             {
                 
                 var result = await vmDietPlanTiming.RefreshAsync(() => DietPlanTimingEditPortal.FetchAsync(DietplanId, timing));
-                if(result == null)
+                if(result.Id == 0)
                 {
 
              
@@ -1412,6 +1412,8 @@ else
             }
 
         }
+        await vmDietPlanTimingList.RefreshAsync(() => DietPlanTimingListPortal.FetchAsync(DietplanId));
+        await vmDietPlanListMeals.RefreshAsync(() => DietPlanMealsListPortal.FetchAsync(DietplanId, 0, 0, 0));
         detectTabClick(SubViewDietPlanConfig.Meals);
     }
 }

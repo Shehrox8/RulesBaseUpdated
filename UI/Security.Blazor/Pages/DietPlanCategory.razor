@@ -76,7 +76,7 @@ else
 
         <div class="row">
 
-            <div class="col-lg-12">
+            <div class="col-lg-12 mt-4">
 
                 <div id="my-tab-content" class="tab-content">
 
@@ -100,7 +100,7 @@ else
                                                     if (data != null)
                                                     {
                                                         <div>
-                                                            @if (data.Show_In_Menu == 1)
+                                                            @if (data.Show_In_Menu)
                                                             {
                                                                 <label class="badge" style="font-size: 1em; background-color: #22BB33"> Active </label>
                                                             }
@@ -114,8 +114,6 @@ else
                                                 }
                                             </Template>
                                          </GridColumn>
-                                        <GridColumn Field=@nameof(RuleActions_CategoryInfo.Parent_Cat) HeaderText="Parent ID" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
-                                       
                                         <GridColumn HeaderText="Action" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
                                             <Template Context="fee">
                                                 @{

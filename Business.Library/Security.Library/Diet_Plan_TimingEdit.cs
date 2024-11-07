@@ -308,15 +308,18 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             try
             {
                 var data = dal.FetchForDietPlanTime(p_Diet_Id, p_Time_Id);
-                using (BypassPropertyChecks)
+                if(data != null)
                 {
-                    Id = data.Id;
-                    Diet_Plan_Id = data.Diet_Plan_Id;
-                    Timing_Id = data.Timing_Id;
-                    Created_by = data.Created_by;
-                    Created_dt = data.Created_dt;
-                    Updated_by = data.Updated_by;
-                    Updated_dt = data.Updated_dt;
+                    using (BypassPropertyChecks)
+                    {
+                        Id = data.Id;
+                        Diet_Plan_Id = data.Diet_Plan_Id;
+                        Timing_Id = data.Timing_Id;
+                        Created_by = data.Created_by;
+                        Created_dt = data.Created_dt;
+                        Updated_by = data.Updated_by;
+                        Updated_dt = data.Updated_dt;
+                    }
                 }
             }
             catch (Exception ex)

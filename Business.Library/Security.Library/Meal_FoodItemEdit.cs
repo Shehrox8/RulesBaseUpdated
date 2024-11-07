@@ -39,7 +39,7 @@ namespace Rule.Library
 
         public static readonly PropertyInfo<int> Meal_idProperty =
 RegisterProperty<int>(nameof(Meal_id));
-        [Display(Name = "Meal_id")]
+        [Display(Name = "Meal")]
         public int Meal_id
         {
             get { return GetProperty(Meal_idProperty); }
@@ -48,7 +48,7 @@ RegisterProperty<int>(nameof(Meal_id));
 
         public static readonly PropertyInfo<int> FoodItem_idProperty =
 RegisterProperty<int>(nameof(FoodItem_id));
-        [Display(Name = "FoodItem id")]
+        [Display(Name = "FoodItem")]
         public int FoodItem_id
         {
             get { return GetProperty(FoodItem_idProperty); }
@@ -74,7 +74,7 @@ RegisterProperty<string?>(nameof(Serving_Unit));
         }
         public static readonly PropertyInfo<int?> Serving_Unit_IdProperty =
 RegisterProperty<int?>(nameof(Serving_Unit_Id));
-        [Display(Name = "Serving Unit Id")]
+        [Display(Name = "Serving Unit")]
         public int? Serving_Unit_Id
         {
             get { return GetProperty(Serving_Unit_IdProperty); }
@@ -82,7 +82,7 @@ RegisterProperty<int?>(nameof(Serving_Unit_Id));
         }
         public static readonly PropertyInfo<int> Sequence_noProperty =
 RegisterProperty<int>(nameof(Sequence_no));
-        [Display(Name = "Sequence no")]
+        [Display(Name = "Seq No")]
         public int Sequence_no
         {
             get { return GetProperty(Sequence_noProperty); }
@@ -137,7 +137,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
         public static readonly PropertyInfo<int?> Carb_Unit_IdProperty =
             RegisterProperty<int?>(nameof(Carb_Unit_Id));
-        [Display(Name = "Carb Unit Id")]
+        [Display(Name = "Carb Unit")]
         public int? Carb_Unit_Id
         {
             get { return GetProperty(Carb_Unit_IdProperty); }
@@ -155,7 +155,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
         public static readonly PropertyInfo<int?> Calcium_Unit_IdProperty =
             RegisterProperty<int?>(nameof(Calcium_Unit_Id));
-        [Display(Name = "Calcium Unit Id")]
+        [Display(Name = "Calcium Unit")]
         public int? Calcium_Unit_Id
         {
             get { return GetProperty(Calcium_Unit_IdProperty); }
@@ -173,7 +173,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
         public static readonly PropertyInfo<int?> Cholesterol_Unit_IdProperty =
             RegisterProperty<int?>(nameof(Cholesterol_Unit_Id));
-        [Display(Name = "Cholesterol Unit Id")]
+        [Display(Name = "Cholesterol Unit")]
         public int? Cholesterol_Unit_Id
         {
             get { return GetProperty(Cholesterol_Unit_IdProperty); }
@@ -191,7 +191,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
         public static readonly PropertyInfo<int?> Dietary_Fiber_Unit_IdProperty =
             RegisterProperty<int?>(nameof(Dietary_Fiber_Unit_Id));
-        [Display(Name = "Dietary Fiber Unit Id")]
+        [Display(Name = "Dietary Fiber Unit")]
         public int? Dietary_Fiber_Unit_Id
         {
             get { return GetProperty(Dietary_Fiber_Unit_IdProperty); }
@@ -209,7 +209,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
         public static readonly PropertyInfo<int?> Saturated_Fat_Unit_IdProperty =
             RegisterProperty<int?>(nameof(Saturated_Fat_Unit_Id));
-        [Display(Name = "Saturated Fat Unit Id")]
+        [Display(Name = "Saturated Fat Unit")]
         public int? Saturated_Fat_Unit_Id
         {
             get { return GetProperty(Saturated_Fat_Unit_IdProperty); }
@@ -227,7 +227,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
         public static readonly PropertyInfo<int?> Polyunsaturated_Fat_Unit_IdProperty =
             RegisterProperty<int?>(nameof(Polyunsaturated_Fat_Unit_Id));
-        [Display(Name = "Polyunsaturated Fat Unit Id")]
+        [Display(Name = "Polyunsaturated Fat Unit")]
         public int? Polyunsaturated_Fat_Unit_Id
         {
             get { return GetProperty(Polyunsaturated_Fat_Unit_IdProperty); }
@@ -245,7 +245,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
         public static readonly PropertyInfo<int?> Monounsaturated_Fat_Unit_IdProperty =
             RegisterProperty<int?>(nameof(Monounsaturated_Fat_Unit_Id));
-        [Display(Name = "Monounsaturated Fat Unit Id")]
+        [Display(Name = "Monounsaturated Fat Unit")]
         public int? Monounsaturated_Fat_Unit_Id
         {
             get { return GetProperty(Monounsaturated_Fat_Unit_IdProperty); }
@@ -263,7 +263,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
         public static readonly PropertyInfo<int?> Trans_Fat_Unit_IdProperty =
             RegisterProperty<int?>(nameof(Trans_Fat_Unit_Id));
-        [Display(Name = "Trans Fat Unit Id")]
+        [Display(Name = "Trans Fat Unit")]
         public int? Trans_Fat_Unit_Id
         {
             get { return GetProperty(Trans_Fat_Unit_IdProperty); }
@@ -281,7 +281,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
         public static readonly PropertyInfo<int?> Total_Fat_Unit_IdProperty =
             RegisterProperty<int?>(nameof(Total_Fat_Unit_Id));
-        [Display(Name = "Total Fat Unit Id")]
+        [Display(Name = "Total Fat Unit")]
         public int? Total_Fat_Unit_Id
         {
             get { return GetProperty(Total_Fat_Unit_IdProperty); }
@@ -299,7 +299,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
         public static readonly PropertyInfo<int?> Iron_Unit_IdProperty =
             RegisterProperty<int?>(nameof(Iron_Unit_Id));
-        [Display(Name = "Iron Unit Id")]
+        [Display(Name = "Iron Unit")]
         public int? Iron_Unit_Id
         {
             get { return GetProperty(Iron_Unit_IdProperty); }
@@ -317,7 +317,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
         public static readonly PropertyInfo<int?> Potassium_Unit_IdProperty =
             RegisterProperty<int?>(nameof(Potassium_Unit_Id));
-        [Display(Name = "Potassium Unit Id")]
+        [Display(Name = "Potassium Unit")]
         public int? Potassium_Unit_Id
         {
             get { return GetProperty(Potassium_Unit_IdProperty); }
@@ -335,7 +335,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
         public static readonly PropertyInfo<int?> Protein_Unit_IdProperty =
             RegisterProperty<int?>(nameof(Protein_Unit_Id));
-        [Display(Name = "Protein Unit Id")]
+        [Display(Name = "Protein Unit")]
         public int? Protein_Unit_Id
         {
             get { return GetProperty(Protein_Unit_IdProperty); }
@@ -353,7 +353,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
         public static readonly PropertyInfo<int?> Sugars_Unit_IdProperty =
             RegisterProperty<int?>(nameof(Sugars_Unit_Id));
-        [Display(Name = "Sugars Unit Id")]
+        [Display(Name = "Sugars Unit")]
         public int? Sugars_Unit_Id
         {
             get { return GetProperty(Sugars_Unit_IdProperty); }
@@ -371,7 +371,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
         public static readonly PropertyInfo<int?> Sodium_Unit_IdProperty =
             RegisterProperty<int?>(nameof(Sodium_Unit_Id));
-        [Display(Name = "Sodium Unit Id")]
+        [Display(Name = "Sodium Unit")]
         public int? Sodium_Unit_Id
         {
             get { return GetProperty(Sodium_Unit_IdProperty); }
@@ -388,7 +388,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
         public static readonly PropertyInfo<int?> Calories_Unit_IdProperty =
             RegisterProperty<int?>(nameof(Calories_Unit_Id));
-        [Display(Name = "Calories Unit Id")]
+        [Display(Name = "Calories Unit")]
         public int? Calories_Unit_Id
         {
             get { return GetProperty(Calories_Unit_IdProperty); }
@@ -406,7 +406,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
         public static readonly PropertyInfo<int?> VitaminA_Unit_IdProperty =
             RegisterProperty<int?>(nameof(VitaminA_Unit_Id));
-        [Display(Name = "Vitamin A Unit Id")]
+        [Display(Name = "Vitamin A Unit")]
         public int? VitaminA_Unit_Id
         {
             get { return GetProperty(VitaminA_Unit_IdProperty); }
@@ -424,7 +424,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
 
         public static readonly PropertyInfo<int?> VitaminC_Unit_IdProperty =
             RegisterProperty<int?>(nameof(VitaminC_Unit_Id));
-        [Display(Name = "Vitamin C Unit Id")]
+        [Display(Name = "Vitamin C Unit")]
         public int? VitaminC_Unit_Id
         {
             get { return GetProperty(VitaminC_Unit_IdProperty); }

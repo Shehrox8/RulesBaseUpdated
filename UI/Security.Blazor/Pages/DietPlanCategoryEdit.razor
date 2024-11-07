@@ -76,7 +76,7 @@ else
 
                                 <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Code)" />
                                 <TextAreaRowWithLabelA Col_Nos="mb-2" ShowCount=true Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Description)" />
-                                @if (vm.Model.Show_In_Menu == 1)
+                                @if (vm.Model.Show_In_Menu)
                                 {
                                     <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Show_In_Menu)" Checked="checked" />
                                 }

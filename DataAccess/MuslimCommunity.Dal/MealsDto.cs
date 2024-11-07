@@ -10,6 +10,7 @@ namespace Rule.Dal
 
         public int Id { get; set; }
         public int? Meal_Time_Id { get; set; }
+        public string? Meal_Time { get; set; }
         public string? Name { get; set; }
         public string? Description { get; set; }
         //public double? Calories { get; set; }

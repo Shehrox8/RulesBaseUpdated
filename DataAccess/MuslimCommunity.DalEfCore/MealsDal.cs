@@ -27,6 +27,7 @@ namespace Rule.DalEfCore
         public List<MealsDto> Fetch()
         {
             var result = from r in db.Meals
+                         join t in db.Meal_Time on r.Meal_Time_Id equals t.Id
                         where r.Active == true
                          select new MealsDto
                          {
@@ -35,6 +36,7 @@ namespace Rule.DalEfCore
                              Description = r.Description,
                              //Calories = r.Calories,
                              Meal_Time_Id = r.Meal_Time_Id,
+                             Meal_Time = t.Name,
                              Active = r.Active,
                              Deleted = r.Deleted,
                              Created_by = r.Created_by,
@@ -87,6 +89,7 @@ namespace Rule.DalEfCore
         public MealsDto Fetch(int id)
         {
             var result = (from r in db.Meals
+                          join t in db.Meal_Time on r.Meal_Time_Id equals t.Id
                           where r.Id == id
                           select new MealsDto
                           {
@@ -95,6 +98,7 @@ namespace Rule.DalEfCore
                               Description = r.Description,
                               //Calories = r.Calories,
                               Meal_Time_Id = r.Meal_Time_Id,
+                              Meal_Time = t.Name,
                               Active = r.Active,
                               Deleted = r.Deleted,
                               Created_by = r.Created_by,
@@ -149,6 +153,7 @@ namespace Rule.DalEfCore
         public List<MealsDto> FetchForName(string Name)
         {
             var result = from r in db.Meals
+                         join t in db.Meal_Time on r.Meal_Time_Id equals t.Id
                          where r.Name.Contains(Name)
                          select new MealsDto
                          {
@@ -157,6 +162,7 @@ namespace Rule.DalEfCore
                              Description = r.Description,
                              //Calories = r.Calories,
                              Meal_Time_Id = r.Meal_Time_Id,
+                             Meal_Time = t.Name,
                              Active = r.Active,
                              Deleted = r.Deleted,
                              Created_by = r.Created_by,
@@ -209,6 +215,7 @@ namespace Rule.DalEfCore
         public List<MealsDto> FetchForTimeId(int TimeId)
         {
             var result = from r in db.Meals
+                         join t in db.Meal_Time on r.Meal_Time_Id equals t.Id
                          where r.Meal_Time_Id == TimeId
                          select new MealsDto
                          {
@@ -217,6 +224,7 @@ namespace Rule.DalEfCore
                              Description = r.Description,
                              //Calories = r.Calories,
                              Meal_Time_Id = r.Meal_Time_Id,
+                             Meal_Time = t.Name,
                              Active = r.Active,
                              Deleted = r.Deleted,
                              Created_by = r.Created_by,

@@ -15,6 +15,9 @@
 @inject Csla.Blazor.ViewModel<Meal_FoodItemsList> vmRuleFood_ItemList
 @inject Csla.IDataPortal<Meal_FoodItemsList> ruleFood_ItemListPortal
 
+@inject Csla.Blazor.ViewModel<RuleActions_CategoryList> vmCategoryList
+@inject Csla.IDataPortal<RuleActions_CategoryList> categoryListPortal
+
 
 @if (vmFood_ItemList.Model != null)
 {
@@ -22,22 +25,23 @@
     <div class="d-flex flex-column">
                      <div class="expanded-content mt-2">
                         <div class="d-flex align-items-end">
-                     @*       <div class="col mb-3 ">
+                           <div class="col mb-3 ">
                                 <label class="form-label profile-img-title mb-2">
                                     Category
                                 </label>
-                                <select class="form-select" Placeholder="~ Select ~" @onchange="categorySelected">
-                                    @if (vmFood_ItemCatList.Model != null)
-                                    {
+                                    <select class="form-select" Placeholder="~ Select ~" @onchange="CategorySelection">
                                         <option value="" selected>~ Select ~</option>
-                                        @foreach (var cat in vmFood_ItemCatList.Model)
+                                        <option value="All">All</option>
+                                    @if (vmCategoryList.Model != null)
+                                    {
+                                        @foreach (var cat in vmCategoryList.Model)
                                         {
 
                                             <option value="@cat.Id">@cat.Description</option>
                                         }
                                     }
                                 </select>
-                            </div> *@
+                            </div> 
                             <SelectIntWithLabel Alert="false" Col_Nos="col mb-3" Placeholder="~ Select ~" Property="vmRuleFood_ItemEdit.GetPropertyInfo(() => vmRuleFood_ItemEdit.Model.FoodItem_id)">
 
                                 @foreach (var cat in vmFood_ItemList.Model)
@@ -180,18 +184,26 @@
     protected override async Task OnParametersSetAsync()
     {
         await vmFood_ItemList.RefreshAsync(() => Food_ItemListPortal.FetchAsync());
+        await vmCategoryList.RefreshAsync(() => categoryListPortal.FetchAsync());
         await vmRuleFood_ItemEdit.RefreshAsync(() => ruleFood_ItemEditPortal.CreateAsync());
         await vmFood_ItemList.RefreshAsync(() => Food_ItemListPortal.FetchAsync());
         await vmRuleFood_ItemList.RefreshAsync(() => ruleFood_ItemListPortal.FetchAsync(MealId,0));
     }
 
-    private async Task categorySelected(ChangeEventArgs e)
+    private async Task CategorySelection(ChangeEventArgs e)
     {
-        if (int.TryParse(e.Value?.ToString(), out int id))
+        var Category = e.Value.ToString();
+        if (Category == "All")
         {
-            await vmFood_ItemList.RefreshAsync(() => Food_ItemListPortal.FetchAsync(id, expandedItemname));
+            await vmFood_ItemList.RefreshAsync(() => Food_ItemListPortal.FetchAsync());
+        }
+        else
+        {
+            int categoryid = Convert.ToInt32(e.Value.ToString());
+            await vmFood_ItemList.RefreshAsync(() => Food_ItemListPortal.FetchAsync(null, categoryid));
         }
     }
+
     private void SelectForDelete(int p_Id, int a_Id)
     {
         itemRuleIdSelectedForDeletion = p_Id;

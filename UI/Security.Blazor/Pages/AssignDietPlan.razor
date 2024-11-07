@@ -64,17 +64,17 @@ else
                 </div>
             </div>
             <div class="row">
-                <div class="col">
-                    <div class="container-fluid">
+                <div class="col mt-1">
+                    <div>
                         @* <RuleFood_ItemList Rule_Name="@Rule_Name" Action_Taker_Name="@expandedItemname" Rule_Id="@Id" Action_Taker_Id="@expandedItemId" /> *@
                         <SfGrid DataSource="@vmPatienDietPlanList.Model" GridLines="GridLine.Default" AllowTextWrap="true" AllowPaging="true" RowHeight="50" AllowFiltering="true" AllowReordering="true" AllowSorting="true" AllowGrouping="false" AllowResizing="true">
                             <GridTextWrapSettings WrapMode="Syncfusion.Blazor.Grids.WrapMode.Both"></GridTextWrapSettings>
                             <GridPageSettings PageSize="30"></GridPageSettings>
                             <GridColumns>
-                            <GridColumn Field=@nameof(Patient_Diet_PlanInfo.Diet_Plan_id) HeaderText="Provider Id" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
-                            <GridColumn Field=@nameof(Patient_Diet_PlanInfo.Provider_id) HeaderText="Provider Id" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
-                                <GridColumn Field=@nameof(Patient_Diet_PlanInfo.Patient_id) HeaderText="Patient id" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
-                                <GridColumn Field=@nameof(Patient_Diet_PlanInfo.Start_Date) HeaderText="Serving Size" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
+                            <GridColumn Field=@nameof(Patient_Diet_PlanInfo.Diet_Plan_id) HeaderText="Diet Plan" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                            <GridColumn Field=@nameof(Patient_Diet_PlanInfo.Provider_id) HeaderText="Provider" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                                <GridColumn Field=@nameof(Patient_Diet_PlanInfo.Patient_id) HeaderText="Patient" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                            <GridColumn Field=@nameof(Patient_Diet_PlanInfo.Start_Date) HeaderText="Start Date" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
                                     <Template Context="fee">
                                         @{
                                             var data = fee as Patient_Diet_PlanInfo;
@@ -87,14 +87,14 @@ else
                                                     }
                                                     else
                                                     {
-                                                        <span>@data.Start_Date </span>
+                                                        <span>@data.Start_Date.Value.Date </span>
                                                     }
                                                 </div>
                                             }
                                         }
                                     </Template>
                                 </GridColumn>
-                                <GridColumn Field=@nameof(Patient_Diet_PlanInfo.End_Date) HeaderText="Serving Size" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
+                            <GridColumn Field=@nameof(Patient_Diet_PlanInfo.End_Date) HeaderText="End Date" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
                                     <Template Context="fee">
                                         @{
                                             var data = fee as Patient_Diet_PlanInfo;
@@ -107,7 +107,7 @@ else
                                                     }
                                                     else
                                                     {
-                                                        <span>@data.End_Date </span>
+                                                        <span>@data.End_Date.Value.Date </span>
                                                     }
                                                 </div>
                                             }

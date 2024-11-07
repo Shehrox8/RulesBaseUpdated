@@ -49,12 +49,10 @@ else
                 DietPlans
             </h4>
 
-            <a href="/DietPlanEdit" style="text-decoration: none; margin-left: 10px;">
                 <button class="btn filterbtn btn-sm" style="border-radius:8px" data-toggle="tooltip" data-placement="top"
-                        title="Add New Meal">
+                        title="Add New Meal" @onclick="() => detectTabClick(SubViewDietPlan.Config)">
                     <i class="fa fa-plus"> </i>  Add
                 </button>
-            </a>
 
 
         </div>
@@ -72,7 +70,7 @@ else
 
         <div class="row">
 
-            <div class="col-lg-12">
+            <div class="col-lg-12 mt-4">
 
                 <div id="my-tab-content" class="tab-content">
 

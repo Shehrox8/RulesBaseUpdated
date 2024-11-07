@@ -108,10 +108,10 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             get { return GetProperty(Updated_dtProperty); }
             set { SetProperty(Updated_dtProperty, value); }
         }
-        public static readonly PropertyInfo<int> Show_In_MenuProperty =
-RegisterProperty<int>(nameof(Show_In_Menu));
+        public static readonly PropertyInfo<bool> Show_In_MenuProperty =
+RegisterProperty<bool>(nameof(Show_In_Menu));
         [Display(Name = "Show In Menu")]
-        public int Show_In_Menu
+        public bool Show_In_Menu
         {
             get { return GetProperty(Show_In_MenuProperty); }
             set { SetProperty(Show_In_MenuProperty, value); }

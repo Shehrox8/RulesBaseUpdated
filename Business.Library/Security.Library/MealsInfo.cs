@@ -37,12 +37,22 @@ namespace Rule.Library
             private set { LoadProperty(Meal_Time_IdProperty, value); }
         }
 
-        public static readonly PropertyInfo<string?> DescriptionProperty = RegisterProperty<string?>(c => c.Description);
+        public static readonly PropertyInfo<string?> DescriptionProperty =
+        RegisterProperty<string?>(c => c.Description);
         [Display(Name = "Description")]
         public string? Description
         {
             get { return GetProperty(DescriptionProperty); }
             private set { LoadProperty(DescriptionProperty, value); }
+        }
+
+        public static readonly PropertyInfo<string?> TimeProperty =
+        RegisterProperty<string?>(c => c.Time);
+        [Display(Name = "Time")]
+        public string? Time
+        {
+            get { return GetProperty(TimeProperty); }
+            private set { LoadProperty(TimeProperty, value); }
         }
 
         public static readonly PropertyInfo<bool> ActiveProperty = RegisterProperty<bool>(c => c.Active);
@@ -137,6 +147,7 @@ RegisterProperty<List<Meal_FoodItemsDto>>(c => c.MealFoodItems);
             Active = item.Active;
             Meal_Time_Id = item.Meal_Time_Id;
             Deleted = item.Deleted;
+            Time = item.Meal_Time;
             Created_by = item.Created_by;
             Created_dt = item.Created_dt;
             Updated_by = item.Updated_by;
