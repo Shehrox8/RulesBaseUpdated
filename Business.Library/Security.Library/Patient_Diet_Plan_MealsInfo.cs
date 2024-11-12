@@ -136,6 +136,15 @@ RegisterProperty<int?>(nameof(Serving_Unit_Id));
             private set { LoadProperty(Meal_NameProperty, value); }
         }
 
+        public static readonly PropertyInfo<string?> Food_Item_NameProperty =
+RegisterProperty<string?>(c => c.Food_Item_Name);
+        [Display(Name = "FoodItem Name")]
+        public string? Food_Item_Name
+        {
+            get { return GetProperty(Food_Item_NameProperty); }
+            private set { LoadProperty(Food_Item_NameProperty, value); }
+        }
+
         public static readonly PropertyInfo<string?> Meal_DescriptionProperty =
  RegisterProperty<string?>(c => c.Meal_Description);
         [Display(Name = "Meal_Description")]
@@ -207,6 +216,7 @@ RegisterProperty<List<Meal_FoodItemsDto>>(c => c.Food_Item);
             Time_Id = item.Time_Id;
            Time_Name = item.Time_Name;
             //Food_Item = item.Food_Items;
+            Food_Item_Name = item.Food_Item_Name;
             Sequence_No = item.Sequence_No;
             Serving_Unit_Id = item.Serving_Unit_Id;
         }

@@ -1,0 +1,174 @@
+﻿@page "/AssignedDietPlan"
+@* @page "/DietPlanEdit/{Id:int}" *@
+@using Csla.Blazor
+@using Csla.Rules
+
+
+
+@inject Csla.Blazor.ViewModel<Patient_Diet_Plan_MealsEdit> vmPatienDietPlanEdit
+@inject Csla.IDataPortal<Patient_Diet_Plan_MealsEdit> PatienDietPlanEditPortal
+
+@inject Csla.Blazor.ViewModel<Patient_Diet_Plan_MealsList> vmPatienDietPlanList
+@inject Csla.IDataPortal<Patient_Diet_Plan_MealsList> PatienDietPlanListPortal
+
+@inject IPatient_Diet_PlanDal dal
+
+@inject NavigationManager NavigationManager
+@inject IHttpContextAccessor httpContextAccessor
+
+<span class="text-danger">@vmPatienDietPlanList.ViewModelErrorText</span>
+
+
+@if (hasError)
+{
+    <Alerts message=@errorMessage type=@errorType />
+}
+<!-- navbar end -->
+@if (vmPatienDietPlanList.Model == null)
+{
+    <Loading />
+}
+else
+{
+
+    <div class="container-fluid main-content bg-gray">
+
+        <div class="row">
+            <div class="col mt-1">
+                <div>
+                    @* <RuleFood_ItemList Rule_Name="@Rule_Name" Action_Taker_Name="@expandedItemname" Rule_Id="@Id" Action_Taker_Id="@expandedItemId" /> *@
+                    <SfGrid DataSource="@vmPatienDietPlanList.Model" GridLines="GridLine.Default" AllowTextWrap="true" AllowPaging="true" RowHeight="50" AllowFiltering="true" AllowReordering="true" AllowSorting="true" AllowGrouping="false" AllowResizing="true">
+                        <GridTextWrapSettings WrapMode="Syncfusion.Blazor.Grids.WrapMode.Both"></GridTextWrapSettings>
+                        <GridPageSettings PageSize="30"></GridPageSettings>
+                        <GridColumns>
+                            <GridColumn Field=@nameof(Patient_Diet_Plan_MealsInfo.Food_Item_Name) HeaderText="FoodItem" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                            <GridColumn Field=@nameof(Patient_Diet_Plan_MealsInfo.Meal_Name) HeaderText="Meal Name" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                            <GridColumn Field=@nameof(Patient_Diet_Plan_MealsInfo.Day_Name) HeaderText="Day Name" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                            <GridColumn Field=@nameof(Patient_Diet_Plan_MealsInfo.Time_Name) HeaderText="Time Name" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                            <GridColumn Field=@nameof(Patient_Diet_Plan_MealsInfo.Serving_Size) HeaderText="Serving Size" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
+                                <Template Context="fee">
+                                    @{
+                                        var data = fee as Patient_Diet_Plan_MealsInfo;
+                                        if (data != null)
+                                        {
+                                            <div>
+                                                @if (data.Id == SelectedActionIdForEdit && vmPatienDietPlanEdit.Model != null)
+                                                {
+                                                    <DoubleInputWithLabel Label="false" Col_Nos="col mb-2 mt-2" Alert="false" Property="vmPatienDietPlanEdit.GetPropertyInfo(()=> vmPatienDietPlanEdit.Model.Serving_Size)" />
+                                                }
+                                                else
+                                                {
+                                                    <span>@data.Serving_Size </span>
+                                                }
+                                            </div>
+                                        }
+                                    }
+                                </Template>
+                            </GridColumn>
+                            <GridColumn HeaderText="Action" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
+                                <Template Context="fee">
+                                    @{
+                                        var data = fee as Patient_Diet_Plan_MealsInfo;
+                                        if (data != null)
+                                        {
+                                            <div>
+
+                                                @if (data.Id == SelectedActionIdForEdit)
+                                                {
+                                                    <!-- Show Confirm and Cancel buttons only for the selected item -->
+                                                    <a href="javascript: void(0);" @onclick="() => UpdateForm()">
+                                                        <button class="btn btn-outline-warning btn-sm mr-1 action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Confirm Update">
+                                                            <i class="fa fa-check"></i>
+                                                        </button>
+                                                    </a>
+
+                                                    <a href="javascript: void(0);" @onclick="() => CancelEdit()">
+                                                        <button class="btn btn-outline-success btn-sm action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Cancel">
+                                                            <i class="fa fa-times"></i>
+                                                        </button>
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <button class="btn btn-outline-primary btn-sm action-btns me-2" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Edit" @onclick="() =>selectforEdit(data.Id)">
+                                                        <i class="fa fa-edit"></i>
+                                                    </button>
+
+                                                }
+                                            </div>
+                                        }
+                                    }
+                                </Template>
+                            </GridColumn>
+
+                        </GridColumns>
+                    </SfGrid>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private int PatienDietPlanId = 11;
+    private string saveButtonTitle = "Insert";
+    private bool hasError = false;
+    private string errorType = "warning";
+    private string errorMessage = "";
+    private int itemRuleIdSelectedForDeletion = 0;
+    private int SelectedActionId = 0;
+    private int SelectedActionIdForEdit = 0;
+
+
+    protected override void OnInitialized()
+    {
+        vmPatienDietPlanList.Saved += () => NavigationManager.NavigateTo("/DietPlan");
+        vmPatienDietPlanList.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+
+        try
+        {
+            await vmPatienDietPlanList.RefreshAsync(() => PatienDietPlanListPortal.FetchAsync(0,0,PatienDietPlanId,0,0));
+
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+    }
+
+
+    public async void selectforEdit(int Id)
+    {
+        await vmPatienDietPlanEdit.RefreshAsync(() => PatienDietPlanEditPortal.FetchAsync(Id));
+        SelectedActionIdForEdit = Id;
+        StateHasChanged();
+    }
+    private void CancelEdit()
+    {
+        SelectedActionIdForEdit = 0;
+    }
+
+    private async Task UpdateForm()
+    {
+        SelectedActionIdForEdit = 0;
+        await vmPatienDietPlanEdit.SaveAsync();
+        await OnParametersSetAsync();
+        StateHasChanged();
+    }
+
+
+
+}

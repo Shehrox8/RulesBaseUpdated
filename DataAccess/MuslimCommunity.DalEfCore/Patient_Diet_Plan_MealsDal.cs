@@ -166,6 +166,7 @@ namespace Rule.DalEfCore
                              Time_Id = r.Time_Id,
                              Time_Name = t.Name,
                              Sequence_No = r.Sequence_No,
+                             Food_Item_Name = f.Name,
                              Serving_Unit_Id = r.Serving_Unit_Id,
                          };
 

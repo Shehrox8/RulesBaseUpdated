@@ -47,6 +47,33 @@ else
                     </div>
                 </div>
                 <div class="col-4 col-md-4">
+                    <div class="dropdown mb-3">
+                        <!-- Search input for patient dropdown -->
+                        <input type="text" class="form-control mb-2" placeholder="Search Patient..."
+                               @oninput="@(e => OnSearchChanged(e.Value?.ToString()))"
+                               @onclick="ToggleDropdown" />
+
+                        <!-- Dropdown list displaying filtered patients -->
+                    @if (isDropdownOpen && filteredPatients.Any())
+                        {
+                            <div class="dropdown-menu show w-100" style="max-height: 200px; overflow-y: auto;">
+                            @foreach (var patient in filteredPatients)
+                                {
+                                    <a class="dropdown-item" @onclick="() => SelectPatient(patient)">
+                                        @patient.firstName @patient.lastName
+                                    </a>
+                                }
+                            </div>
+                        }
+                    else if (isDropdownOpen && !filteredPatients.Any())
+                        {
+                            <div class="dropdown-menu show w-100">
+                                <span class="dropdown-item text-muted">No results found</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+               @*  <div class="col-4 col-md-4">
                     <div class="mb-3">
                         <select class="form-control" id="time" @onchange="PatientSelection">
                             <option value="" disabled selected>~ Select Patient ~</option>
@@ -56,7 +83,7 @@ else
                             }
                         </select>
                     </div>
-                </div>
+                </div> *@
                 <div class="col-4 col-md-4">
                 <button @onclick="AssignPatienDietPlan" class="btn btn-outline-success btn-sm action-btns float-end" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Assign Diet Plan">
                     Assign
@@ -73,7 +100,7 @@ else
                             <GridColumns>
                             <GridColumn Field=@nameof(Patient_Diet_PlanInfo.Diet_Plan_id) HeaderText="Diet Plan" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
                             <GridColumn Field=@nameof(Patient_Diet_PlanInfo.Provider_id) HeaderText="Provider" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
-                                <GridColumn Field=@nameof(Patient_Diet_PlanInfo.Patient_id) HeaderText="Patient" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                            <GridColumn Field=@nameof(Patient_Diet_PlanInfo.Patient_id) HeaderText="Patient" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
                             <GridColumn Field=@nameof(Patient_Diet_PlanInfo.Start_Date) HeaderText="Start Date" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
                                     <Template Context="fee">
                                         @{
@@ -87,7 +114,10 @@ else
                                                     }
                                                     else
                                                     {
-                                                        <span>@data.Start_Date.Value.Date </span>
+                                        if (@data.End_Date != null)
+                                        {
+                                                        <span>@data.Start_Date.Value.ToString("yyyy-MM-dd") </span>
+                                        }
                                                     }
                                                 </div>
                                             }
@@ -103,11 +133,14 @@ else
                                                 <div>
                                                     @if (data.Id == SelectedActionIdForEdit)
                                                     {
-                                                        <DateInputWithLabelA label="false" Col_Nos="col mb-2 mt-2" Alert="false" Property="vmPatienDietPlanEdit.GetPropertyInfo(()=> vmPatienDietPlanEdit.Model.End_Date)" />
-                                                    }
-                                                    else
+                                                    <DateInputWithLabelA label="false" Col_Nos="col mb-2 mt-2" Alert="false" Property="vmPatienDietPlanEdit.GetPropertyInfo(()=> vmPatienDietPlanEdit.Model.End_Date)" />
+                                                }
+                                                else
+                                                {
+                                                    if(@data.End_Date != null)
                                                     {
-                                                        <span>@data.End_Date.Value.Date </span>
+                                                        <span>@data.End_Date.Value.ToString("yyyy-MM-dd") </span>
+                                                    }
                                                     }
                                                 </div>
                                             }
@@ -187,16 +220,20 @@ else
             await vmPatienDietPlanList.RefreshAsync(() => PatienDietPlanListPortal.FetchAsync());
             await vm.RefreshAsync(() => Diet_PlanListPortal.FetchAsync());
             var client = new HttpClient();
-            var request = new HttpRequestMessage(HttpMethod.Get, "https://api.vdap.health/Patients/GetPatients");
+            var request = new HttpRequestMessage(HttpMethod.Get, "https://api.vdap.health/Patients/CareCoordinatorPatients?IsAdmin=true&pageNumber=1&pageSize=100000");
             request.Headers.Add("businesstoken", "sMYZDPra9UKHwdczfYhVwUF/OFld6qfNq885td/ZLzA=");
             var response = await client.SendAsync(request);
             response.EnsureSuccessStatusCode();
 
             // Deserialize the response to the Patient model
             var apiResponse = await response.Content.ReadFromJsonAsync<ApiResponse>();
-            patients = apiResponse?.Data;
+            if(apiResponse != null)
+            {
+                patients = apiResponse.Data;
+                filteredPatients = patients;
+            }
 
-            ProviderId = httpContextAccessor.HttpContext.Session.GetInt32("LoginUserId") ?? 0;
+            ProviderId = httpContextAccessor.HttpContext?.Session.GetInt32("LoginUserId") ?? 0;
 
         }
         catch (Dal.DataNotFoundException ex)
@@ -251,7 +288,7 @@ else
     {
         Patient_Diet_PlanDto patient = new Patient_Diet_PlanDto
         {
-                Patient_id = PatienId,
+                Patient_id = P_UserID,
                 Diet_Plan_id = DietPlanId,
                 Provider_id = ProviderId,
                 Active = true,
@@ -269,10 +306,43 @@ else
 
     public class Patient
     {
-        public int PatientId { get; set; }
-        public string FirstName { get; set; }
-        public string LastName { get; set; }
+        public int patientId { get; set; }
+        public int userId { get; set; }
+        public string firstName { get; set; }
+        public string lastName { get; set; }
+    }
+    private List<Patient> filteredPatients = new();
+    private bool isDropdownOpen = false;
+    private int P_UserID = 0;
+
+    // Toggle dropdown open/close state
+    private void ToggleDropdown()
+    {
+        isDropdownOpen = !isDropdownOpen;
     }
 
+    // Filter patients based on search input
+    private async void OnSearchChanged(string searchText)
+    {
+        if (!string.IsNullOrWhiteSpace(searchText))
+        {
+            filteredPatients = patients
+                .Where(p => p.firstName.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                            p.lastName.Contains(searchText, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+        else
+        {
+            filteredPatients = patients;
+        }
+        isDropdownOpen = true;
+    }
+
+    // Select a patient and close the dropdown
+    private void SelectPatient(Patient patient)
+    {
+        P_UserID = patient.userId;
+        isDropdownOpen = false;
+    }
 
 }

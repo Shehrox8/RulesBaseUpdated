@@ -9,7 +9,7 @@
 @functions {
   public async Task<IActionResult> OnPost()
   {
-        HttpContext.Session.SetString("SessionToken", "");
+        HttpContext.Session.Clear();
 
     if (User != null && User.Identity != null && User.Identity.IsAuthenticated)
     {
