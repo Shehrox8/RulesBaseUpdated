@@ -350,7 +350,7 @@ else
         try
         {
             await vmCategory.RefreshAsync(() => RuleActionCategoryListPortal.FetchAsync(false, "DietPlan"));
-            await vmUnit.RefreshAsync(() => UnitListPortal.FetchAsync());
+            await vmUnit.RefreshAsync(() => UnitListPortal.FetchAsync(true));
             if (Id == 0)
             {
                 await vm.RefreshAsync(() => Food_ItemEditPortal.CreateAsync());

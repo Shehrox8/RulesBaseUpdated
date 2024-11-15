@@ -78,7 +78,7 @@ else
             <div class="row">
                 <div class="col-lg-8 m-auto">
                     <div class="card">
-                        <div class="card-body">
+                        <div class="card-body" style="max-height: 69svh;overflow-y: scroll; overflow-x:hidden;">
 
                             <div class="row">
                                 <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select ~" Property="vm.GetPropertyInfo(() => vm.Model.Category_id)">
@@ -164,7 +164,7 @@ else
         try
         {
 
-            await vmCategory.RefreshAsync(() => ActionsListPortal.FetchAsync("Rule",false));
+            await vmCategory.RefreshAsync(() => ActionsListPortal.FetchAsync(false, "RuleEngin"));
             await vmActionTaker.RefreshAsync(() => ActiontakersListPortal.FetchAsync());
 
             if (Id == 0)

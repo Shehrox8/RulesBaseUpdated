@@ -225,7 +225,7 @@ else
         try
         {
             await UnitsEditPortal.DeleteAsync(p_Id);
-            await vm.RefreshAsync(() => UnitsListPortal.FetchAsync());
+            await vm.RefreshAsync(() => UnitsListPortal.FetchAsync(false));
             StateHasChanged();
         }
         catch (Dal.DataNotFoundException ex)

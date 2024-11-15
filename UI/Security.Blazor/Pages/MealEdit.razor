@@ -208,7 +208,7 @@ else
         try
         {
 
-            await vmUnit.RefreshAsync(() => UnitListPortal.FetchAsync());
+            await vmUnit.RefreshAsync(() => UnitListPortal.FetchAsync(true));
             await vmTime.RefreshAsync(() => TimeListPortal.FetchAsync());
             if (Id == 0)
             {
