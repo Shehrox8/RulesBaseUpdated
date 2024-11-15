@@ -2008,6 +2008,9 @@
     <Content Update="Pages\DietPlanCategoryEdit.razor">
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </Content>
+    <Content Update="Pages\Units.razor">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
     <Content Update="Pages\WorkFlow.razor">
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </Content>

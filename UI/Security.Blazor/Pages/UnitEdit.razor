@@ -1,0 +1,217 @@
+﻿@page "/UnitEdit"
+@page "/UnitEdit/{Id:int}"
+@using  Csla.Blazor
+@using  Csla.Rules
+
+@inject Csla.Blazor.ViewModel<UnitsEdit> vm
+@inject Csla.IDataPortal<UnitsEdit> UnitEditPortal
+
+@inject NavigationManager NavigationManager
+@inject IHttpContextAccessor httpContextAccessor
+
+
+<div class="container-fluid bg-gray">
+    <div class="row">
+        <div class="col-lg-12 m-auto">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <ul class="nav nav-tabs nav-tabsTab mt-3" id="myTab" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link nav-linkTab @(viewTab == SubViewDietPlan.Basic ? "active-tabTab" : "")" data-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Basic)">Basic</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-linkTab @(viewTab == SubViewDietPlan.Config ? "active-tabTab" : "")" data-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Config)">Config</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-linkTab @(viewTab == SubViewDietPlan.Setup ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Setup)">Setup</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<span class="text-danger">@vm.ViewModelErrorText</span>
+
+
+<div class="container-fluid status-bar mt-2">
+    <div class="top-bar d-flex justify-content-between align-items-center">
+        <h4 class="topbar-title">
+
+            Meals
+        </h4>
+
+        <a href="/DietPlan" style="text-decoration: none; margin-left: 10px;">
+                    <button class="btn filterbtn btn-sm" style="border-radius:8px" data-toggle="tooltip" data-placement="top"
+                    title="View Meals List">
+                        <i class="fa fa-list"> </i> Back to List
+                    </button>
+                </a>
+   
+    </div>
+
+    @if (hasError)
+    {
+        <Alerts message=@errorMessage type=@errorType />
+    }
+</div>
+<!-- navbar end -->
+
+       
+@if (vm.Model == null)
+{
+<Loading /> }
+else
+{
+
+        <div class="container-fluid main-content bg-gray mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 m-auto">
+                    <div class="card border-0">
+                        <div class="d-flex justify-content-center align-items-center mb-3">
+                                <a @onclick="(() => detectFormTabClick(SubViewMealsForm.Information))">
+                                    @if (viewModeForm == SubViewMealsForm.Information)
+                                    {
+                                        <i class="fa-regular fa-circle-dot me-md-2 text-color-primary"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fa-regular fa-circle me-md-2 text-color-primary"></i>
+                                    }
+                                    <span class="login-lead text-color-primary">Information</span>
+                                </a>
+                              
+                        </div>
+                        <div class="card-body border-0" style="max-height: 69svh;overflow-y: scroll; overflow-x:hidden;">
+                            @if (viewModeForm == SubViewMealsForm.Information)
+                            {
+                            <div class="row" >
+                                <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Name)" />
+                                <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Description)" />
+                                @if (vm.Model.Active)
+                                {
+                                    <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Active)" Checked="checked" />
+                                }
+                                else
+                                {
+                                    <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Active)" />
+                                }
+                            </div>
+                            <br>
+
+
+                            @if (Id == 0)
+                            {
+                                <button type="submit" class="btn btn-radius-2 btn-primary float-end" @onclick="SubmitForm" disabled="@(!vm.Model.IsSavable)">@saveButtonTitle</button>
+                            }
+                            else
+                            {
+                                <button type="submit" class="btn btn-radius-2 btn-primary float-end" @onclick="SubmitForm">@saveButtonTitle</button>
+                            }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+}
+
+@code {
+    [Parameter]
+
+    public int Id { get; set; }
+
+    private string saveButtonTitle = "Insert";
+    private bool hasError = false;
+    private string errorType = "warning";
+    private string errorMessage = "";
+    private SubViewDietPlan viewTab = SubViewDietPlan.Basic;
+
+    private async Task detectTabClick(SubViewDietPlan tabs)
+    {
+
+        httpContextAccessor.HttpContext.Session.SetString("DietPlanTabs", tabs.ToString());
+        viewTab = tabs;
+        NavigationManager.NavigateTo("/DietPlan");
+
+    }
+    private SubViewMealsForm viewModeForm = SubViewMealsForm.Information;
+
+    private async Task detectFormTabClick(SubViewMealsForm tabs)
+    {
+
+        // httpContextAccessor.HttpContext.Session.SetString("DietPlan", tabs.ToString());
+        viewModeForm = tabs;
+        // NavigationManager.NavigateTo("/DietPlan");
+
+    }
+    protected override void OnInitialized()
+    {
+        vm.Saved += () => NavigationManager.NavigateTo("/DietPlan");
+        vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+
+        try
+        {
+
+            if (Id == 0)
+            {
+                await vm.RefreshAsync(() => UnitEditPortal.CreateAsync());
+                saveButtonTitle = "Insert";
+            }
+            else
+            {
+                await vm.RefreshAsync(() => UnitEditPortal.FetchAsync(Id));
+                saveButtonTitle = "Update";
+            }
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+    }
+
+
+    private async Task SubmitForm()
+    {
+        try
+        {
+            // vm.Model.Active = 1;
+            await vm.SaveAsync();
+
+            NavigationManager.NavigateTo("/DietPlan");
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+    }
+
+
+}

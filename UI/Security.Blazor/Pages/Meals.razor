@@ -149,6 +149,11 @@ else
                                                                     </button>
                                                                 </a>
 
+                                                        <a href="javascript: void(0);" @onclick="() => ShowNutritionDetails(data)">
+                                                            <button class="btn btn-outline-success btn-sm action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="View Nutritions">
+                                                                <i class="fa fa-eye"></i>
+                                                            </button>
+                                                        </a>
                                                             }
                                                         </div>
                                                     }
@@ -173,6 +178,66 @@ else
  @*        </div>
     </div> *@
     <!-- Main content End -->
+    <SfDialog IsModal="true" Width="50%"
+              Height="60%" ShowCloseIcon="false"
+              EnableResize="true" AllowDragging="false"
+              ResizeHandles="@dialogResizeDirections"
+              @bind-Visible="@IsVisibleModal">
+
+
+        <HeadContent>
+            <style>
+                .close-icon {
+                    position: absolute;
+                    top: 10px;
+                    right: 10px;
+                    cursor: pointer;
+                }
+            </style>
+        </HeadContent>
+
+        <DialogTemplates>
+
+            <Header>
+                Nutrition Details
+                <span class="close-icon" @onclick="CloseAddRubricDialog">X</span>
+            </Header>
+
+            <Content>
+                <div class="container">
+                    <div class="row mt-1">
+                        <div class="col-sm-12">
+                            <div class="row row-cols-2 row-cols-lg-3 g-2 g-lg-3">
+                                <div class="col">Calories: @hoveredItem.MealNutritionsFacts.Calories</div>
+                                <div class="col">Protein: @hoveredItem.MealNutritionsFacts.Protein</div>
+                                <div class="col">Carbs: @hoveredItem.MealNutritionsFacts.Carbs</div>
+                                <div class="col">Calcium: @hoveredItem.MealNutritionsFacts.Calcium</div>
+                                <div class="col">Sodium: @hoveredItem.MealNutritionsFacts.Sodium</div>
+                                <div class="col">Sugars: @hoveredItem.MealNutritionsFacts.Sugars</div>
+                                <div class="col">Saturated Fat: @hoveredItem.MealNutritionsFacts.Saturated_Fat</div>
+                                <div class="col">Dietary Fiber: @hoveredItem.MealNutritionsFacts.Dietary_Fiber</div>
+                                <div>Cholesterol: @hoveredItem.MealNutritionsFacts.Cholesterol</div>
+                                <div class="col">Iron: @hoveredItem.MealNutritionsFacts.Iron</div>
+                                <div class="col">Monounsaturated Fat: @hoveredItem.MealNutritionsFacts.Monounsaturated_Fat</div>
+                                <div class="col">Polyunsaturated Fat: @hoveredItem.MealNutritionsFacts.Polyunsaturated_Fat</div>
+                                <div class="col">Total Fat: @hoveredItem.MealNutritionsFacts.Total_Fat</div>
+                                <div class="col">VitaminA: @hoveredItem.MealNutritionsFacts.VitaminA</div>
+                                <div class="col">VitaminC: @hoveredItem.MealNutritionsFacts.VitaminC</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </Content>
+
+        </DialogTemplates>
+
+        <DialogButtons>
+            <DialogButton Content="Close" OnClick="@CloseAddRubricDialog" />
+        </DialogButtons>
+
+        <DialogAnimationSettings Effect="@AnimationEffect" Duration=10 />
+
+    </SfDialog>
 }
 
 
@@ -183,6 +248,10 @@ else
     private bool hasError = false;
     private string errorType = "warning";
     private string errorMessage = "";
+    private ResizeDirection[] dialogResizeDirections { get; set; } = new ResizeDirection[] { ResizeDirection.All };
+    private DialogEffect AnimationEffect = DialogEffect.Zoom;
+    private bool IsVisibleModal { get; set; } = false;
+
 
     private SubViewDietPlan viewMode = SubViewDietPlan.Basic;
 
@@ -242,5 +311,20 @@ else
             errorType = "warning";
             errorMessage = ex.Message;
         }
+    }
+    private async Task CloseAddRubricDialog()
+    {
+        this.IsVisibleModal = false;
+        // tscScoreID = 0;
+        StateHasChanged();
+        // await UpdateLists();
+    }
+    private MealsInfo hoveredItem;
+
+    private void ShowNutritionDetails(MealsInfo item)
+    {
+        hoveredItem = item;
+        IsVisibleModal = true;
+        StateHasChanged();
     }
 }

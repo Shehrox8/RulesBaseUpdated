@@ -26,10 +26,10 @@ namespace Rule.Library
             private set { LoadProperty(NameProperty, value); }
         }
 
-        public static readonly PropertyInfo<int> ActiveProperty =
-      RegisterProperty<int>(c => c.Active);
+        public static readonly PropertyInfo<bool> ActiveProperty =
+      RegisterProperty<bool>(c => c.Active);
         [Display(Name = "Active")]
-        public int Active
+        public bool Active
         {
             get { return GetProperty(ActiveProperty); }
             private set { LoadProperty(ActiveProperty, value); }

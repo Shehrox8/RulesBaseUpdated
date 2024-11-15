@@ -85,6 +85,7 @@ namespace Rule.Library
 
             }
         }
+
         [Fetch]
         private void Fetch(bool onlyActive ,[Inject] IUnitsDal dal,
                 [Inject] IChildDataPortal<UnitsInfo> childDataPortal)
@@ -97,7 +98,6 @@ namespace Rule.Library
                 if (onlyActive)
                     list = dal.FetchActive();
                 else
-
                     list = dal.Fetch();
 
 

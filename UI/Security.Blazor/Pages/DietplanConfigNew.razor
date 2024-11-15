@@ -86,7 +86,7 @@
 
 <SFNotificationToast @ref="ToastComponent" Title="@ToastTitle" Content="@ToastContent" CssClass="@ToastCssClass" />
 
-<span class="text-danger">@vm.ViewModelErrorText</span>
+@* <span class="text-danger">@vm.ViewModelErrorText</span> *@
 
 
 @if (vm.Model == null)
@@ -100,7 +100,7 @@ else
             <div class="row">
 
                 <div class="col-md-10 m-auto">
-                    <div class="d-flex justify-content-center align-items-center mb-3">
+                    <div class="d-flex justify-content-center align-items-center">
                         <div>
                             @if( viewMode == SubViewDietPlanConfig.DietPlan)
                             {
@@ -225,43 +225,101 @@ else
     @if (viewMode == SubViewDietPlanConfig.Meals)
     {
 
-        <div class="main-content bg-gray">
+        <div class="bg-gray">
             <div class="container-fluid">
 
                     <div class="card border-0">
                         <div class="card-body border-0">
-                    @*         <div class="row d-flex">
-                                <div class="col-3">
-                                <h3 class="profile-img-title me-2">@DietplanName</h3>
-                                </div>
-                                <div class="col-3 col-md-4">
-                                    <div class="mb-3">
-                                        <select class="form-control" id="day" @onchange="DaySelection">
-                                            <option value="" disabled selected>~ Select Day ~</option>
-                                            <option value="100">All Week</option>
-                                            <option value="101">Weekend</option>
-                                            <option value="102">Weekday</option>
-                                            <option value="103">Alternate Days</option>
-                                            @foreach (var day in vmDay.Model)
-                                            {
-                                                <option value="@day.Id">@day.Name</option>
-                                            }
-                                        </select>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="container-fluid">
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                                                <thead>
+                                                    <tr>
+                                                        <!-- First column header for Days -->
+                                                        <th>Day</th>
+                                                        <!-- Render Timing headers as columns -->
+                                                        @foreach (var timing in vmDietPlanTimingList.Model)
+                                                        {
+                                                            <th>
+                                                                <div class="dropdown">
+                                                                    <a href="#" class="dropdown-a" data-bs-toggle="dropdown" aria-expanded="false">
+                                                                        @timing.Time <i class="fa fa-caret-down"></i>
+                                                                    </a>
+                                                                    <ul class="dropdown-menu">
+                                                                        <!-- Edit action for each timing -->
+                                                                        <li><a class="dropdown-item" href="javascript:void(0);" @onclick="() => EditColumn(timing.Timing_Id)">Edit</a></li>
+                                                                    </ul>
+                                                                </div>
+                                                            </th>
+                                                        }
+                                                    </tr>
+                                                </thead>
+                                                <tbody style="max-height: 45svh;overflow-y: scroll; overflow-x:hidden;">
+                                                    <!-- Loop through all days in vmDay.Model -->
+                                                    @foreach (var day in vmDay.Model.DistinctBy(p => p.Id))
+                                                    {
+                                                        <tr>
+                                                            <!-- Render Day name in the first cell of each row -->
+                                                            <td>@day.Name</td>
+                                                            <!-- Render a cell for each timing within the row for this DayId -->
+                                                            @foreach (var timing in vmDietPlanTimingList.Model)
+                                                            {
+                                                                var obtainedMeal = vmDietPlanListMeals.Model?.FirstOrDefault(p => p.Time_id == timing.Timing_Id && p.Day_id == day.Id);
+
+                                                                <td>
+                                                                    @if (obtainedMeal != null)
+                                                                    {
+                                                                        @if (selectedDayId == timing.Timing_Id)
+                                                                        {
+                                                                            <span class="me-2">@obtainedMeal.Meal_Name</span>
+                                                                            <a href="javascript:void(0);" @onclick="() => SelectMealForDelete(obtainedMeal.Diet_Plan_id, obtainedMeal.Meal_id, obtainedMeal.Time_id, obtainedMeal.Day_id)">
+                                                                                <button class="btn btn-outline-danger btn-sm action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Delete">
+                                                                                    <i class="fa fa-trash"></i>
+                                                                                </button>
+                                                                            </a>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <a href="javascript:void(0);" @onclick="() => OpenAddRubricDialog(obtainedMeal)">
+                                                                                <span>@obtainedMeal.Meal_Name</span>
+                                                                                <span>(@obtainedMeal.Meal.Nutritions.Titles)</span>
+                                                                            </a>
+                                                                        }
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <!-- Empty cell or edit button if no meal for this timing and day -->
+                                                                        @if (selectedDayId == timing.Timing_Id)
+                                                                        {
+                                                                            <span class="me-2">-</span>
+                                                                            <a href="javascript:void(0);" @onclick="() => OpenAssignMealDialog(timing.Timing_Id, day.Id)">
+                                                                                <button class="btn btn-outline-primary btn-sm action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Edit">
+                                                                                    <i class="fa fa-pen"></i>
+                                                                                </button>
+                                                                            </a>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <span>-</span>
+                                                                        }
+                                                                    }
+                                                                </td>
+                                                            }
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        <button type="submit" class="btn btn-radius-2 btn-primary float-start" @onclick="() => detectTabClick(SubViewDietPlanConfig.Timing)">Back</button>
+                                        <button type="submit" class="btn btn-radius-2 btn-primary float-end" @onclick="() => detectTabClick(SubViewDietPlan.Config)">Assign Diet Plan</button>
                                     </div>
                                 </div>
-                                <div class="col-3 col-md-4">
-                                    <div class="mb-3">
-                                        <select class="form-control" id="time" @onchange="TimeSelection">
-                                            <option value="" disabled selected>~ Select Time ~</option>
-                                            @foreach (var time in vmTime.Model)
-                                            {
-                                                <option value="@time.Id">@time.Name</option>
-                                            }
-                                        </select>
-                                    </div>
-                                </div>
-                            </div> *@
-                        <div class="row">
+                            </div>
+
+                       @*  <div class="row">
 
                                 <div class="col-lg-12">
                                     <div class="container-fluid">
@@ -348,7 +406,7 @@ else
                                     </div>
                                 </div>
 
-                        </div>
+                        </div> *@
                     </div>
                 </div>
 
@@ -556,7 +614,7 @@ else
         <DialogTemplates>
 
             <Header>
-                Meal
+                Nutrition Details
                 <span class="close-icon" @onclick="CloseAddRubricDialog">X</span>
             </Header>
 
@@ -564,27 +622,28 @@ else
                 <div class="container">
                     <div class="row mt-1">
                         <div class="col-sm-12">
+                              <div class="row row-cols-2 row-cols-lg-3 g-2 g-lg-3">
+                              @if(hoveredItem != null){
 
-                            <div class="row">
-                                <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmMealsEdit.GetPropertyInfo(() => vmMealsEdit.Model.Name)" />
-                                <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vmMealsEdit.GetPropertyInfo(() => vmMealsEdit.Model.Description)" />
-                                @if (vm.Model.Active)
-                                {
-                                    <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vmMealsEdit.GetPropertyInfo(() => vmMealsEdit.Model.Active)" Checked="checked" />
-                                }
-                                else
-                                {
-                                    <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vmMealsEdit.GetPropertyInfo(() => vmMealsEdit.Model.Active)" />
-                                }
-                            </div>
+                                <div class="col">Calories: @hoveredItem.Meal.Nutritions.Calories</div>
+                                <div class="col">Protein: @hoveredItem.Meal.Nutritions.Protein</div>
+                                <div class="col">Carbs: @hoveredItem.Meal.Nutritions.Carbs</div>
+                                <div class="col">Calcium: @hoveredItem.Meal.Nutritions.Calcium</div>
+                                <div class="col">Sodium: @hoveredItem.Meal.Nutritions.Sodium</div>
+                                <div class="col">Sugars: @hoveredItem.Meal.Nutritions.Sugars</div>
+                                <div class="col">Saturated Fat: @hoveredItem.Meal.Nutritions.Saturated_Fat</div>
+                                <div class="col">Dietary Fiber: @hoveredItem.Meal.Nutritions.Dietary_Fiber</div>
+                                <div>Cholesterol: @hoveredItem.Meal.Nutritions.Cholesterol</div>
+                                <div class="col">Iron: @hoveredItem.Meal.Nutritions.Iron</div>
+                                <div class="col">Monounsaturated Fat: @hoveredItem.Meal.Nutritions.Monounsaturated_Fat</div>
+                                <div class="col">Polyunsaturated Fat: @hoveredItem.Meal.Nutritions.Polyunsaturated_Fat</div>
+                                <div class="col">Total Fat: @hoveredItem.Meal.Nutritions.Total_Fat</div>
+                                <div class="col">VitaminA: @hoveredItem.Meal.Nutritions.VitaminA</div>
+                                <div class="col">VitaminC: @hoveredItem.Meal.Nutritions.VitaminC</div>
+                            }
+                                </div>
                         </div>
 
-                    </div>
-                    <div class="row mt-1">
-
-                        <div class="col-sm-12">
-                             <button type="button" class="submit-btn float-end mt-2" @onclick="CreateRubricAndAddTscEval">Save</button> 
-                        </div>
                     </div>
 
                 </div>
@@ -894,6 +953,8 @@ else
     private string ToastContent = "";
     private string ToastCssClass = "";
 
+    private Diet_Plan_MealsInfo hoveredItem;
+
     private int? selectedDayId; // To track which day's column is being edited
     private Dictionary<(int MealId, int DayId), int?> selectedMealIds = new Dictionary<(int MealId, int DayId), int?>(); // Track selected meals
 
@@ -910,7 +971,7 @@ else
     private async Task detectTabClick(SubViewDietPlan tabs)
     {
 
-        httpContextAccessor.HttpContext.Session.SetString("DietPlanTabs", tabs.ToString());
+        httpContextAccessor.HttpContext?.Session.SetString("DietPlanTabs", tabs.ToString());
         viewModeTab = tabs;
         NavigationManager.NavigateTo("/DietPlan");
     }
@@ -1259,10 +1320,9 @@ else
 
 
 
-    public async Task OpenAddRubricDialog()
+    public async Task OpenAddRubricDialog(Diet_Plan_MealsInfo meals)
     {
-
-        await vmMealsEdit.RefreshAsync(() => mealsEditPortal.CreateAsync());
+        hoveredItem = meals;
         this.IsVisibleModal = true;
         // display = "block";
         StateHasChanged();

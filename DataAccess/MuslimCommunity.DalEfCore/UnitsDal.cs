@@ -40,7 +40,7 @@ namespace Rule.DalEfCore
         public List<UnitsDto> FetchActive()
         {
             var result = from r in db.Units
-                         where r.Active == 1
+                         where r.Active == true
                          select new UnitsDto
                          {
                              Id = r.Id,
@@ -148,7 +148,7 @@ namespace Rule.DalEfCore
                         select r).FirstOrDefault();
             if (data != null)
             {
-                data.Active = 0;
+                data.Active = false;
                 db.SaveChanges();
             }
         }

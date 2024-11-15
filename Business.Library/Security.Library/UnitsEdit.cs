@@ -47,11 +47,11 @@ namespace Rule.Library
             set { SetProperty(NameProperty, value); }
         }
 
-        public static readonly PropertyInfo<int> ActiveProperty =
-  RegisterProperty<int>(nameof(Active));
+        public static readonly PropertyInfo<bool> ActiveProperty =
+  RegisterProperty<bool>(nameof(Active));
         [Display(Name = "Active")]
         [Required]
-        public int Active
+        public bool Active
         {
             get { return GetProperty(ActiveProperty); }
             set { SetProperty(ActiveProperty, value); }

@@ -2345,3 +2345,21 @@ card-detail-title {
 .dropdown>.dropdown-a{
     color: #fff !important;
 }
+
+.food-item-name {
+    position: relative;
+    cursor: pointer;
+}
+
+.nutrition-tooltip {
+    display: @(showNutritionTooltip ? "block" : "none");
+    position: absolute;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    top: 20px; /* Adjust for positioning */
+    left: 0;
+}

@@ -923,7 +923,7 @@ namespace Rule.DalEfCore.Configuration
     {
         [Key]
         public int Id { get; set; }
-        public int Active { get; set; }
+        public bool Active { get; set; }
         public string? Name { get; set; }
         public string? Description { get; set; }
         public string? Created_by { get; set; }

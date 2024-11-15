@@ -92,7 +92,7 @@ else
     app.UseHsts();
 }
 
-Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("Ngo9BigBOggjHTQxAR8/V1NGaF5cXmtCf1FpRmJGdld5fUVHYVZUTXxaS00DNHVRdkdgWH1cdXRRRGZYVkV3XUQ=");
+Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("Mgo+DSMBPh8sVXJzS0d+WFlPd11dXmJWd1p/THNYflR1fV9DaUwxOX1dQl9nSH9SdUVmWHZecHVUQmk=;Mgo+DSMBMAY9C3t2UlhhQlVMfV5AQmBIYVp/TGpJfl96cVxMZVVBJAtUQF1hTX9Sd0ZjXH5XcHRURWBa;MzU3NTE0OUAzMjM3MmUzMDJlMzBGaWtFVGl0ZTRGdW1pOGVJMENDc3J5cER2ZDZPdFkwcFJXa1ZiQnkvaU13PQ==;MzU3NTE1MEAzMjM3MmUzMDJlMzBPTlQ0ZUtkdFliZWQreUxTUnNkc24wdzlzN0FrRFlsd1RlSSt0WXd0c1NBPQ==");
 
 app.UseResponseCompression();
 app.UseHttpsRedirection();
