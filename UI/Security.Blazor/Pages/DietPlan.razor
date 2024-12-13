@@ -18,15 +18,30 @@
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
                         <ul class="nav nav-tabs nav-tabsTab mt-3" id="myTab" role="tablist">
+                       @if(Role == "Admin"){
                             <li class="nav-item">
-                                <a class="nav-link nav-linkTab @(viewMode == SubViewDietPlan.Basic ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Basic)">Basic</a>
+                                <a class="nav-link nav-linkTab @(viewMode == SubViewDietPlan.Config ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Config)">Dietplan</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link nav-linkTab @(viewMode == SubViewDietPlan.Config ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Config)">Config</a>
-                            </li>
-                            <li class="nav-item">
+                                <a class="nav-link nav-linkTab @(viewMode == SubViewDietPlan.Basic ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Basic)">Master Setup</a>
+                                </li>
+
+                            }
+                            else if (Role == "Dietitian")
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link nav-linkTab @(viewMode == SubViewDietPlan.Patient ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Patient)">Paients</a>
+                                </li>
+                                @if(!String.IsNullOrEmpty(FirstName) && PatientId != 0)
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link nav-linkTab @(viewMode == SubViewDietPlan.DietPlan ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.DietPlan)">DietPlan</a>
+                                    </li>
+                                }
+                            }
+                            @*      <li class="nav-item">
                                 <a class="nav-link nav-linkTab @(viewMode == SubViewDietPlan.Setup ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Setup)">Setup</a>
-                            </li>
+                            </li> *@
                         </ul>
                     </div>
                 </div>
@@ -42,6 +57,32 @@
             <!----------- Basic ----------->
             @if (viewMode == SubViewDietPlan.Basic)
             {
+                <!-- Units -->
+                <div class="col-md-4 mb-3">
+                    <a href="/Units" class="tile-link" style="text-decoration:none">
+                        <div class="card shadow admin1-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Units</h4>
+                                <i class="fa fa-balance-scale fa-3x admin13-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Category -->
+                <div class="col-md-4 mb-3">
+                    <a href="/DietPlanCategory" class="tile-link" style="text-decoration:none">
+                        <div class="card shadow admin5-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Category</h4>
+                                <i class="fa fa-list fa-3x admin13-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+           
+
                                 <!-- Food Items -->
             <div class="col-md-4 mb-3">
                     <a href="/FoodItems" class="tile-link" style="text-decoration:none">
@@ -65,7 +106,7 @@
             </div>
             </a>
             </div>
-            <!-- DietPlan -->
+         @*    <!-- DietPlan -->
             <div class="col-md-4 mb-3">
                     <a href="/DietPlans" class="tile-link" style="text-decoration:none">
             <div class="card shadow admin3-tile">
@@ -75,44 +116,27 @@
             </div>
             </div>
             </a>
-            </div>
-
-                <!-- Category -->
-                <div class="col-md-4 mb-3">
-                    <a href="/DietPlanCategory" class="tile-link" style="text-decoration:none">
-                        <div class="card shadow admin5-tile">
-                            <div class="card-body d-flex justify-content-between">
-                                <h4 class="card-title mt-2">Category</h4>
-                                <i class="fa fa-list fa-3x admin13-icon"></i>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Units -->
-                <div class="col-md-4 mb-3">
-                    <a href="/Units" class="tile-link" style="text-decoration:none">
-                        <div class="card shadow admin1-tile">
-                            <div class="card-body d-flex justify-content-between">
-                                <h4 class="card-title mt-2">Units</h4>
-                                <i class="fa fa-balance-scale fa-3x admin13-icon"></i>
-                            </div>
-                        </div>
-                    </a>
-                </div>
+            </div> *@
 
             }
 
             <!----------- Config ----------->
             @if (viewMode == SubViewDietPlan.Config)
             {
-                <DietplanConfigNew></DietplanConfigNew>
+                @* <DietplanConfigNew></DietplanConfigNew> *@
+                <DietPlans />
 
             }
-            <!----------- Config ----------->
-            @if (viewMode == SubViewDietPlan.Setup)
+            <!----------- Patient ----------->
+            @if (viewMode == SubViewDietPlan.Patient)
             {
-                <AssignDietPlan></AssignDietPlan>
+                <Patients></Patients>
+
+            }
+            <!----------- Dietplans ----------->
+            @if (viewMode == SubViewDietPlan.DietPlan)
+            {
+                <AssignDietPlan FirstName="@FirstName" LastName="@LastName" PatientId="@PatientId"></AssignDietPlan>
 
             }
 
@@ -134,6 +158,11 @@
     private int UserIdSession { get; set; }
 
     private string AdminTabSession { get; set; }
+    private string Role { get; set; } = "Dietitian";
+
+    private string FirstName { get; set; } = "";
+    private string LastName { get; set; } = "";
+    private int PatientId { get; set; } = 0;
 
     private SFNotificationToast ToastComponent = new SFNotificationToast();
 
@@ -149,14 +178,14 @@
         await ToastComponent.ShowToastAsync();
     }
 
-    private SubViewDietPlan viewMode = SubViewDietPlan.Basic;
+    private SubViewDietPlan viewMode = SubViewDietPlan.Config;
 
     private async Task detectTabClick(SubViewDietPlan tabs)
     {
 
         httpContextAccessor.HttpContext.Session.SetString("DietPlanTabs", tabs.ToString());
         viewMode = tabs;
-        NavManager.NavigateTo("/DietPlan");
+        // NavManager.NavigateTo("/DietPlan",true);
     }
     protected override async Task OnInitializedAsync()
     {
@@ -164,21 +193,37 @@
         {
 
 
-            AdminTabSession = httpContextAccessor.HttpContext.Session.GetString("DietPlanTabs") ?? "";
+            AdminTabSession = httpContextAccessor.HttpContext?.Session.GetString("DietPlanTabs") ?? "";
+            Role = httpContextAccessor.HttpContext?.Session.GetString("Role") ?? "";
+            FirstName = httpContextAccessor.HttpContext?.Session.GetString("PatientFirstName") ?? "";
+            LastName = httpContextAccessor.HttpContext?.Session.GetString("PatientLastName") ?? "";
+            PatientId = httpContextAccessor.HttpContext?.Session.GetInt32("PatientId") ?? 0;
             if (!string.IsNullOrEmpty(AdminTabSession))
             {
-
                 SubViewDietPlan viewModes = (SubViewDietPlan)Enum.Parse(typeof(SubViewDietPlan), AdminTabSession);
                 await detectTabClick(viewModes);
 
 
             }
 
+            if(Role == "Admin")
+            {
+                viewMode = SubViewDietPlan.Config;
+            }
+            else if(Role == "Dietitian")
+            {
+                viewMode = SubViewDietPlan.Patient;
+            }
+            else
+            {
+                NavManager.NavigateTo("/", true);
+            }
+
 
         }
         catch (Exception ex)
         {
-            NavManager.NavigateTo("/index", true);
+            NavManager.NavigateTo("/", true);
         }
     }
 

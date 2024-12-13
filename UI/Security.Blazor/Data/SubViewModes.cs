@@ -40,7 +40,8 @@ namespace Rule.Blazor.Data
 
         Basic = 0,
         Config = 1,
-        Setup = 2,
+        Patient = 2,
+        DietPlan = 3,
 
     }
     public enum SubViewFoodItemForm

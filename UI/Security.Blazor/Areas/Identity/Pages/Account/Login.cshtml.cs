@@ -28,6 +28,9 @@ namespace Security.Blazor.Areas.Identity.Pages.Account
         [BindProperty]
         public string Password { get; set; } = "";
 
+        [BindProperty]
+        public string Role { get; set; } = "Dietitian";
+
         private readonly IConfiguration _Configuration;
 
         public LoginModel(
@@ -37,6 +40,7 @@ namespace Security.Blazor.Areas.Identity.Pages.Account
             IHttpContextAccessor httpContextAccessor
         )
         {
+            HttpContext.Session.Clear();
             _sessionStorage = sessionStorage;
             _Configuration = Configuration;
             _httpClient = httpClient;
@@ -93,9 +97,17 @@ namespace Security.Blazor.Areas.Identity.Pages.Account
                         // Store the access token or other required data
                         _httpContextAccessor.HttpContext?.Session?.SetString("SessionToken", loginResponse.AccessToken);
                         _httpContextAccessor.HttpContext?.Session?.SetInt32("LoginUserId", loginResponse.Data.userID);
-
+                        _httpContextAccessor.HttpContext?.Session?.SetString("Role", Role);
+                        //if (Role == "Admin")
+                        //{
+                        //    return LocalRedirect(Url.Content("~/Dietplan"));
+                        //}
+                        //else
+                        //{
+                        //    return LocalRedirect(Url.Content("~/Ruleengin"));
+                        //}
                         // Redirect to the "rule" page directly
-                        return LocalRedirect(Url.Content("~/Ruleengin"));
+                        return LocalRedirect(Url.Content("~/Dietplan"));
                     }
                     else
                     {

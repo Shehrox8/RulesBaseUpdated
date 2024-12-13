@@ -25,13 +25,10 @@
                 <div>
                     <ul class="nav nav-tabs nav-tabsTab mt-3" id="myTab" role="tablist">
                         <li class="nav-item">
-                            <a class="nav-link nav-linkTab @(viewTab == SubViewDietPlan.Basic ? "active-tabTab" : "")" data-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Basic)">Basic</a>
+                            <a class="nav-link nav-linkTab @(viewTab == SubViewDietPlan.Config ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Config)">Dietplan</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link nav-linkTab @(viewTab == SubViewDietPlan.Config ? "active-tabTab" : "")" data-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Config)">Config</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link nav-linkTab @(viewTab == SubViewDietPlan.Setup ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Setup)">Setup</a>
+                            <a class="nav-link nav-linkTab @(viewTab == SubViewDietPlan.Basic ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Basic)">Master Setup</a>
                         </li>
                     </ul>
                 </div>
