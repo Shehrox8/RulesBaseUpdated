@@ -214,7 +214,7 @@ else
             }
             else
             {
-                await vm.RefreshAsync(() => MealsEditPortal.FetchAsync(Id));
+                await vm.RefreshAsync(() => MealsEditPortal.FetchAsync(Id,true));
                 saveButtonTitle = "Update";
             }
         }
@@ -241,7 +241,7 @@ else
             // vm.Model.Active = 1;
             await vm.SaveAsync();
 
-            NavigationManager.NavigateTo("/DietPlan");
+            NavigationManager.NavigateTo("/Meals");
         }
         catch (Dal.DataNotFoundException ex)
         {

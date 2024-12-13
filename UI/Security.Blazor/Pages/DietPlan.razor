@@ -182,49 +182,48 @@
 
     private async Task detectTabClick(SubViewDietPlan tabs)
     {
-
-        httpContextAccessor.HttpContext.Session.SetString("DietPlanTabs", tabs.ToString());
-        viewMode = tabs;
-        // NavManager.NavigateTo("/DietPlan",true);
+        if (viewMode != tabs) // Navigate only if the view mode is different
+        {
+            httpContextAccessor.HttpContext.Session.SetString("DietPlanTabs", tabs.ToString());
+            viewMode = tabs;
+            NavManager.NavigateTo("/DietPlan", true);
+        }
     }
     protected override async Task OnInitializedAsync()
     {
         try
         {
-
-
             AdminTabSession = httpContextAccessor.HttpContext?.Session.GetString("DietPlanTabs") ?? "";
             Role = httpContextAccessor.HttpContext?.Session.GetString("Role") ?? "";
             FirstName = httpContextAccessor.HttpContext?.Session.GetString("PatientFirstName") ?? "";
             LastName = httpContextAccessor.HttpContext?.Session.GetString("PatientLastName") ?? "";
             PatientId = httpContextAccessor.HttpContext?.Session.GetInt32("PatientId") ?? 0;
+
             if (!string.IsNullOrEmpty(AdminTabSession))
             {
-                SubViewDietPlan viewModes = (SubViewDietPlan)Enum.Parse(typeof(SubViewDietPlan), AdminTabSession);
-                await detectTabClick(viewModes);
-
-
-            }
-
-            if(Role == "Admin")
-            {
-                viewMode = SubViewDietPlan.Config;
-            }
-            else if(Role == "Dietitian")
-            {
-                viewMode = SubViewDietPlan.Patient;
+                viewMode = (SubViewDietPlan)Enum.Parse(typeof(SubViewDietPlan), AdminTabSession);
             }
             else
             {
-                NavManager.NavigateTo("/", true);
+                // Set default viewMode based on Role
+                viewMode = Role == "Admin" ? SubViewDietPlan.Config : SubViewDietPlan.Patient;
             }
 
-
+            if (Role == "Admin" || Role == "Dietitian")
+            {
+                // Update state without navigating
+                httpContextAccessor.HttpContext.Session.SetString("DietPlanTabs", viewMode.ToString());
+            }
+            else
+            {
+                NavManager.NavigateTo("/", true); // Navigate away for unauthorized roles
+            }
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            NavManager.NavigateTo("/", true);
+            NavManager.NavigateTo("/", true); // Handle exception by redirecting
         }
     }
+
 
 }

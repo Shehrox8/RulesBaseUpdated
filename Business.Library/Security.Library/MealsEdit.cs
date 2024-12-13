@@ -130,19 +130,20 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
             set { SetProperty(Updated_dtProperty, value); }
         }
 
-        public static readonly PropertyInfo<List<Meal_FoodItemsDto>> Food_ItemProperty =
-RegisterProperty<List<Meal_FoodItemsDto>>(nameof(Food_Item));
+        public static readonly PropertyInfo<List<Meal_FoodItemsDto>?> Food_ItemProperty =
+RegisterProperty<List<Meal_FoodItemsDto>?>(nameof(Food_Item));
         [Display(Name = "Food_Item")]
-        public List<Meal_FoodItemsDto> Food_Item
+        [JsonIgnore]
+        public List<Meal_FoodItemsDto>? Food_Item
         {
             get { return GetProperty(Food_ItemProperty); }
             set { SetProperty(Food_ItemProperty, value); }
         }
 
-        public static readonly PropertyInfo<Nutrition_FactsDto> NutritionsProperty =
- RegisterProperty<Nutrition_FactsDto>(nameof(Nutritions));
+        public static readonly PropertyInfo<Nutrition_FactsDto?> NutritionsProperty =
+ RegisterProperty<Nutrition_FactsDto?>(nameof(Nutritions));
         [Display(Name = "Nutritions")]
-        public Nutrition_FactsDto Nutritions
+        public Nutrition_FactsDto? Nutritions
         {
             get { return GetProperty(NutritionsProperty); }
             set { SetProperty(NutritionsProperty, value); }
@@ -382,6 +383,37 @@ RegisterProperty<List<Meal_FoodItemsDto>>(nameof(Food_Item));
                     Updated_dt = data.Updated_dt;
                     Food_Item = dataPortal.GetMeal_FoodItemsList(Id);
                     Nutritions = NutritionCalculator.CalculateNutritionFacts(Food_Item);
+                    //AssignNutritionValues(data.Nutritions);
+
+                    // call calculate nutrition facts
+
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error Fetching: " + ex.Message);
+            }
+        }
+
+        [Fetch]
+        private void Fetch(int p_Id,bool nofooditems, [Inject] IMealsDal dal)
+        {
+            try
+            {
+                var data = dal.Fetch(p_Id);
+                using (BypassPropertyChecks)
+                {
+                    Id = data.Id;
+                    Name = data.Name;
+                    Description = data.Description;
+                    //Calories = data.Calories;
+                    Meal_Time_Id = data.Meal_Time_Id;
+                    Active = data.Active;
+                    Deleted = data.Deleted;
+                    Created_by = data.Created_by;
+                    Created_dt = data.Created_dt;
+                    Updated_by = data.Updated_by;
+                    Updated_dt = data.Updated_dt;
                     //AssignNutritionValues(data.Nutritions);
 
                     // call calculate nutrition facts
