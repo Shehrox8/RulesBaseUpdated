@@ -37,7 +37,7 @@ namespace Rule.Library
         public int? Meal_Time_Id
         {
             get { return GetProperty(Meal_Time_IdProperty); }
-            private set { SetProperty(Meal_Time_IdProperty, value); }
+            set { SetProperty(Meal_Time_IdProperty, value); }
         }
 
         public static readonly PropertyInfo<int> IdProperty = RegisterProperty<int>(c => c.Id);

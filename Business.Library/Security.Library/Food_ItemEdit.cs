@@ -52,6 +52,7 @@ namespace Rule.Library
         public static readonly PropertyInfo<string?> DescriptionProperty =
 RegisterProperty<string?>(nameof(Description));
         [Display(Name = "Description")]
+        [MaxLength(500)]
         public string? Description
         {
             get { return GetProperty(DescriptionProperty); }

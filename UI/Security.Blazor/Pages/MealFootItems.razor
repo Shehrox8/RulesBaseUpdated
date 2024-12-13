@@ -184,7 +184,7 @@
     protected override async Task OnParametersSetAsync()
     {
         await vmFood_ItemList.RefreshAsync(() => Food_ItemListPortal.FetchAsync());
-        await vmCategoryList.RefreshAsync(() => categoryListPortal.FetchAsync());
+        await vmCategoryList.RefreshAsync(() => categoryListPortal.FetchAsync(false, "DietPlan"));
         await vmRuleFood_ItemEdit.RefreshAsync(() => ruleFood_ItemEditPortal.CreateAsync());
         await vmFood_ItemList.RefreshAsync(() => Food_ItemListPortal.FetchAsync());
         await vmRuleFood_ItemList.RefreshAsync(() => ruleFood_ItemListPortal.FetchAsync(MealId,0));

@@ -78,34 +78,7 @@ else
                     <div class="card border-0">
                         <div class="card-body border-0" >
                             <div class="d-flex justify-content-center align-items-center mb-3">
-                                @if (Id != 0)
-                                {
-                                    <a @onclick="(() => detectFormTabClick(SubViewFoodItemForm.Information))">
-                                        @if (viewModeForm == SubViewFoodItemForm.Information)
-                                        {
-                                            <i class="fa-regular fa-circle-dot me-md-2 text-color-primary"></i>
-                                        }
-                                        else
-                                        {
-                                            <i class="fa-regular fa-circle me-md-2 text-color-primary"></i>
-                                        }
-                                        <span class="login-lead text-color-primary">Information</span>
-                                    </a>
-                                    <hr class="mx-sm-2" width="100px" />
-                                    <a @onclick="(() => detectFormTabClick(SubViewFoodItemForm.Nutrations))">
-                                        @if (viewModeForm == SubViewFoodItemForm.Nutrations)
-                                        {
-                                            <i class="fa-regular fa-circle-dot me-md-2 text-color-primary"></i>
-                                        }
-                                        else
-                                        {
-                                            <i class="fa-regular fa-circle me-md-2 text-color-primary"></i>
-                                        }
-                                        <span class="login-lead text-color-primary">Nutrition</span>
-                                    </a>
-                                }
-                                else
-                                {
+                                
                                     <a @onclick="(() => detectFormTabClick(SubViewFoodItemForm.Information))">
                                         @if (viewModeForm == SubViewFoodItemForm.Information)
                                         {
@@ -131,7 +104,6 @@ else
                                             }
                                             <span class="login-lead text-color-primary">Nutrition</span>
                                         </a>
-                                    }
                                 }
                             </div>
 
@@ -394,6 +366,7 @@ else
             else if (viewModeForm == SubViewFoodItemForm.Information)
             {
                 viewModeForm = SubViewFoodItemForm.Nutrations;
+                // NavigationManager.NavigateTo("/FoodItemEdit/" + vm.Model.Id);
                 
             }
              await vm.RefreshAsync(() => Food_ItemEditPortal.FetchAsync(vm.Model.Id));

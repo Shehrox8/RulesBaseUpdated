@@ -40,7 +40,6 @@ namespace Security.Blazor.Areas.Identity.Pages.Account
             IHttpContextAccessor httpContextAccessor
         )
         {
-            HttpContext.Session.Clear();
             _sessionStorage = sessionStorage;
             _Configuration = Configuration;
             _httpClient = httpClient;
