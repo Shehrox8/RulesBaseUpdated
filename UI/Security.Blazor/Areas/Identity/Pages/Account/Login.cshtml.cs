@@ -12,6 +12,8 @@ using Blazored.SessionStorage;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Http;
 using static System.Runtime.InteropServices.JavaScript.JSType;
+using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage;
+
 
 namespace Security.Blazor.Areas.Identity.Pages.Account
 {
@@ -20,7 +22,8 @@ namespace Security.Blazor.Areas.Identity.Pages.Account
     {
         private readonly ISessionStorageService _sessionStorage;
         private readonly HttpClient _httpClient;
-        private readonly IHttpContextAccessor _httpContextAccessor;
+        //private readonly IHttpContextAccessor _httpContextAccessor;
+        ProtectedSessionStorage _ProtectedSessionStore;
 
         [BindProperty]
         public string UsermailOrUsername { get; set; } = "";
@@ -37,19 +40,21 @@ namespace Security.Blazor.Areas.Identity.Pages.Account
             IConfiguration Configuration,
             ISessionStorageService sessionStorage,
             HttpClient httpClient,
-            IHttpContextAccessor httpContextAccessor
+            ProtectedSessionStorage ProtectedSessionStore
+        //IHttpContextAccessor httpContextAccessor
         )
         {
             _sessionStorage = sessionStorage;
             _Configuration = Configuration;
             _httpClient = httpClient;
-            _httpContextAccessor = httpContextAccessor;
+            //_httpContextAccessor = httpContextAccessor;
+            _ProtectedSessionStore = ProtectedSessionStore;
         }
 
         [BindProperty]
         public string? ErrorText { get; set; }
 
-        public async Task<IActionResult> OnPostAsync()
+        public  IActionResult OnPostAsync()
         {
             try
             {
@@ -61,7 +66,7 @@ namespace Security.Blazor.Areas.Identity.Pages.Account
 
                 if (User.Identity.IsAuthenticated)
                 {
-                    await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+                     HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme).RunSynchronously();
                 }
 
                 // Prepare the JSON payload
@@ -83,20 +88,23 @@ namespace Security.Blazor.Areas.Identity.Pages.Account
                 request.Headers.Add("businesstoken", "sMYZDPra9UKHwdczfYhVwUF/OFld6qfNq885td/ZLzA="); // Add the business token header
 
                 // Send the POST request
-                var response = await _httpClient.SendAsync(request);
+                var response =  _httpClient.SendAsync(request).Result;
 
                 if (response.IsSuccessStatusCode)
                 {
                     // Read and parse the response
-                    var responseContent = await response.Content.ReadAsStringAsync();
+                    var responseContent =  response.Content.ReadAsStringAsync().Result;
                     var loginResponse = JsonSerializer.Deserialize<LoginResponse>(responseContent);
 
                     if (loginResponse != null && !string.IsNullOrEmpty(loginResponse.AccessToken))
                     {
                         // Store the access token or other required data
-                        _httpContextAccessor.HttpContext?.Session?.SetString("SessionToken", loginResponse.AccessToken);
-                        _httpContextAccessor.HttpContext?.Session?.SetInt32("LoginUserId", loginResponse.Data.userID);
-                        _httpContextAccessor.HttpContext?.Session?.SetString("Role", Role);
+                        //HttpContext.Session.SetString("SessionToken", loginResponse.AccessToken);
+                        //HttpContext.Session.SetInt32("LoginUserId", loginResponse.Data.userID);
+                        //HttpContext.Session.SetString("Role", Role);
+                        _ProtectedSessionStore.SetAsync("SessionToken", loginResponse.AccessToken);
+                        _ProtectedSessionStore.SetAsync("LoginUserId", loginResponse.Data.userID);
+                        _ProtectedSessionStore.SetAsync("Role", Role);
                         //if (Role == "Admin")
                         //{
                         //    return LocalRedirect(Url.Content("~/Dietplan"));

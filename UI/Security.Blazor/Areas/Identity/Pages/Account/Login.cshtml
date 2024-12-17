@@ -1,6 +1,9 @@
 ﻿@page "/"
+@using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
 @model Security.Blazor.Areas.Identity.Pages.Account.LoginModel
 @inject Blazored.SessionStorage.ISessionStorageService sessionstorage
+
+@inject ProtectedSessionStorage ProtectedSessionStore
 
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 

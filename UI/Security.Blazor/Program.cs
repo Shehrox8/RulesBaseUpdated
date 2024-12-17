@@ -24,65 +24,77 @@ var builder = WebApplication.CreateBuilder(new WebApplicationOptions
     EnvironmentName = Environments.Development
 });
 
-var env = builder.Environment;
-
+// Set culture
 CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("en-CA");
 CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("en-CA");
 
-
+// Connection string
 var connectionString = builder.Configuration.GetConnectionString("PostgresDbString")
     ?? throw new InvalidOperationException("Connection string 'PostgresDbString' not found.");
 
+builder.Services.AddHttpContextAccessor(); // IHttpContextAccessor registered once.
+// Configure services
 builder.Services.AddDbContext<SecurityDBContext>(options => options.UseSqlServer(connectionString));
 
 builder.Services.AddServerSideBlazor()
-        .AddCircuitOptions(options =>
+    .AddCircuitOptions(options =>
+    {
+        if (builder.Environment.IsDevelopment())
         {
-            if (env.IsDevelopment())
-            {
-                options.DetailedErrors = true;
-            }
-        });
+            options.DetailedErrors = true;
+        }
+    });
 
 builder.Services.AddRazorPages();
 
 builder.Services.AddResponseCompression(opts =>
 {
-    opts.MimeTypes = ResponseCompressionDefaults.MimeTypes.Concat(
-        new[] { "application/octet-stream" });
+    opts.MimeTypes = ResponseCompressionDefaults.MimeTypes.Concat(new[] { "application/octet-stream" });
 });
 
 builder.Services.AddSyncfusionBlazor();
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-           .AddCookie();
+    .AddCookie();
+
 
 builder.Services.AddSession(options =>
 {
     options.IdleTimeout = TimeSpan.FromMinutes(20);
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always; // HTTPS cookies for production
 });
 
 builder.Services.AddAuthorizationCore();
-builder.Services.AddHttpContextAccessor();
 builder.Services.AddBlazoredSessionStorage();
 builder.Services.AddSecurityDalEfCore();
 builder.Services.AddSecurityObjectFactories();
 builder.Services.AddSecurityViewModels();
 
-builder.Services.AddCsla();
+builder.Services.AddCsla(cfg => cfg
+    .AddAspNetCore()
+    .AddServerSideBlazor());
+
 builder.Services.AddControllers().AddJsonOptions(x =>
     x.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles);
-builder.Services.AddCors();
 
-builder.Services.AddCsla(cfg => cfg
-  .AddAspNetCore()
-  .AddServerSideBlazor());
+// Configure CORS
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll", builder =>
+    {
+        builder.AllowAnyOrigin()
+               .AllowAnyMethod()
+               .AllowAnyHeader();
+    });
+});
 
+// Build app
 var app = builder.Build();
 
-if (env.IsDevelopment())
+// Configure middleware
+if (builder.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();
 }
@@ -92,7 +104,9 @@ else
     app.UseHsts();
 }
 
-Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("Mgo+DSMBPh8sVXJzS0d+WFlPd11dXmJWd1p/THNYflR1fV9DaUwxOX1dQl9nSH9SdUVmWHZecHVUQmk=;Mgo+DSMBMAY9C3t2UlhhQlVMfV5AQmBIYVp/TGpJfl96cVxMZVVBJAtUQF1hTX9Sd0ZjXH5XcHRURWBa;MzU3NTE0OUAzMjM3MmUzMDJlMzBGaWtFVGl0ZTRGdW1pOGVJMENDc3J5cER2ZDZPdFkwcFJXa1ZiQnkvaU13PQ==;MzU3NTE1MEAzMjM3MmUzMDJlMzBPTlQ0ZUtkdFliZWQreUxTUnNkc24wdzlzN0FrRFlsd1RlSSt0WXd0c1NBPQ==");
+// Register Syncfusion license
+Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense(
+    "Mgo+DSMBPh8sVXJzS0d+WFlPd11dXmJWd1p/THNYflR1fV9DaUwxOX1dQl9nSH9SdUVmWHZecHVUQmk=;Mgo+DSMBMAY9C3t2UlhhQlVMfV5AQmBIYVp/TGpJfl96cVxMZVVBJAtUQF1hTX9Sd0ZjXH5XcHRURWBa;MzU3NTE0OUAzMjM3MmUzMDJlMzBGaWtFVGl0ZTRGdW1pOGVJMENDc3J5cER2ZDZPdFkwcFJXa1ZiQnkvaU13PQ==;MzU3NTE1MEAzMjM3MmUzMDJlMzBPTlQ0ZUtkdFliZWQreUxTUnNkc24wdzlzN0FrRFlsd1RlSSt0WXd0c1NBPQ==");
 
 app.UseResponseCompression();
 app.UseHttpsRedirection();
@@ -100,16 +114,15 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-// Add UseSession before UseAuthorization
 app.UseSession();
 
 app.UseAuthentication();
 app.UseAuthorization();
 
+app.UseCors("AllowAll");
+
 app.MapBlazorHub();
 app.MapFallbackToPage("/_HostSecurity");
 
 app.UseCsla();
-app.UseCors();
-
 app.Run();
