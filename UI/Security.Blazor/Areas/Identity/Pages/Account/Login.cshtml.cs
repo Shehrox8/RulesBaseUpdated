@@ -39,8 +39,8 @@ namespace Security.Blazor.Areas.Identity.Pages.Account
         public LoginModel(
             IConfiguration Configuration,
             ISessionStorageService sessionStorage,
-            HttpClient httpClient,
-            ProtectedSessionStorage ProtectedSessionStore
+            HttpClient httpClient
+        //,ProtectedSessionStorage ProtectedSessionStore
         //IHttpContextAccessor httpContextAccessor
         )
         {
@@ -48,7 +48,7 @@ namespace Security.Blazor.Areas.Identity.Pages.Account
             _Configuration = Configuration;
             _httpClient = httpClient;
             //_httpContextAccessor = httpContextAccessor;
-            _ProtectedSessionStore = ProtectedSessionStore;
+            //_ProtectedSessionStore = ProtectedSessionStore;
         }
 
         [BindProperty]
@@ -99,12 +99,12 @@ namespace Security.Blazor.Areas.Identity.Pages.Account
                     if (loginResponse != null && !string.IsNullOrEmpty(loginResponse.AccessToken))
                     {
                         // Store the access token or other required data
-                        //HttpContext.Session.SetString("SessionToken", loginResponse.AccessToken);
-                        //HttpContext.Session.SetInt32("LoginUserId", loginResponse.Data.userID);
-                        //HttpContext.Session.SetString("Role", Role);
-                        _ProtectedSessionStore.SetAsync("SessionToken", loginResponse.AccessToken);
-                        _ProtectedSessionStore.SetAsync("LoginUserId", loginResponse.Data.userID);
-                        _ProtectedSessionStore.SetAsync("Role", Role);
+                        HttpContext.Session.SetString("SessionToken", loginResponse.AccessToken);
+                        HttpContext.Session.SetInt32("LoginUserId", loginResponse.Data.userID);
+                        HttpContext.Session.SetString("Role", Role);
+                        //_ProtectedSessionStore.SetAsync("SessionToken", loginResponse.AccessToken);
+                        //_ProtectedSessionStore.SetAsync("LoginUserId", loginResponse.Data.userID);
+                        //_ProtectedSessionStore.SetAsync("Role", Role);
                         //if (Role == "Admin")
                         //{
                         //    return LocalRedirect(Url.Content("~/Dietplan"));

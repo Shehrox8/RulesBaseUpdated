@@ -5,7 +5,7 @@
 @inject IHttpContextAccessor httpContextAccessor
 @inject NavigationManager NavManager
 
-@inject ProtectedSessionStorage ProtectedSessionStore
+@* @inject ProtectedSessionStorage ProtectedSessionStore *@
 
 
 
@@ -191,33 +191,35 @@
     {
         if (viewMode != tabs) // Navigate only if the view mode is different
         {
-            await ProtectedSessionStore.SetAsync("DietPlanTabs", tabs.ToString());
+            httpContextAccessor.HttpContext?.Session.SetString("DietPlanTabs", tabs.ToString());
+            // await ProtectedSessionStore.SetAsync("DietPlanTabs", tabs.ToString());
             viewMode = tabs;
             StateHasChanged();
             // NavManager.NavigateTo("/DietPlan", true);
         }
     }
-    protected override async  Task OnAfterRenderAsync(bool firstRender)
+    // protected override async Task OnAfterRenderAsync(bool firstRender)
+    protected override async Task OnParametersSetAsync()
     {
-        if (firstRender)
-        {
+        // if (firstRender)
+        // {
         try
         {
 
             // AdminTabSession = httpContextAccessor.HttpContext?.Session.GetString("DietPlanTabs") ?? "";
-            // Role = httpContextAccessor.HttpContext?.Session.GetString("Role") ?? "not set";
-            // FirstName = httpContextAccessor.HttpContext?.Session.GetString("PatientFirstName") ?? "";
-            // LastName = httpContextAccessor.HttpContext?.Session.GetString("PatientLastName") ?? "";
-            // PatientId = httpContextAccessor.HttpContext?.Session.GetInt32("PatientId") ?? 0;
+            Role = httpContextAccessor.HttpContext?.Session.GetString("Role") ?? "not set";
+            FirstName = httpContextAccessor.HttpContext?.Session.GetString("PatientFirstName") ?? "";
+            LastName = httpContextAccessor.HttpContext?.Session.GetString("PatientLastName") ?? "";
+            PatientId = httpContextAccessor.HttpContext?.Session.GetInt32("PatientId") ?? 0;
 
-            var x = await ProtectedSessionStore.GetAsync<string>("Role");
-            Role = x.Success ? x.Value : "";
-            var y = await ProtectedSessionStore.GetAsync<string>("PatientFirstName");
-            FirstName = y.Success ? y.Value : "";
-            var z = await ProtectedSessionStore.GetAsync<string>("PatientLastName");
-            LastName = z.Success ? z.Value : "";
-            var w = await ProtectedSessionStore.GetAsync<int>("PatientId");
-            PatientId = w.Success ? w.Value : 0;
+            // var x = await ProtectedSessionStore.GetAsync<string>("Role");
+            // Role = x.Success ? x.Value : "";
+            // var y = await ProtectedSessionStore.GetAsync<string>("PatientFirstName");
+            // FirstName = y.Success ? y.Value : "";
+            // var z = await ProtectedSessionStore.GetAsync<string>("PatientLastName");
+            // LastName = z.Success ? z.Value : "";
+            // var w = await ProtectedSessionStore.GetAsync<int>("PatientId");
+            // PatientId = w.Success ? w.Value : 0;
 
                 Error = "Role: " + Role ;
                 // if (!string.IsNullOrEmpty(AdminTabSession))
@@ -233,8 +235,8 @@
                 {
                     viewMode = Role == "Admin" ? SubViewDietPlan.Config : SubViewDietPlan.Patient;
                     // Update state without navigating
-                    // httpContextAccessor.HttpContext.Session.SetString("DietPlanTabs", viewMode.ToString());
-                    await ProtectedSessionStore.SetAsync("DietPlanTabs", viewMode.ToString());
+                    httpContextAccessor.HttpContext.Session.SetString("DietPlanTabs", viewMode.ToString());
+                    // await ProtectedSessionStore.SetAsync("DietPlanTabs", viewMode.ToString());
                     StateHasChanged();
                 }
                 else
@@ -247,7 +249,7 @@
                 Error = "Role: " +Role + "Error: " + ex.Message;
                 /* NavManager.NavigateTo("/", true); */ // Handle exception by redirecting
             }
-        }
+        // }
     }
 
 
