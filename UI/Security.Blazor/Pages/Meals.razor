@@ -10,6 +10,7 @@
 @inject NavigationManager NavManager
 @inject IHttpContextAccessor httpContextAccessor
 
+@inject StateManagementService session
 
 <div class="row">
 
@@ -255,7 +256,8 @@ else
     private async Task detectTabClick(SubViewDietPlan tabs)
     {
 
-        httpContextAccessor.HttpContext.Session.SetString("DietPlanTabs", tabs.ToString());
+        // httpContextAccessor.HttpContext?.Session.SetString("DietPlanTabs", tabs.ToString());
+        await session.SetItemAsync("DietPlanTabs", tabs.ToString());
         viewMode = tabs;
         NavManager.NavigateTo("/DietPlan");
     }
@@ -264,6 +266,13 @@ else
 
         try
         {
+            var tabs = await session.GetItemAsync("DietPlanTabs") ?? "";
+            // Update state without navigating
+            if (!string.IsNullOrEmpty(tabs))
+            {
+                viewMode = (SubViewDietPlan)Enum.Parse(typeof(SubViewDietPlan), tabs);
+
+            }
             await vm.RefreshAsync(() => MealsListPortal.FetchAsync());
         }
         catch (Dal.DataNotFoundException ex)

@@ -9,6 +9,8 @@
 @inject NavigationManager NavigationManager
 @inject IHttpContextAccessor httpContextAccessor
 
+@inject StateManagementService session
+
 
 <div class="container-fluid bg-gray">
     <div class="row">
@@ -132,7 +134,8 @@ else
     private async Task detectTabClick(SubViewDietPlan tabs)
     {
 
-        httpContextAccessor.HttpContext.Session.SetString("DietPlanTabs", tabs.ToString());
+        // httpContextAccessor.HttpContext?.Session.SetString("DietPlanTabs", tabs.ToString());
+        await session.SetItemAsync("DietPlanTabs", tabs.ToString());
         viewTab = tabs;
         NavigationManager.NavigateTo("/DietPlan");
 
@@ -142,7 +145,7 @@ else
     private async Task detectFormTabClick(SubViewMealsForm tabs)
     {
 
-        // httpContextAccessor.HttpContext.Session.SetString("DietPlan", tabs.ToString());
+        // httpContextAccessor.HttpContext?.Session.SetString("DietPlan", tabs.ToString());
         viewModeForm = tabs;
         // NavigationManager.NavigateTo("/DietPlan");
 
@@ -158,7 +161,13 @@ else
 
         try
         {
+            var tabs = await session.GetItemAsync("DietPlanTabs") ?? "";
+            // Update state without navigating
+            if (!string.IsNullOrEmpty(tabs))
+            {
+                viewTab = (SubViewDietPlan)Enum.Parse(typeof(SubViewDietPlan), tabs);
 
+            }
             if (Id == 0)
             {
                 await vm.RefreshAsync(() => UnitEditPortal.CreateAsync());

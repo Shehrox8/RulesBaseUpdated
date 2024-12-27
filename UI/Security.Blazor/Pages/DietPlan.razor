@@ -4,6 +4,9 @@
 @using Microsoft.AspNetCore.Http
 @inject IHttpContextAccessor httpContextAccessor
 @inject NavigationManager NavManager
+@inject StateManagementService session
+
+@inject IJSRuntime JSRuntime
 
 @* @inject ProtectedSessionStorage ProtectedSessionStore *@
 
@@ -53,10 +56,10 @@
 
             </div>
         </div>
-
+@* 
         <h1>
             <label>this is error: @Error</label>
-        </h1>
+        </h1> *@
 
         <div class="row mt-4" id="cardContainer">
             <!----------- Basic ----------->
@@ -73,7 +76,17 @@
                         </div>
                     </a>
                 </div>
-
+                <!-- MealTimes -->
+                <div class="col-md-4 mb-3">
+                    <a href="/MealTimes" class="tile-link" style="text-decoration:none">
+                        <div class="card shadow admin1-tile">
+                            <div class="card-body d-flex justify-content-between">
+                                <h4 class="card-title mt-2">Meal Times</h4>
+                                <i class="fa fa-clock-o fa-3x admin13-icon"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
                 <!-- Category -->
                 <div class="col-md-4 mb-3">
                     <a href="/DietPlanCategory" class="tile-link" style="text-decoration:none">
@@ -136,13 +149,13 @@
             <!----------- Patient ----------->
             @if (viewMode == SubViewDietPlan.Patient)
             {
-                <Patients></Patients>
+                <Patients/>
 
             }
             <!----------- Dietplans ----------->
             @if (viewMode == SubViewDietPlan.DietPlan)
             {
-                <AssignDietPlan FirstName="@FirstName" LastName="@LastName" PatientId="@PatientId"></AssignDietPlan>
+                <AssignDietPlan FirstName="@FirstName" LastName="@LastName" PatientId="@PatientId" />
 
             }
 
@@ -164,12 +177,14 @@
     private int UserIdSession { get; set; }
 
     private string AdminTabSession { get; set; }
-    private string Role { get; set; } = "";
+    private string Role { get; set; }
     private string Error { get; set; } = "";
 
     private string FirstName { get; set; } = "";
     private string LastName { get; set; } = "";
     private int PatientId { get; set; } = 0;
+
+    private string role;
 
     private SFNotificationToast ToastComponent = new SFNotificationToast();
 
@@ -191,27 +206,51 @@
     {
         if (viewMode != tabs) // Navigate only if the view mode is different
         {
-            httpContextAccessor.HttpContext?.Session.SetString("DietPlanTabs", tabs.ToString());
-            // await ProtectedSessionStore.SetAsync("DietPlanTabs", tabs.ToString());
+            // httpContextAccessor.HttpContext?.Session.SetString("DietPlanTabs", tabs.ToString());
+            await session.SetItemAsync("DietPlanTabs", tabs.ToString());
             viewMode = tabs;
             StateHasChanged();
             // NavManager.NavigateTo("/DietPlan", true);
         }
     }
-    // protected override async Task OnAfterRenderAsync(bool firstRender)
+    private bool isInitialized = false;
+
+    // protected override async Task OnParametersSetAsync()
+    // {
+    //     if (!isInitialized)
+    //     {
     protected override async Task OnParametersSetAsync()
+    // protected override async Task OnAfterRenderAsync(bool firstRender)
+    // protected override async Task OnParametersSetAsync()
     {
-        // if (firstRender)
+        // if (firstRender)SS
         // {
         try
         {
+            Role = await session.GetItemAsync("Role");
+            // role = await JSRuntime.InvokeAsync<string>("sessionStorage.getItem", "Role");
+            // if (string.IsNullOrEmpty(role))
+            // {
+            //     role = "Role not set";
+            // }
+            // Role = session.Role;
 
-            // AdminTabSession = httpContextAccessor.HttpContext?.Session.GetString("DietPlanTabs") ?? "";
-            Role = httpContextAccessor.HttpContext?.Session.GetString("Role") ?? "not set";
-            FirstName = httpContextAccessor.HttpContext?.Session.GetString("PatientFirstName") ?? "";
-            LastName = httpContextAccessor.HttpContext?.Session.GetString("PatientLastName") ?? "";
-            PatientId = httpContextAccessor.HttpContext?.Session.GetInt32("PatientId") ?? 0;
+            // if (!string.IsNullOrEmpty(httpContextAccessor.HttpContext?.Session.GetString("Role")))
+            // {
+            //     // AdminTabSession = httpContextAccessor.HttpContext?.Session.GetString("DietPlanTabs") ?? "";
+            //     Role = httpContextAccessor.HttpContext?.Session.GetString("Role") ?? "not set";
 
+            // }
+
+            // if (!string.IsNullOrEmpty(httpContextAccessor.HttpContext?.Session.GetString("PatientFirstName"))){
+            //     FirstName = httpContextAccessor.HttpContext?.Session.GetString("PatientFirstName") ?? "";
+            //     LastName = httpContextAccessor.HttpContext?.Session.GetString("PatientLastName") ?? "";
+            //     PatientId = httpContextAccessor.HttpContext?.Session.GetInt32("PatientId") ?? 0;
+
+            // }
+            FirstName = await session.GetItemAsync("PatientFirstName") ?? "";
+            LastName = await session.GetItemAsync("PatientLastName") ?? "";
+            PatientId = await session.GetIntAsync("PatientId") ?? 0;
             // var x = await ProtectedSessionStore.GetAsync<string>("Role");
             // Role = x.Success ? x.Value : "";
             // var y = await ProtectedSessionStore.GetAsync<string>("PatientFirstName");
@@ -221,23 +260,32 @@
             // var w = await ProtectedSessionStore.GetAsync<int>("PatientId");
             // PatientId = w.Success ? w.Value : 0;
 
-                Error = "Role: " + Role ;
-                // if (!string.IsNullOrEmpty(AdminTabSession))
-                // {
-                //     viewMode = (SubViewDietPlan)Enum.Parse(typeof(SubViewDietPlan), AdminTabSession);
-                // }
-                // else
-                // {
-                //     // Set default viewMode based on Role
-                // }
+            // Error = "Role: " + role;
+            // if (!string.IsNullOrEmpty(AdminTabSession))
+            // {
+            //     viewMode = (SubViewDietPlan)Enum.Parse(typeof(SubViewDietPlan), AdminTabSession);
+            // }
+            // else
+            // {
+            //     // Set default viewMode based on Role
+            // }
 
-                if (Role !=null && ( Role == "Admin" || Role == "Dietitian"))
+            if (Role != null && (Role == "Admin" || Role == "Dietitian"))
+            {
+                var tabs = await session.GetItemAsync("DietPlanTabs") ?? "";
+                // Update state without navigating
+                if (string.IsNullOrEmpty(tabs))
                 {
                     viewMode = Role == "Admin" ? SubViewDietPlan.Config : SubViewDietPlan.Patient;
-                    // Update state without navigating
-                    httpContextAccessor.HttpContext.Session.SetString("DietPlanTabs", viewMode.ToString());
-                    // await ProtectedSessionStore.SetAsync("DietPlanTabs", viewMode.ToString());
-                    StateHasChanged();
+                    await session.SetItemAsync("DietPlanTabs", viewMode.ToString());
+                }
+                else
+                {
+                    viewMode = (SubViewDietPlan)Enum.Parse(typeof(SubViewDietPlan), tabs);
+                    
+                }
+                // await ProtectedSessionStore.SetAsync("DietPlanTabs", viewMode.ToString());
+                    // StateHasChanged();
                 }
                 else
                 {
@@ -246,9 +294,10 @@
             }
             catch (Exception ex)
             {
-                Error = "Role: " +Role + "Error: " + ex.Message;
+            Error = "Role: " + role + "Error: " + ex.Message;
                 /* NavManager.NavigateTo("/", true); */ // Handle exception by redirecting
             }
+            // isInitialized = true;
         // }
     }
 

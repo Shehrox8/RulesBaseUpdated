@@ -18,6 +18,8 @@ using Rule.Blazor.Pages;
 using System.Globalization;
 using Rule.Dal;
 using Google.Api;
+using Microsoft.Extensions.DependencyInjection;
+using Rule.Blazor.Data;
 
 var builder = WebApplication.CreateBuilder(new WebApplicationOptions
 {
@@ -71,6 +73,13 @@ builder.Services.AddBlazoredSessionStorage();
 builder.Services.AddSecurityDalEfCore();
 builder.Services.AddSecurityObjectFactories();
 builder.Services.AddSecurityViewModels();
+
+
+//builder.Services.AddScoped<UserScopeService>();
+StateManagementService.WebServer = builder.Configuration["WebServer"];
+StateManagementService._storageType = builder.Configuration["StorageType"];
+builder.Services.AddScoped<StateManagementService>();
+//builder.Services.AddSingleton<SessionService>();
 
 builder.Services.AddCsla(cfg => cfg
     .AddAspNetCore()

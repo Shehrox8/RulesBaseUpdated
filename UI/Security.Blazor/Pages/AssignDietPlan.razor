@@ -18,6 +18,9 @@
 @inject NavigationManager NavigationManager
 @inject IHttpContextAccessor httpContextAccessor
 
+@inject StateManagementService session
+
+
 <span class="text-danger">@vm.ViewModelErrorText</span>
 
 
@@ -189,7 +192,8 @@ else
         {
             await vmPatienDietPlanList.RefreshAsync(() => PatienDietPlanListPortal.FetchAsync(PatientId,0,0));
             await vm.RefreshAsync(() => Diet_PlanListPortal.FetchAsync());
-            ProviderId = httpContextAccessor.HttpContext?.Session.GetInt32("LoginUserId") ?? 0;
+            // ProviderId = httpContextAccessor.HttpContext?.Session.GetInt32("LoginUserId") ?? 0;
+            ProviderId = await session.GetIntAsync("LoginUserId") ?? 0;
 
         }
         catch (Dal.DataNotFoundException ex)

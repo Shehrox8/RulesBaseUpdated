@@ -169,7 +169,7 @@ else
     private async Task detectTabClick(SubViewAdminDashboard tabs)
     {
 
-        httpContextAccessor.HttpContext.Session.SetString("AdminTabs", tabs.ToString());
+        httpContextAccessor.HttpContext?.Session.SetString("AdminTabs", tabs.ToString());
         viewTab = tabs;
         NavManager.NavigateTo("/Ruleengin");
 

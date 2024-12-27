@@ -49,6 +49,8 @@
 @inject NavigationManager NavigationManager
 @inject IConfiguration Configuration
 
+@inject StateManagementService session
+
 @if(Id != 0)
 {
     <div class="row">
@@ -851,7 +853,8 @@ else
     private async Task detectTabClick(SubViewDietPlan tabs)
     {
 
-        httpContextAccessor.HttpContext.Session.SetString("DietPlanTabs", tabs.ToString());
+        // httpContextAccessor.HttpContext?.Session.SetString("DietPlanTabs", tabs.ToString());
+        await session.SetItemAsync("DietPlanTabs", tabs.ToString());
         viewModeTab = tabs;
         NavigationManager.NavigateTo("/DietPlan");
     }
@@ -1020,8 +1023,11 @@ else
             await InvokeAsync(() => StateHasChanged());
         };
 
-        DietplanId = httpContextAccessor.HttpContext.Session.GetInt32("DietPlanId") ?? 0;
-        DietplanName = httpContextAccessor.HttpContext.Session.GetString("DietPlanName") ?? "";
+        // DietplanId = httpContextAccessor.HttpContext?.Session.GetInt32("DietPlanId") ?? 0;
+        // DietplanName = httpContextAccessor.HttpContext?.Session.GetString("DietPlanName") ?? "";
+
+        DietplanId = await session.GetIntAsync("DietPlanId") ?? 0;
+        DietplanName = await session.GetItemAsync("DietPlanName") ?? "";
 
     }
 
@@ -1031,6 +1037,13 @@ else
     {
         try
         {
+            var tabs = await session.GetItemAsync("DietPlanTabs") ?? "";
+            // Update state without navigating
+            if (!string.IsNullOrEmpty(tabs))
+            {
+                viewModeTab = (SubViewDietPlan)Enum.Parse(typeof(SubViewDietPlan), tabs);
+
+            }
             await vmMeals.RefreshAsync(() => mealsListPortal.FetchAsync());
             if(Id != 0)
             {
@@ -1042,7 +1055,7 @@ else
             {
                 await vmDietPlanListMeals.RefreshAsync(() => DietPlanMealsListPortal.FetchAsync(Id));
                 await vm.RefreshAsync(() => DietplanEditPortal.CreateAsync());
-                DietplanId = httpContextAccessor.HttpContext.Session.GetInt32("DietPlanId") ?? 0;
+                DietplanId = await session.GetIntAsync("DietPlanId") ?? 0;
 
             }
             await vmFoodItems.RefreshAsync(() => FoodItemsListPortal.FetchAsync());
@@ -1052,7 +1065,7 @@ else
             await vmDietPlanMeals.RefreshAsync(() => DietPlanMealsPortal.CreateAsync());
             await vmMealFoodItemsEdit.RefreshAsync(() => MealFoodItemsEditPortal.CreateAsync());
 
-            DietplanName = httpContextAccessor.HttpContext.Session.GetString("DietPlanName") ?? "";
+            DietplanName = await session.GetItemAsync("DietPlanName") ?? "";
             MealId = 0;
             TimeId = 0;
             SequenceNo = 0;
@@ -1074,8 +1087,10 @@ else
 
             await vm.SaveAsync();
 
-            httpContextAccessor.HttpContext.Session.SetInt32("DietPlanId", vm.Model.Id);
-            httpContextAccessor.HttpContext.Session.SetString("DietPlanName", vm.Model.Name);
+            // httpContextAccessor.HttpContext?.Session.SetInt32("DietPlanId", vm.Model.Id);
+            // httpContextAccessor.HttpContext?.Session.SetString("DietPlanName", vm.Model.Name);
+            await session.SetIntAsync("DietPlanId", vm.Model.Id);
+            await session.SetItemAsync("DietPlanName", vm.Model.Name);
             DietplanId = vm.Model.Id;
             DietplanName = vm.Model.Name;
             viewMode = SubViewDietPlanConfig.Meals;

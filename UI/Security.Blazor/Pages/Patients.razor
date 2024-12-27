@@ -18,6 +18,8 @@
 @inject NavigationManager NavigationManager
 @inject IHttpContextAccessor httpContextAccessor
 
+@inject StateManagementService session
+
 @* <span class="text-danger">@vm.ViewModelErrorText</span> *@
 
 
@@ -134,7 +136,8 @@ else
                     filteredPatients = patients;
             }
 
-            ProviderId = httpContextAccessor.HttpContext?.Session.GetInt32("LoginUserId") ?? 0;
+            // ProviderId = httpContextAccessor.HttpContext?.Session.GetInt32("LoginUserId") ?? 0;
+            ProviderId = await session.GetIntAsync("LoginUserId") ?? 0;
 
         }
         catch (Dal.DataNotFoundException ex)
@@ -216,12 +219,16 @@ else
 
 
     // Select a patient and close the dropdown
-    private void SelectPatient(Patient patient)
+    private async void SelectPatient(Patient patient)
     {
-        httpContextAccessor.HttpContext?.Session.SetString("PatientFirstName", patient.firstName);
-        httpContextAccessor.HttpContext?.Session.SetString("PatientLastName", patient.lastName);
-        httpContextAccessor.HttpContext?.Session.SetInt32("PatientId", patient.patientId);
-        httpContextAccessor.HttpContext?.Session.SetString("DietPlanTabs", "DietPlan");
+        await session.SetItemAsync("PatientFirstName", patient.firstName);
+        await session.SetItemAsync("PatientLastName", patient.lastName);
+        await session.SetItemAsync("DietPlanTabs", "DietPlan");
+        await session.SetIntAsync("PatientId", patient.patientId);
+        // httpContextAccessor.HttpContext?.Session.SetString("PatientFirstName", patient.firstName);
+        // httpContextAccessor.HttpContext?.Session.SetString("PatientLastName", patient.lastName);
+        // httpContextAccessor.HttpContext?.Session.SetInt32("PatientId", patient.patientId);
+        // httpContextAccessor.HttpContext?.Session.SetString("DietPlanTabs", "DietPlan");
         NavigationManager.NavigateTo("/Dietplan", true);
     }
 

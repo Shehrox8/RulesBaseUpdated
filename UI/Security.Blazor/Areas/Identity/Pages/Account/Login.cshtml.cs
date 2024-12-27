@@ -13,6 +13,8 @@ using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Http;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage;
+using Rule.Blazor.Data;
+using Rule.DalEfCore.Configuration;
 
 
 namespace Security.Blazor.Areas.Identity.Pages.Account
@@ -102,6 +104,11 @@ namespace Security.Blazor.Areas.Identity.Pages.Account
                         HttpContext.Session.SetString("SessionToken", loginResponse.AccessToken);
                         HttpContext.Session.SetInt32("LoginUserId", loginResponse.Data.userID);
                         HttpContext.Session.SetString("Role", Role);
+                        TempData["Role"] = Role;
+                        TempData["SessionToken"] = loginResponse.AccessToken;
+                        TempData["LoginUserId"] = loginResponse.Data.userID;
+                        TempData["TargetUrl"] = Url.Content("~/Dietplan");
+                        //_sessionService.updateRole(Role);
                         //_ProtectedSessionStore.SetAsync("SessionToken", loginResponse.AccessToken);
                         //_ProtectedSessionStore.SetAsync("LoginUserId", loginResponse.Data.userID);
                         //_ProtectedSessionStore.SetAsync("Role", Role);
@@ -114,7 +121,13 @@ namespace Security.Blazor.Areas.Identity.Pages.Account
                         //    return LocalRedirect(Url.Content("~/Ruleengin"));
                         //}
                         // Redirect to the "rule" page directly
-                        return LocalRedirect(Url.Content("~/Dietplan"));
+                        //ViewData["SessionScript"] = $@"
+                        //            <script>
+                        //                sessionStorage.setItem('Role', '{Role}');
+                        //                sessionStorage.setItem('SessionToken', '{loginResponse.AccessToken}');
+                        //                console.log('Session values set:', sessionStorage.getItem('Role'), sessionStorage.getItem('SessionToken'));
+                        //            </script>";
+                        return LocalRedirect(Url.Content("~/SessionMidelware"));
                     }
                     else
                     {

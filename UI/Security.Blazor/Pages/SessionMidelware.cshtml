@@ -1,0 +1,39 @@
+﻿@page "/SessionMidelware"
+@model Rule.Blazor.Pages.SessionMidelwareModel
+
+@* <h1>Blazor Component Host</h1> *@
+
+@if (TempData["Role"] != null)
+{
+    <script>
+        const Role = '@TempData["Role"]';
+        sessionStorage.setItem("Role", Role);
+        @* window.location.href = "/Dietplan"; *@
+    </script>
+}
+@if (TempData["LoginUserId"] != null)
+{
+    <script>
+        const LoginUserId = '@TempData["LoginUserId"]';
+        sessionStorage.setItem("LoginUserId", LoginUserId);
+        @* console.log("SessionStorage updated:", SessionUsername); *@
+    </script>
+}
+@if (TempData["SessionToken"] != null)
+{
+    <script>
+        const SessionToken = '@TempData["SessionToken"]';
+        sessionStorage.setItem("SessionToken", SessionToken);
+        @* console.log("SessionStorage updated:", SessionUsername); *@
+    </script>
+}
+@if (TempData["TargetUrl"] != null)
+{
+        <script>
+        const strUrl = '@TempData["TargetUrl"]';
+        window.location.href = strUrl;
+    </script>
+ 
+}
+
+<MyBlazorComponent />

@@ -1,0 +1,232 @@
+﻿@page "/MealTimes"
+
+@using Csla.Blazor
+@using Csla.Rules
+
+@inject Csla.Blazor.ViewModel<TimeList> vm
+@inject Csla.IDataPortal<TimeList> TimeListPortal
+@inject Csla.IDataPortal<TimeEdit> TimeEditPortal
+
+@inject NavigationManager NavManager
+@inject IHttpContextAccessor httpContextAccessor
+
+@inject StateManagementService session
+
+<div class="row">
+
+    <div class="col-lg-12 m-auto">
+
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <ul class="nav nav-tabs nav-tabsTab mt-3" id="myTab" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link nav-linkTab @(viewMode == SubViewDietPlan.Config ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Config)">Dietplan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-linkTab @(viewMode == SubViewDietPlan.Basic ? "active-tabTab" : "")" Rule-bs-toggle="tab" role="tab" @onclick="() => detectTabClick(SubViewDietPlan.Basic)">Master Setup</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<link rel="icon" type="image/png" href="images/icons/favicon.ico" />
+
+<span class="text-danger">@vm.ViewModelErrorText</span>
+
+@if (vm.Model == null)
+{
+    <Loading />
+}
+else
+{
+    <div class="container-fluid status-bar mt-2">
+        <div class="top-bar d-flex justify-content-between align-items-center">
+            <h4 class="topbar-title">
+
+               Meal Time
+            </h4>
+
+            <a href="/MealTimesEdit" style="text-decoration: none; margin-left: 10px;">
+                <button class="btn filterbtn btn-sm" style="border-radius:8px" data-toggle="tooltip" data-placement="top"
+                        title="Add New Unit">
+                    <i class="fa fa-plus"> </i>  Add
+                </button>
+            </a>
+
+
+        </div>
+
+        @if (hasError)
+        {
+            <Alerts message=@errorMessage type=@errorType />
+        }
+
+    </div>
+    <!-- navbar end -->
+    <!-- main content Start -->
+    <div class="container-fluid main-content bg-gray mt-5">
+
+
+        <div class="row">
+
+            <div class="col-lg-12 mt-4">
+
+                <div id="my-tab-content" class="tab-content">
+
+
+                   @*  <div class="card mb-3">
+                        <div class="card-body"> *@
+
+                            <div class="table-responsive">
+
+                                <SfGrid DataSource="@vm.Model" GridLines="GridLine.Default" AllowTextWrap="true" AllowPaging="true" RowHeight="50" AllowFiltering="true" AllowReordering="true" AllowSorting="true" AllowGrouping="false" AllowResizing="true">
+                                    <GridTextWrapSettings WrapMode="Syncfusion.Blazor.Grids.WrapMode.Both"></GridTextWrapSettings>
+                                    <GridPageSettings PageSize="30"></GridPageSettings>
+                                    <GridColumns>
+                                        <GridColumn Field=@nameof(TimeInfo.Name) HeaderText="Name" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                               @*  <GridColumn Field=@nameof(TimeInfo.Time) HeaderText="Time" TextAlign="TextAlign.Center" Width="auto"></GridColumn> *@
+                                @* <GridColumn Field=@nameof(TimeInfo.Calories) HeaderText="Calories" TextAlign="TextAlign.Center" Width="auto"></GridColumn> *@
+                         
+                                        <GridColumn HeaderText="Action" TextAlign="TextAlign.Center" Width="auto" AllowSearching="true">
+                                            <Template Context="fee">
+                                                @{
+                                                    var data = fee as TimeInfo;
+                                                    if (data != null)
+                                                    {
+                                                        <div>
+
+                                                            @if (data.Id == itemSelectedForDeletion)
+                                                            {
+                                                                <a href="javascript: void(0);" @onclick="() => Delete(data.Id)">
+                                                                    <button class="btn btn-outline-warning btn-sm mr-1 action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Confirm Delete">
+                                                                        <i class="fa fa-check"></i>
+                                                                    </button>
+                                                                </a>
+
+                                                                <a href="javascript: void(0);" @onclick="() => itemSelectedForDeletion = 0">
+                                                                    <button class="btn btn-outline-success btn-sm action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Cancel">
+                                                                        <i class="fa fa-times"></i>
+                                                                    </button>
+                                                                </a>
+                                                            }
+                                                            else
+                                                            {
+                                                                <a href="MealTimesEdit/@data.Id">
+                                                                    <button class="btn btn-outline-primary btn-sm action-btns me-2" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Edit">
+                                                                        <i class="fa fa-edit"></i>
+                                                                    </button>
+                                                                </a>
+
+                                                                <a href="javascript: void(0);" @onclick="() => SelectForDelete(data.Id)">
+                                                                    <button class="btn btn-outline-danger btn-sm action-btns" style="border-radius:5px" data-toggle="tooltip" data-placement="top" title="Delete">
+                                                                        <i class="fa fa-trash"></i>
+                                                                    </button>
+                                                                </a>
+                                                            }
+                                                        </div>
+                                                    }
+                                                }
+                                            </Template>
+                                        </GridColumn>
+
+                                    </GridColumns>
+                                </SfGrid>
+
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+                <!----Tab content ends---->
+            </div>
+ @*        </div>
+    </div> *@
+    <!-- Main content End -->
+}
+
+
+@code {
+
+
+    private int itemSelectedForDeletion = 0;
+    private bool hasError = false;
+    private string errorType = "warning";
+    private string errorMessage = "";
+
+
+    private SubViewDietPlan viewMode = SubViewDietPlan.Basic;
+
+    private async Task detectTabClick(SubViewDietPlan tabs)
+    {
+
+        // httpContextAccessor.HttpContext?.Session.SetString("DietPlanTabs", tabs.ToString());
+        await session.SetItemAsync("DietPlanTabs", tabs.ToString());
+        viewMode = tabs;
+        NavManager.NavigateTo("/DietPlan");
+    }
+    protected override async Task OnParametersSetAsync()
+    {
+
+        try
+        {
+            var tabs = await session.GetItemAsync("DietPlanTabs") ?? "";
+            // Update state without navigating
+            if (!string.IsNullOrEmpty(tabs))
+            {
+                viewMode = (SubViewDietPlan)Enum.Parse(typeof(SubViewDietPlan), tabs);
+
+            }
+            await vm.RefreshAsync(() => TimeListPortal.FetchAsync());
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+    }
+
+    private void SelectForDelete(int p_Id)
+    {
+        itemSelectedForDeletion = p_Id;
+    }
+
+    private async void Delete(int p_Id)
+    {
+
+        try
+        {
+            await TimeEditPortal.DeleteAsync(p_Id);
+            await vm.RefreshAsync(() => TimeListPortal.FetchAsync());
+            StateHasChanged();
+        }
+        catch (Dal.DataNotFoundException ex)
+        {
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+
+            hasError = true;
+            errorType = "warning";
+            errorMessage = ex.Message;
+        }
+    }
+ 
+}

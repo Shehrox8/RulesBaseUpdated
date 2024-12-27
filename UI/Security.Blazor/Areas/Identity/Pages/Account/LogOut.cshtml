@@ -9,16 +9,16 @@
 @functions {
   public async Task<IActionResult> OnPost()
   {
-        HttpContext.Session.Clear();
 
-    if (User != null && User.Identity != null && User.Identity.IsAuthenticated)
-    {
+    // if (User != null && User.Identity != null && User.Identity.IsAuthenticated)
+    // {
         
       await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+        HttpContext.Session.Clear();
       //SessionStorage
       //await sessionstorage.SetItemAsync<string>("SessionUserId", null);
       //      HttpContext.Session.Clear();
-      //     httpContextAccessor.HttpContext.Session.Remove("SessionUserId");
+      //     httpContextAccessor.HttpContext?.Session.Remove("SessionUserId");
 
       // reset all session
 
@@ -40,7 +40,7 @@
             //}
 
 
-    }
+    // }
 
     return Redirect("~/");
   }

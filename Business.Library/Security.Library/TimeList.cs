@@ -57,14 +57,14 @@ namespace Rule.Library
 
         [Fetch]
         private void Fetch([Inject] ITimeDal dal,
-             [Inject] IChildDataPortal<TimeInfo> childDataPortal, [Inject] IDataPortal<Rule_ActionsList> childDataPortalRule_Actions)
+             [Inject] IChildDataPortal<TimeInfo> childDataPortal)
         {
-            Fetch(null, dal, childDataPortal, childDataPortalRule_Actions);
+            Fetch(null, dal, childDataPortal);
         }
 
         [Fetch]
         private void Fetch(string Name, [Inject] ITimeDal dal,
-                   [Inject] IChildDataPortal<TimeInfo> childDataPortal, [Inject] IDataPortal<Rule_ActionsList> childDataPortalRule_Actions)
+                   [Inject] IChildDataPortal<TimeInfo> childDataPortal)
         {
             //ControlInfo obhControlInfo = ControlList.GetControlList("PRIVATE_KEY").First<ControlInfo>();//Added Latest
 
