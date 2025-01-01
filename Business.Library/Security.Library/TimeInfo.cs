@@ -20,10 +20,21 @@ namespace Rule.Library
         public static readonly PropertyInfo<string?> NameProperty =
       RegisterProperty<string?>(c => c.Name);
         [Display(Name = "Name")]
+        [MaxLength(50)]
         public string? Name
         {
             get { return GetProperty(NameProperty); }
             private set { LoadProperty(NameProperty, value); }
+        }
+
+        public static readonly PropertyInfo<string?> DescriptionProperty =
+   RegisterProperty<string?>(c => c.Description);
+        [Display(Name = "Name")]
+        [MaxLength(500)]
+        public string? Description
+        {
+            get { return GetProperty(DescriptionProperty); }
+            private set { LoadProperty(DescriptionProperty, value); }
         }
 
         public static readonly PropertyInfo<string?> Created_byProperty =
@@ -73,6 +84,7 @@ namespace Rule.Library
 
             Id = item.Id;
             Name = item.Name;
+            Description = item.Description;
             Created_by = item.Created_by;
             Created_dt = item.Created_dt;
             Updated_by = item.Updated_by;

@@ -112,20 +112,20 @@ else
                                 @if (viewModeForm == SubViewFoodItemForm.Information)
                                 {
                                 <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Name)" />
-                                <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Description)" />
-                                <NumberInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Standard_Quantity)" />
+                                <TextAreaRowWithLabelA rows="3" Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Description)" />
+                                <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Standard_Quantity)" />
                                 <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select Unit ~" Property="vm.GetPropertyInfo(() => vm.Model.Standard_Unit_Id)">
                                     @foreach (var unit in vmUnit.Model)
                                     {
                                             <option value="@unit.Id" selected="@(unit.Id == vm.Model.Standard_Unit_Id)">@unit.Name</option>
                                     }
                                 </SelectIntWithLabel>
-                                <NumberInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.User_Friendly_Quantity)" />
+                                <DoubleInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.User_Friendly_Quantity)" />
                                 <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.User_Friendly_Unit)" />
                                     <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select Category ~" Property="vm.GetPropertyInfo(() => vm.Model.Category_Id)">
                                         @foreach (var category in vmCategory.Model)
                                         {
-                                            <option value="@category.Id" selected="@(category.Id == vm.Model.Category_Id)">@category.Description</option>
+                                            <option value="@category.Id" selected="@(category.Id == vm.Model.Category_Id)">@category.Code</option>
                                         }
                                     </SelectIntWithLabel>
                                  @if (vm.Model.Active)

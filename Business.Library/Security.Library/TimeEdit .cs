@@ -41,10 +41,21 @@ namespace Rule.Library
   RegisterProperty<string?>(nameof(Name));
         [Display(Name = "Name")]
         [Required]
+        [MaxLength(50)]
         public string? Name
         {
             get { return GetProperty(NameProperty); }
             set { SetProperty(NameProperty, value); }
+        }
+
+        public static readonly PropertyInfo<string?> DescriptionProperty =
+RegisterProperty<string?>(nameof(Description));
+        [Display(Name = "Description")]
+        [MaxLength(500)]
+        public string? Description
+        {
+            get { return GetProperty(DescriptionProperty); }
+            set { SetProperty(DescriptionProperty, value); }
         }
 
         public static readonly PropertyInfo<string?> Created_byProperty =
@@ -302,6 +313,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                 {
                     Id = data.Id;
                     Name = data.Name;
+                    Description = data.Description;
                     Created_by = data.Created_by;
                     Created_dt = data.Created_dt;
                     Updated_by = data.Updated_by;
@@ -326,6 +338,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     {
                         Id = Id,
                         Name = Name,
+                        Description = Description,
                         Created_by = Created_by,
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,
@@ -354,6 +367,7 @@ RegisterProperty<DateTime?>(nameof(Updated_dt));
                     {
                         Id = Id,
                         Name = Name,
+                        Description = Description,
                         Created_by = Created_by,
                         Created_dt = Created_dt,
                         Updated_by = Updated_by,

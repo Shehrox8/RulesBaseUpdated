@@ -589,11 +589,11 @@ namespace Rule.DalEfCore.Configuration
         public int Id { get; set; }
         public string? Name { get; set; }
         public string? Description { get; set; }
-        public int? Standard_Quantity { get; set; }
+        public double? Standard_Quantity { get; set; }
         public string? Standard_Unit { get; set; }
         public int? Standard_Unit_Id { get; set; }
         public int? Category_Id { get; set; }
-        public int? User_Friendly_Quantity { get; set; }
+        public double? User_Friendly_Quantity { get; set; }
         public string? User_Friendly_Unit { get; set; }
         public string? Created_by { get; set; }
         public DateTime? Created_dt { get; set; }
@@ -650,6 +650,7 @@ namespace Rule.DalEfCore.Configuration
         [Key]
         public int Id { get; set; }
         public string? Name { get; set; }
+        public string? Description { get; set; }
         public string? Created_by { get; set; }
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }

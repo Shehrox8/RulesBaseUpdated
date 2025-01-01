@@ -48,7 +48,7 @@
             Meals
         </h4>
 
-        <a href="/DietPlan" style="text-decoration: none; margin-left: 10px;">
+        <a href="/Meals" style="text-decoration: none; margin-left: 10px;">
                     <button class="btn filterbtn btn-sm" style="border-radius:8px" data-toggle="tooltip" data-placement="top"
                     title="View Meals List">
                         <i class="fa fa-list"> </i> Back to List
@@ -123,7 +123,7 @@ else
                             {
                             <div class="row" >
                                 <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Name)" />
-                                <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Description)" />
+                                    <TextAreaRowWithLabelA rows="3" Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Description)" />
                                 <SelectIntWithLabel Alert="false" Col_Nos="mb-3" Placeholder="~ Select Time ~" Property="vm.GetPropertyInfo(() => vm.Model.Meal_Time_Id)">
                                         @foreach (var time in vmTime.Model)
                                         {

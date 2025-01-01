@@ -88,9 +88,25 @@ else
                                     <GridTextWrapSettings WrapMode="Syncfusion.Blazor.Grids.WrapMode.Both"></GridTextWrapSettings>
                                     <GridPageSettings PageSize="30"></GridPageSettings>
                                     <GridColumns>
-                                        <GridColumn Field=@nameof(RuleActions_CategoryInfo.Id) HeaderText="ID" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                                        @* <GridColumn Field=@nameof(RuleActions_CategoryInfo.Id) HeaderText="ID" TextAlign="TextAlign.Center" Width="auto"></GridColumn> *@
                                         <GridColumn Field=@nameof(RuleActions_CategoryInfo.Code) HeaderText="Code" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
-                                        <GridColumn Field=@nameof(RuleActions_CategoryInfo.Description) HeaderText="Description" TextAlign="TextAlign.Center" Width="auto"></GridColumn>
+                                        <GridColumn Field=@nameof(RuleActions_CategoryInfo.Description) HeaderText="Description" TextAlign="TextAlign.Center" Width="auto">
+                                         <Template Context="Description">
+                                        @{
+                                            var data = Description as RuleActions_CategoryInfo;
+                                        if (data != null)
+                                        {
+                                        <p style=" display: -webkit-box;
+                                                  -webkit-line-clamp: 3;        
+                                                  -webkit-box-orient: vertical; 
+                                                  overflow: hidde;
+                                                  text-overflow: ellipsis; ">
+                                                @data.Description
+                                            </p>
+                                        }
+                                        }
+                                            </Template>
+                                        </GridColumn>
                                          <GridColumn Field=@nameof(RuleActions_CategoryInfo.Show_In_Menu) HeaderText="Show In Menu" TextAlign="TextAlign.Center" Width="auto">
                                             <Template Context="Show_In_Menu">
                                                 @{

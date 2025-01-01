@@ -10,6 +10,7 @@ namespace Rule.Dal
 
         public int Id { get; set; }
         public string? Name { get; set; }
+        public string? Description { get; set; }
         public string? Created_by { get; set; }
         public DateTime? Created_dt { get; set; }
         public string? Updated_by { get; set; }

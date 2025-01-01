@@ -42,6 +42,7 @@ namespace Rule.Library
   RegisterProperty<string?>(nameof(Code));
         [Display(Name = "Code")]
         [Required]
+        [MaxLength(50)]
         public string? Code
         {
             get { return GetProperty(CodeProperty); }

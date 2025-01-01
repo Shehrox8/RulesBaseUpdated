@@ -43,6 +43,7 @@ namespace Rule.Library
   RegisterProperty<string?>(nameof(Name));
         [Display(Name = "Name")]
         [Required]
+        [MaxLength(50)]
         public string? Name
         {
             get { return GetProperty(NameProperty); }
@@ -59,10 +60,10 @@ RegisterProperty<string?>(nameof(Description));
             set { SetProperty(DescriptionProperty, value); }
         }
 
-        public static readonly PropertyInfo<int?> Standard_QuantityProperty =
-RegisterProperty<int?>(nameof(Standard_Quantity));
+        public static readonly PropertyInfo<double?> Standard_QuantityProperty =
+RegisterProperty<double?>(nameof(Standard_Quantity));
         [Display(Name = "Standard Quantity")]
-        public int? Standard_Quantity
+        public double? Standard_Quantity
         {
             get { return GetProperty(Standard_QuantityProperty); }
             set { SetProperty(Standard_QuantityProperty, value); }
@@ -95,10 +96,10 @@ RegisterProperty<int?>(nameof(Category_Id));
             set { SetProperty(Category_IdProperty, value); }
         }
 
-        public static readonly PropertyInfo<int?> User_Friendly_QuantityProperty =
-RegisterProperty<int?>(nameof(User_Friendly_Quantity));
+        public static readonly PropertyInfo<double?> User_Friendly_QuantityProperty =
+RegisterProperty<double?>(nameof(User_Friendly_Quantity));
         [Display(Name = "User Friendly Quantity")]
-        public int? User_Friendly_Quantity
+        public double? User_Friendly_Quantity
         {
             get { return GetProperty(User_Friendly_QuantityProperty); }
             set { SetProperty(User_Friendly_QuantityProperty, value); }

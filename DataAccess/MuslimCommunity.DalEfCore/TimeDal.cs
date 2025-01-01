@@ -32,6 +32,7 @@ namespace Rule.DalEfCore
                          {
                              Id = r.Id,
                              Name = r.Name,
+                             Description = r.Description,
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,
@@ -51,6 +52,7 @@ namespace Rule.DalEfCore
                           {
                               Id = r.Id,
                               Name = r.Name,
+                              Description = r.Description,
                               Created_by = r.Created_by,
                               Created_dt = r.Created_dt,
                               Updated_by = r.Updated_by,
@@ -72,6 +74,7 @@ namespace Rule.DalEfCore
                          {
                              Id = r.Id,
                              Name = r.Name,
+                             Description = r.Description,
                              Created_by = r.Created_by,
                              Created_dt = r.Created_dt,
                              Updated_by = r.Updated_by,
@@ -95,6 +98,7 @@ namespace Rule.DalEfCore
             var newItem = new Meal_Time
             {
                 Name = item.Name,
+                Description = item.Description,
                 Created_by = item.Created_by,
                 Created_dt = item.Created_dt,
                 Updated_by = item.Updated_by,
@@ -118,6 +122,7 @@ namespace Rule.DalEfCore
             // throw new ConcurrencyException("TableRights");
             //  data.Id=item.Id
             data.Name = item.Name;
+            data.Description = item.Description;
             data.Created_by = item.Created_by;
             data.Created_dt = item.Created_dt;
             data.Updated_by = item.Updated_by;

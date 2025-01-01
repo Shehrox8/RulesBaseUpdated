@@ -41,6 +41,7 @@ namespace Rule.Library
   RegisterProperty<string?>(nameof(Name));
         [Display(Name = "Name")]
         [Required]
+        [MaxLength(50)]
         public string? Name
         {
             get { return GetProperty(NameProperty); }
@@ -50,6 +51,7 @@ namespace Rule.Library
         public static readonly PropertyInfo<bool> ActiveProperty =
 RegisterProperty<bool>(nameof(Active));
         [Display(Name = "Active")]
+        [Required]
         public bool Active
         {
             get { return GetProperty(ActiveProperty); }
@@ -59,7 +61,7 @@ RegisterProperty<bool>(nameof(Active));
         public static readonly PropertyInfo<string?> DescriptionProperty =
 RegisterProperty<string?>(nameof(Description));
         [Display(Name = "Description")]
-        [Required]
+        [MaxLength(500)]
         public string? Description
         {
             get { return GetProperty(DescriptionProperty); }

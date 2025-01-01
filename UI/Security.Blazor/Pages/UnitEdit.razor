@@ -37,11 +37,10 @@
 <div class="container-fluid status-bar mt-2">
     <div class="top-bar d-flex justify-content-between align-items-center">
         <h4 class="topbar-title">
-
-            Meals
+            Units
         </h4>
 
-        <a href="/DietPlan" style="text-decoration: none; margin-left: 10px;">
+        <a href="/Units" style="text-decoration: none; margin-left: 10px;">
                     <button class="btn filterbtn btn-sm" style="border-radius:8px" data-toggle="tooltip" data-placement="top"
                     title="View Meals List">
                         <i class="fa fa-list"> </i> Back to List
@@ -88,7 +87,7 @@ else
                             {
                             <div class="row" >
                                 <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Name)" />
-                                <TextInputWithLabel Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Description)" />
+                                <TextAreaRowWithLabelA rows="3" Col_Nos="mb-3" ShowCount="true" Alert="false" Placeholder="Type Here..." Property="vm.GetPropertyInfo(() => vm.Model.Description)" />
                                 @if (vm.Model.Active)
                                 {
                                     <CheckBoxA Col_Nos="mb-2 me-3 d-flex" Property="vm.GetPropertyInfo(() => vm.Model.Active)" Checked="checked" />
