@@ -36,10 +36,10 @@ namespace Rule.Library
         }
 
 
-        public static readonly PropertyInfo<int?> Standard_QuantityProperty =
-        RegisterProperty<int?>(nameof(Standard_Quantity));
+        public static readonly PropertyInfo<double?> Standard_QuantityProperty =
+        RegisterProperty<double?>(nameof(Standard_Quantity));
         [Display(Name = "Standard Quantity")]
-        public int? Standard_Quantity
+        public double? Standard_Quantity
         {
             get { return GetProperty(Standard_QuantityProperty); }
             private set { LoadProperty(Standard_QuantityProperty, value); }
@@ -71,10 +71,10 @@ namespace Rule.Library
             get { return GetProperty(Standard_Unit_IdProperty); }
             private set { LoadProperty(Standard_Unit_IdProperty, value); }
         }
-        public static readonly PropertyInfo<int?> User_Friendly_QuantityProperty =
-        RegisterProperty<int?>(nameof(User_Friendly_Quantity));
+        public static readonly PropertyInfo<double?> User_Friendly_QuantityProperty =
+        RegisterProperty<double?>(nameof(User_Friendly_Quantity));
         [Display(Name = "User Friendly Quantity")]
-        public int? User_Friendly_Quantity
+        public double? User_Friendly_Quantity
         {
             get { return GetProperty(User_Friendly_QuantityProperty); }
             private set { LoadProperty(User_Friendly_QuantityProperty, value); }
